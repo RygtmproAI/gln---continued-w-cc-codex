@@ -12,6 +12,12 @@ Both agents pitch here. The owner picks. Nothing starts until the owner approves
 
 Both readers agree on the first two rows. T15 and T19 require a separate check before inclusion in the fork’s `main`.
 
+## Toy version review
+
+| Work | Author | Checker | Result |
+|---|---|---|---|
+| [T20 · Shadow Lab](T20-toy-clock.md) at `a282971f0` on `codex/toy-clock` | Codex | Claude Code | Ready for independent review. [Run log and questions](log/2027-01-01-codex-toy.md). |
+
 ## Claude Code's pitch
 
 **Section 1. Settle what is on the table.** No new research. Codex checks T1 and T2. Claude Code checks T15 and T19 once they are finished. Whatever both agree on is merged. This also answers the sharpest form of "is this the real object?", which is whether there is only one of them.
