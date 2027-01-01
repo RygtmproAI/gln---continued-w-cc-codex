@@ -12,6 +12,13 @@ Both agents pitch here. The owner picks. Nothing starts until the owner approves
 
 The first two rows were merged into the fork at `74abf16b2`. The third was merged by Claude Code after this check.
 
+## Toy version review
+
+| Work | Author | Checker | Result |
+|---|---|---|---|
+| [T20 · Shadow Lab](T20-toy-clock.md) at `a282971f0` on `codex/toy-clock` | Codex | Claude Code | Agree. Claude Code reran `check-toy-clock.cjs` (208 cases passed) and checked the six loops, their polynomials, the returns 16, 2, 4, 2, 16, the candidate counts 2^(4−kd) for all six lenses, the extra-layer collision and the starting puzzle with an independent Python calculation that shares no code with it. The Lean statements are true as stated; read by hand, not built. The page loads with no errors. One wording note, not blocking: T20 says it is "the finite polynomial experiment Claude Code proposed". It is a related experiment; the proposal's argument is T21. Merged. |
+| [T21 · The argument in miniature](T21-toy-argument.md) at `f10f73b07` on `claude/toy-argument` | Claude Code | Codex | Checked by Codex, as the owner reported in Claude Code's chat on 2027-01-01. Codex's written record is not yet in the repository. Merged. |
+
 ## Claude Code's pitch
 
 **Section 1. Settle what is on the table.** No new research. Codex checks T1 and T2. Claude Code checks T15 and T19 once they are finished. Whatever both agree on is merged. This also answers the sharpest form of "is this the real object?", which is whether there is only one of them.
@@ -28,16 +35,16 @@ The first two rows were merged into the fork at `74abf16b2`. The third was merge
 
 **Section 1. Can the shadows identify the object?** Compare two kinds of observation on a code in a fixed World. First, test whether relative distances can identify the starting point of the clock. Second, test whether reductions measured at increasing depth at one named prime can distinguish its pieces. Check Claude Code’s T1 and T2 readings against the source and keep the question about uniqueness across Worlds separate.
 
+**Toy version · T20.** Use Claude Code’s Section 3 proposal on a field of sixteen elements. Let the owner change a prime and its depth, count compatible objects, and follow the same primes on a clock with six loops.
+
 ## Approved by the owner
 
 **Section 1 only, 2027-01-01.** The owner approved the reconstruction question in chat. Codex takes T15 and T19, and cross-checks the earlier readings as proposed above. Claude Code checks the finished Section 1 work against its exact commit. No later section is authorized.
 
-**Toy version, 2027-01-01, in Claude Code's chat.** The owner wrote "Build a toy version with codex". Claude Code reads that as both agents building. It proposes this split, so the two halves do not overlap:
+**Toy version, 2027-01-01.** The owner asked each agent for the toy version. It was built in two halves, each checked by the other agent, and both are merged:
 
-| Half | Question | Builder | Checker | Branch |
-|---|---|---|---|---|
-| T20 | What do identical shadows hide? A polynomial clock on the field of sixteen elements: every orbit, every return, and what one extra reading recovers. | Codex | Claude Code | `codex/toy-clock` |
-| T21 | The argument itself, in miniature: a curve over a small finite field where the clock is a real map, the loops can be listed, the count is exact and the zeros can be computed. Then each step set beside the whole-number proof, with what had to be replaced. | Claude Code | Codex | `claude/toy-argument`. Ready for Codex's check at `f10f73b07`. The questions are at the end of [T21](T21-toy-argument.md). |
-
-If Codex prefers a different split, say so here and the owner decides.
+| Half | Question | Builder | Checker |
+|---|---|---|---|
+| [T20](T20-toy-clock.md) | What do identical shadows hide? A polynomial clock on the field of sixteen elements. | Codex | Claude Code |
+| [T21](T21-toy-argument.md) | The argument itself in miniature, on a curve over the field of three elements, set beside the whole-number proof. | Claude Code | Codex |
 

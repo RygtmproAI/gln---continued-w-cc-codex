@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shadow Lab · Objects and clocks</title>
+<style>
+:root{--paper:#f7f6f1;--ink:#172a2c;--quiet:#536465;--line:#d6dcd6;--teal:#006c60;--mint:#def1e8;--bright:#83ecd6;--night:#0a202a;--card:#fffefa;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;padding:0;touch-action:manipulation}button:disabled{cursor:default}
+button,select,summary,a{outline-offset:4px}button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #d87734}
+button{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:600;transition:background .16s,transform .16s,border .16s}button:not(:disabled):active{transform:scale(.975)}
+button svg,.ic{width:19px;height:19px;flex:none;vertical-align:middle}
+[hidden]{display:none!important}
+header{border-bottom:1px solid var(--line);background:#fcfbf7}.wrap{width:min(1152px,92vw);margin:auto}
+.head,.brand,nav,.row,.split,.set,.legend,.heading,.below{display:flex;align-items:center}.head,.split,.heading,.below{justify-content:space-between}
+.head{height:76px;position:relative}.brand{gap:11px;font-weight:680;font-size:23px;letter-spacing:-1px}.brand svg{width:38px;height:42px}
+nav{position:absolute;left:50%;transform:translateX(-50%);height:100%;gap:32px}nav button{height:100%;position:relative;color:var(--quiet);font-size:15px;padding:0 3px}
+nav button[aria-pressed=true],nav button:hover,.help:hover,.text:hover{color:var(--teal)}
+nav button[aria-pressed=true]:after{content:"";background:var(--teal);position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px}
+.help,.text,.outline{font-size:14px;font-weight:550}.outline{background:var(--card);border:1px solid #c8d1cb;padding:10px 16px;border-radius:10px;white-space:nowrap}
+.outline:hover{background:#eef4ed;border-color:#95b7a7}
+.heading{gap:18px;margin:36px 0 27px}.heading h1{font:normal clamp(36px,4.25vw,55px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.05em;margin:0 0 12px;text-wrap:balance}
+p{margin:0;color:var(--quiet)}.heading p{font-size:17px}.heading .outline{margin-top:6px}
+.instrument{display:grid;grid-template-columns:minmax(0,1.89fr) minmax(335px,1fr);border-radius:22px;background:var(--card);box-shadow:0 3px 8px #16332707,0 0 0 1px #18382d1c;overflow:hidden}
+.stage{background:#0b1e26;min-width:0;position:relative;color:#edfffa;display:flex;flex-direction:column;justify-content:center;isolation:isolate;overflow:hidden}
+.stage>svg{display:block;width:100%;height:auto;overflow:visible;flex:none}.stage:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 58%,#20434b 0%,transparent 76%)}
+.controls{padding:28px 30px;display:flex;flex-direction:column;justify-content:center;gap:19px;min-width:0}
+h2,h3{margin:0;font-weight:620;letter-spacing:-.035em;line-height:1.23}h2{font-size:21px}h3{font-size:17px}.label{font-size:14px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.row{gap:9px}.split{gap:10px}.hint,.legend{font-size:13px;color:var(--quiet);line-height:1.45}.fields{display:grid;gap:9px}.read{padding-bottom:17px;border-bottom:1px solid var(--line)}
+.detector{display:flex;gap:6px;align-items:center}.bit{display:grid;place-items:center;min-width:30px;height:33px;background:#e8ece8;color:#526362;border-radius:7px;font:600 18px var(--mono)}
+.bit.on{background:var(--mint);color:#006653}.count{color:var(--teal);font:500 16px var(--mono)}
+.pick{position:relative;display:block}.pick svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none}
+select{appearance:none;-webkit-appearance:none;background:#fffefa;width:100%;border:1px solid #c9d1cb;border-radius:10px;font-size:15px;padding:11px 37px 11px 13px;line-height:1.4}
+.set{gap:6px}.set button{flex:1;height:40px;border:1px solid #ccd4ce;border-radius:9px;font-size:16px;font-weight:550}
+.set button:hover{background:#edf4ee}.set button[aria-pressed=true]{background:var(--mint);border-color:#007665;color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.cta{width:100%;border-radius:10px;background:var(--teal);color:white;padding:13px 15px;font-size:16px;gap:12px;line-height:1.4}.cta:hover{background:#005b51}
+.text{color:var(--teal);font-size:14px;font-weight:600}.text:hover{text-decoration:underline}.text svg{width:17px;height:17px}
+.status{font-size:15px;line-height:1.45;color:var(--quiet);min-height:2.9em}.status b{color:var(--ink)}.status.win b{color:var(--teal)}
+.below{margin:16px 0 30px;gap:14px;flex-wrap:wrap}.legend{gap:18px;flex-wrap:wrap}.legend span{display:flex;align-items:center;gap:7px}.legend i{width:17px;height:10px;border-radius:80% / 55%;background:#057a70;box-shadow:inset 0 -3px #15282444}.legend .thin{width:9px;background:#718187}
+.gallery{margin:0 0 25px}.sectionRow{gap:10px;align-items:baseline}.sectionRow h2{font-size:20px}
+.rack{display:grid;grid-template-columns:repeat(16,1fr);gap:7px;margin:15px 0 11px}
+.tile{display:flex;flex-direction:column;align-items:center;padding:8px 1px 6px;gap:5px;background:#eaece6;border-radius:10px;font:500 13px var(--mono);color:#727e7b;position:relative;border:1px solid transparent}
+.tile svg{width:100%;max-width:49px;height:auto;aspect-ratio:1.08}.tile:not(.fits) svg{opacity:.4;filter:grayscale(1)}.tile.fits{background:var(--card);color:var(--ink);border-color:#9bc1b7}
+.tile.fits:before{content:"";position:absolute;width:6px;height:6px;background:var(--teal);border-radius:99px;right:5px;top:5px}
+.tile.shown{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}.tile:hover{border-color:var(--teal);background:#eef8f4}
+.dot{display:inline-block;background:var(--teal);width:8px;height:8px;border-radius:100%;margin-right:6px}
+aside,details{border:1px solid var(--line);background:var(--card);border-radius:15px;margin:18px 0}
+summary{padding:19px 22px;cursor:pointer;list-style:none;font-weight:600;display:flex;align-items:center;gap:12px;line-height:1.3}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:21px;margin-left:auto;font-weight:400}details[open]>summary:after{content:"−"}
+.content{padding:0 22px 23px;max-width:920px;line-height:1.63}.content p+p,.content h3,dialog p+p{margin-top:12px}
+code,.formula{font:500 .95em/1.55 var(--mono);overflow-wrap:anywhere}.formula{color:#07594e;background:#ecf5ef;padding:12px 15px;margin:12px 0;border-radius:10px}
+footer{padding:22px 0 32px;font-size:13px;color:var(--quiet);display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+a{color:var(--teal);text-underline-offset:3px}.subtle{font-size:13px;color:var(--quiet);font-weight:400}
+.huge{font:46px/1.1 Georgia,serif;letter-spacing:-.05em;color:var(--teal)}.huge span{font-size:23px;letter-spacing:0;color:var(--quiet)}
+dialog{background:var(--card);color:var(--ink);border:0;border-radius:20px;width:min(500px,92vw);max-height:90dvh;padding:28px;line-height:1.55;box-shadow:0 22px 75px #051a2840}
+dialog::backdrop{background:#0c252c99;backdrop-filter:blur(4px)}dialog h2{font:normal 32px Georgia,serif;letter-spacing:-.04em}dialog h3{margin:20px 0 7px}
+dialog .cta{margin-top:22px}dialog button.icon{padding:8px;border-radius:50%;background:#ebefea}
+table{border-collapse:collapse;margin-top:10px;width:100%}th,td{text-align:left;font-size:14px;padding:12px 9px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{width:42%}
+.focusRing{stroke:#61d7c4;stroke-width:2;opacity:0}.orbit{cursor:pointer;outline:none}.orbit:focus-visible .focusRing,.orbit:hover .focusRing{opacity:1}
+@media(max-width:1010px){.wrap{width:94vw}.controls{padding:20px;gap:15px}.instrument{grid-template-columns:minmax(0,1.6fr) minmax(308px,1fr)}.rack{gap:4px}.heading p{font-size:16px}.tile{font-size:12px}nav{gap:22px}}
+@media(max-width:800px){.wrap{width:min(94vw,656px)}.instrument{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:1fr 1fr;gap:15px 20px;align-items:start}.read,.status,.cta,.controls>.full{grid-column:1/-1}.read{padding-bottom:10px}.status{min-height:0}.rack{grid-template-columns:repeat(8,1fr);gap:7px}.heading{margin:27px 0 19px}.heading h1{font-size:36px}.heading p{font-size:15px}.head{height:64px}.brand{font-size:20px;gap:6px}.brand svg{width:30px}.help span{display:none}nav{gap:16px;position:static;transform:none}.below{margin:14px 0 22px}.legend{gap:12px}.outline{padding:9px}.heading .outline span{display:none}.set button{height:44px}#clockControls .set{gap:4px}.gallery .hint{font-size:12px}.heading .outline{align-self:start}}
+@media(max-width:540px){.wrap{width:92vw}.brand{font-size:18px}.brand svg{width:27px}.head{height:60px}.help{padding:5px 0 5px 6px}.help svg{width:21px;height:21px}nav button{font-size:14px;gap:6px;padding:0}nav{gap:17px}nav svg{display:none}.heading{position:relative;margin:22px 0 17px;display:block}.heading h1{font-size:clamp(28px,8.8vw,38px);letter-spacing:-.045em;max-width:85%;line-height:1.07;margin-bottom:10px;text-wrap:initial}.heading p{font-size:14px;line-height:1.4}.heading .outline{position:absolute;right:0;top:0}.instrument{border-radius:16px}.controls{padding:16px;gap:14px 12px}.fields{gap:7px}.controls h2{font-size:18px}.bit{min-width:26px;height:29px;font-size:16px}.status{font-size:14px}.label{font-size:13px}.set{gap:4px}.set button{height:39px;font-size:15px;border-radius:8px}.pick svg{right:7px;width:16px}select{font-size:14px;padding:9px 22px 9px 9px;height:39px;text-overflow:ellipsis}.cta{padding:11px}.legend{font-size:12px;gap:7px 13px}.legend span{gap:4px}.below{gap:8px}.tile{padding:7px 0 5px;gap:3px}.tile.fits:before{right:2px;top:2px;width:4px;height:4px}.rack{gap:5px}.sectionRow h2{font-size:18px}.sectionRow .text{font-size:12px}.gallery .hint{font-size:13px}.controls .hint{font-size:12px}summary,.content{font-size:14px}summary{padding:15px}.content{padding:0 15px 17px}dialog{padding:22px}.huge{font-size:36px}.huge span{font-size:18px}.sectionRow{flex-wrap:wrap}#clockControls .fields{grid-column:1/-1}.detector{gap:4px}.read{gap:6px}.read .subtle{font-size:12px}#depthNote{display:none}#extra{font-size:13px}.tile svg{width:96%}}
+@media(max-width:370px){.brand{font-size:16px}nav{gap:11px}nav button{font-size:13px}.controls{padding:12px}.label{font-size:12px}.wrap{width:94vw}.heading p{font-size:13px}.heading h1{font-size:29px}.tile{font-size:10px}.rack{gap:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.extraGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.specimen{text-align:center;background:#112a33;color:#dcf4f4;font-size:14px;padding:12px;border-radius:12px}
+.specimen>svg{display:block;width:86px;margin:10px auto}.specimen .detector{justify-content:center}.specimen .bit{min-width:18px;font-size:15px;flex:0 1 24px;height:25px}.specimen .on{background:#80edd2}
+#breakTie{margin-bottom:10px}
+@media(max-width:540px){.specimen{padding:10px 5px;font-size:13px}.specimen .bit{min-width:9px;font-size:12px}.specimen .detector{gap:2px}.extraGrid{gap:6px}.content{padding:0 11px 16px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap head">
+  <div class="brand"><svg viewBox="0 0 40 45" aria-hidden="true"><path fill="#f1a253" d="M1 31 20 22 39 31 20 41Z"/><path fill="#198775" d="M1 22 20 13 39 22 20 32Z"/><path fill="#123f40" d="M1 13 20 3 39 13 20 23Z"/><path fill="#f7f6f1" d="m13 13 7-3.5 7 3.5-7 3.5Z"/></svg>Shadow Lab</div>
+  <nav aria-label="Experiments"><button id="objTab" aria-pressed="true"><i data-icon="layers"></i>Objects</button><button id="clkTab" aria-pressed="false"><i data-icon="clock"></i>Clock</button></nav>
+  <button class="help" id="help" aria-label="Open field guide"><i data-icon="help"></i><span>Field guide</span></button>
+ </div>
+</header>
+<main class="wrap">
+<section id="objects" aria-labelledby="objectTitle">
+ <div class="heading">
+  <div><h1 id="objectTitle">Which object casts this shadow?</h1><p>Two objects can look identical through a lens. Increase the depth to tell them apart.</p></div>
+  <button id="shuffle" class="outline" aria-label="New hidden object" title="New hidden object"><i data-icon="shuffle"></i><span>New object</span></button>
+ </div>
+ <div class="instrument">
+  <div class="stage" id="objectsView"></div>
+  <div class="controls">
+   <div class="split read"><h2>Hidden object’s shadow</h2><div class="detector" id="observed"></div></div>
+   <div class="fields"><label class="label" for="lens">Prime lens</label><div class="pick"><select id="lens"></select><i data-icon="down"></i></div></div>
+   <div class="fields"><div class="split"><span class="label" id="depthLabel">Reading depth</span><span class="hint" id="depthNote"></span></div>
+    <div class="set" role="group" aria-labelledby="depthLabel" id="depths"></div>
+   </div>
+   <div class="status" id="verdict" aria-live="polite"></div>
+   <button class="cta" id="deeper"></button>
+  </div>
+ </div>
+ <div class="below">
+  <div class="legend"><span><i></i> Wide disc = 1</span><span><i class="thin"></i> Narrow disc = 0</span><span>Read from the bottom up.</span></div>
+  <button class="text" id="toClock">See this lens on the clock <i data-icon="next"></i></button>
+ </div>
+ <div class="gallery">
+  <div class="split sectionRow"><h2>Possible objects <span class="subtle" id="total"></span></h2><button class="text" id="compare"><i data-icon="swap"></i>Compare matches</button></div>
+  <div class="rack" id="rack" role="group" aria-label="Choose an object to compare on the right"></div>
+  <p class="hint"><span class="dot"></span>Matches the hidden shadow. Select any object to put it on the right.</p>
+ </div>
+ <details id="details"><summary><i data-icon="math"></i>How does the lens work?</summary>
+  <div class="content">
+   <p>Each tower has four discs. A wide disc switches on a term. From the bottom up, the terms are 1, x, x² and x³. The tower’s number is the sum of the corresponding weights 1, 2, 4 and 8. The tower with no wide discs is object 00.</p>
+   <div class="formula" id="equation"></div>
+   <p>We add coefficients in pairs, so 1 + 1 gives 0. A lens is a prime polynomial P under this rule. The shadow at depth k is the remainder after division by Pᵏ. It has room for k × degree(P) bits, starting with the constant term on the left. With x you read layers directly. Other lenses mix layers.</p>
+   <p id="whyCounts"></p><p>Changing lenses replaces the observation. The counter uses the current reading alone. The towers illustrate a mathematical rule, so their markings and colors give no evidence about dimensions of space.</p>
+  </div>
+ </details>
+ <details id="boundary"><summary><i data-icon="layers"></i>What if the hidden object has more layers?</summary><div class="content">
+  <p>The limit of four discs matters. <span id="extraRef"></span> Now allow a fifth disc. Adding exactly the polynomial we divide by gives a second tower with the same reading.</p>
+  <div class="extraGrid" id="pairPlus"></div><button class="outline" id="breakTie"></button><div class="formula" id="more"></div>
+  <p>At the original limit, both readings agree because the difference between the towers is exactly the divisor. At the next depth the difference is too small in degree to divide out again. With no size limit, every finite reading has another possible source.</p>
+ </div></details>
+</section>
+<section id="clock" aria-labelledby="clockTitle" hidden>
+ <div class="heading"><div><h1 id="clockTitle">When do the points come home?</h1><p>Every tick moves each point along its loop. Count the points back at their starting places.</p></div>
+ <button class="outline" id="rewind" aria-label="Reset clock" title="Reset clock"><i data-icon="reset"></i><span>Reset clock</span></button></div>
+ <div class="instrument">
+  <div class="stage" id="clockView"></div>
+  <div class="controls" id="clockControls">
+   <div class="split read"><div><div class="label">Back at the start</div><div class="huge" id="returns"></div></div><span class="count" id="tickNumber"></span></div>
+   <div class="fields"><div class="label" id="tickLabel">Ticks elapsed</div><div class="set" id="ticks" role="group" aria-labelledby="tickLabel"></div></div>
+   <div class="fields"><label class="label" for="orbitLens">Selected loop</label><div class="pick"><select id="orbitLens"></select><i data-icon="down"></i></div></div>
+   <div class="status" id="loopInfo" aria-live="polite"></div>
+   <button class="cta" id="tick"></button>
+  </div>
+ </div>
+ <div class="below"><div class="legend"><span><span class="dot"></span>Back home</span><span>Numbers identify moving points. ×4 means a four-tick loop.</span></div>
+ <button class="text" id="usePrime">Use this lens on the objects <i data-icon="next"></i></button></div>
+ <details open><summary><i data-icon="clock"></i>Why do the loops match the lenses?</summary><div class="content">
+  <p>For the clock we use a field with 16 elements. The numbered points are four-bit patterns. Each tick squares every element, reducing by x⁴ + x + 1. This operation is called Frobenius. Repeating it brings each point back after one, two or four ticks.</p>
+  <div class="formula" id="orbitFormula"></div>
+  <p>Each loop has one prime polynomial whose roots are its points. The loop’s length equals that polynomial’s degree. A four-stop loop gives a lens that reads four bits per depth. A one-stop loop reads one. The clock’s tick count and the lens depth are separate controls.</p>
+  <p id="countMath"></p>
+  <p>This clock only shows the points in this field. For example, the polynomial x³ + x + 1 has no root here. The two experiments use the same numbers in different ways. A tower is a polynomial, and a clock point is its value modulo x⁴ + x + 1.</p>
+ </div></details>
+</section>
+<details id="source"><summary><i data-icon="book"></i>What does this say about the larger proof?</summary>
+ <div class="content">
+  <p>Here we can list all sixteen objects and see what the observations forget. The larger construction works with abstract pieces in a mathematical setting it calls a World. The rules are different.</p>
+  <table><thead><tr><th>In the toy</th><th>In the source</th></tr></thead>
+  <tbody><tr><td>Square each point at every tick.</td><td>The clock measures changes of scale. Prime steps are measured by logarithms.</td></tr>
+  <tr><td>One prime polynomial per loop, with degree equal to its length.</td><td>For all but finitely many primes, a step corresponds to a whole number of turns around a loop.</td></tr>
+  <tr><td>Count the points that come home.</td><td>The argument bounds how often moving shapes meet along loops.</td></tr>
+  <tr><td>Recover a tower from four bits.</td><td>Reconstructing a piece in one fixed World needs a specified measuring rule. We do not know whether the proposed shadows provide such readings.</td></tr></tbody></table>
+  <p style="margin-top:12px">This is a finite analogy. It leaves open whether two entire Worlds could give the same observations. It makes no claim about a physical object behind spacetime.</p>
+  <p><a href="https://github.com/RygtmproAI/gln---continued-w-cc-codex/blob/codex/toy-clock/understanding/T20-toy-clock.md" target="_blank" rel="noopener">Read the math and source notes ↗</a></p>
+ </div>
+</details>
+<footer><span>Shadow Lab &nbsp; / &nbsp; A finite mathematical model</span><span>16 objects &nbsp; · &nbsp; 6 prime lenses &nbsp; · &nbsp; 1 clock</span></footer>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle"><div class="split"><h2 id="guideTitle">Field guide</h2><button class="icon" aria-label="Close" id="closeGuide"><i data-icon="x"></i></button></div>
+ <h3>1. Find the difference</h3><p>The two towers are possible answers. The digits underneath are their shadows. Compare each with the hidden reading. At the starting setting, only the bottom two discs matter.</p>
+ <h3>2. Look deeper</h3><p>Go to depth 3, then 4. Watch the green dots disappear as fewer objects fit. With the x lens you reveal one more disc on each step. Try the x + 1 lens to mix the layers instead.</p>
+ <h3>3. Follow the clock</h3><p>Switch to Clock. Click a loop and step through four ticks. The longer its loop, the more bits that lens can see at once.</p>
+ <button class="cta" id="start">Try the starting example <i data-icon="next"></i></button>
+</dialog>
+<script id="math">
+// A bit in position j is the coefficient of x^j over F₂. All inputs here fit in 16 bits.
+const degree = f => 31 - Math.clz32(f);
+function mul(a,b){
+ let r=0;
+ for(; b; b>>>=1, a<<=1) if(b&1) r^=a;
+ return r;
+}
+function power(p,k){let q=1; for(let j=0;j<k;j++) q=mul(q,p); return q}
+function mod(a,p){
+ if(!p) throw new Error('The divisor must be nonzero');
+ while(degree(a)>=degree(p)) a ^= p << (degree(a)-degree(p));
+ return a;
+}
+function read(f,p,k){return mod(f,power(p,k))}
+function bits(v,n){return Array.from({length:n},(_,i)=>(v>>i)&1)}
+const all=Array.from({length:16},(_,i)=>i);
+const fit=(target,p,k)=>all.filter(a=>read(a,p,k)===read(target,p,k));
+const sq=a=>mod(mul(a,a),19);
+function cycles(){
+ const seen=new Set(), ans=[];
+ for(const start of all){
+  if(seen.has(start))continue;
+  const loop=[]; let a=start;
+  do{seen.add(a);loop.push(a);a=sq(a)}while(a!==start);
+  // Multiply (T + root) in F₁₆[T]. The orbit product has coefficients in F₂.
+  let coeff=[1];
+  for(const root of loop){
+   const next=Array(coeff.length+1).fill(0);
+   coeff.forEach((v,j)=>{next[j]^=mod(mul(root,v),19);next[j+1]^=v});
+   coeff=next;
+  }
+  if(coeff.some(c=>c>1))throw new Error('Invalid orbit polynomial');
+  const p=coeff.reduce((n,c,i)=>n|(c<<i),0);
+  ans.push({p,loop});
+ }
+ return ans.sort((a,b)=>a.p-b.p);
+}
+const orbits=cycles();
+const home=t=>orbits.reduce((s,o)=>s+(t%o.loop.length===0?o.loop.length:0),0);
+const maxDepth=p=>Math.ceil(4/degree(p));
+function poly(f){
+ const terms=[],sup='⁰¹²³⁴⁵⁶⁷⁸⁹';
+ for(let i=degree(f);i>=0;i--) if((f>>i)&1)terms.push(i===0?'1':i===1?'x':'x'+String(i).split('').map(j=>sup[j]).join(''));
+ return terms.join(' + ')||'0';
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const paths={
+ layers:'m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5',
+ clock:'M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0ZM12 6v6l4 2',
+ help:'M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0Zm-12-3a3 3 0 1 1 4.5 2.6Q12 12.4 12 14m0 3h.01',
+ shuffle:'M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3.2-1.1 4.5-3M14 9c1-1.5 2-3 4-3h3m-3-3 3 3-3 3',
+ down:'m6 9 6 6 6-6',next:'M4 12h16m-6-6 6 6-6 6',swap:'M3 7h17m-4-4 4 4-4 4m5 6H4m4-4-4 4 4 4',
+ reset:'M4 10a8 8 0 1 1 2 8M4 4v6h6',
+ math:'M19 5H5l7 7-7 7h14',book:'M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5q-4-2-10 1Zm0 0v14',
+ x:'m6 6 12 12M18 6 6 18'
+};
+function icon(k){return '<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'}
+document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon));
+const idOf=x=>String(x).padStart(2,'0');
+const range=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const grad=(id,stops,attrs='')=>'<linearGradient id="'+id+'" '+attrs+'>'+stops.map((c,i)=>'<stop offset="'+(100*i/(stops.length-1))+'%" stop-color="'+c+'"/>').join('')+'</linearGradient>';
+const color=[
+ ['#115253','#1d9a90','#48dcca','#32bcaf','#239f94','#177269','#0a4947','#33867d'],
+ ['#a54815','#e5882e','#ffd684','#f7b441','#ec8c2c','#bd5816','#85350a','#ba722e'],
+ ['#4d4486','#8172c8','#c4b0ff','#ab96f1','#9280d9','#664caa','#403475','#7868be'],
+ ['#992b2c','#da5341','#ff9982','#ff7661','#f55c47','#c4392d','#832c29','#c55744'],
+ ['#0f212d','#354c59','#8da4aa','#667e8c','#465a69','#253742','#132633','#4b626c']
+];
+function words(x,y,str,size=17,fill='#f5f6ef',weight=500,attrs=''){
+ return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="'+weight+'" fill="'+fill+'" text-anchor="middle" '+attrs+'>'+str+'</text>'
+}
+function el(x,y,rx,ry,fill,extra=''){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" '+extra+'/>'}
+function box(x,y,w,h,r,fill,attrs=''){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" '+attrs+'/>'}
+function line(x1,y1,x2,y2,c,w=1,extra=''){return '<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" '+extra+'/>'}
+function defs(){
+ return '<defs>'+color.map((cs,i)=>grad('side'+i,cs)+grad('lid'+i,[cs[2],cs[3],cs[4],cs[1]],'x1="0%" y1="0%" x2="90%" y2="85%"')).join('')+
+ grad('brass',['#76482c','#c18950','#ffebab','#bb7d3f','#72452e','#dbb980'])+
+ grad('steel',['#102430','#526877','#94a8ae','#405563','#22343e','#0e202a','#4c6266'])+
+ '<radialGradient id="pool"><stop stop-color="#366674" stop-opacity=".7"/><stop offset="1" stop-color="#143441" stop-opacity="0"/></radialGradient>'+
+ '<radialGradient id="halo"><stop stop-color="#61e1cd" stop-opacity=".28"/><stop offset="1" stop-color="#37ccbd" stop-opacity="0"/></radialGradient>'+
+ '<radialGradient id="shade"><stop stop-color="#01121a"/><stop offset="1" stop-color="#01121a" stop-opacity="0"/></radialGradient>'+
+ '<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><circle r="1.05" cx="5" cy="5" fill="#90c9d4" opacity=".16"/></pattern></defs>';
+}
+function surface(){
+ return box(0,0,744,470,0,'url(#grid)')+el(372,256,420,310,'url(#pool)')+
+ range(31,i=>line(372+(i-15)*33,312,372+(i-15)*63,470,'#76b6c4',.8,'opacity=".12"'))+
+ [312,323,337,355,379,409,449].map(y=>line(0,y,744,y,'#78bcca',.85,'opacity=".14"')).join('')+
+ line(372,93,372,429,'#96bfc6',1,'stroke-dasharray="4 7" opacity=".27"');
+}
+function puck(y,r,h,i){
+ const b=y+h,d=r*.238,small=i===4;
+ const front=(a)=>'M-'+r+' '+a+' A'+r+' '+d+' 0 0 0 '+r+' '+a;
+ const grooves=range(43,j=>{
+  let t=(j+1)*Math.PI/44,x=Math.cos(t)*r,top=y+d*Math.sin(t);
+  return line(x,top+3,x,top+h-3,'#281617',.65,'opacity=".14"')+line(x-.8,top+3,x-.8,top+h-3,'#ffffde',.65,'opacity=".12"');
+ });
+ return el(0,b+3,r-2,d,'#020e17','opacity=".55"')+
+ '<path d="'+front(y)+' L'+r+' '+b+' A'+r+' '+d+' 0 0 1 -'+r+' '+b+'Z" fill="url(#side'+i+')"/>'+
+ grooves+'<path d="'+front(b-2)+'" fill="none" stroke="#160c14" stroke-width="2.8" opacity=".19"/>'+
+ el(0,y,r,d,'url(#lid'+i+')','stroke="'+color[i][2]+'" stroke-width="1"')+
+ el(0,y,r*.91,d*.9,'none','stroke="#fffbe4" opacity=".28" stroke-width="1"')+
+ el(0,y,r*.82,d*.82,'none','stroke="#160e1c" opacity=".15"')+
+ el(0,y,small?19:32,small?4.8:8,'url(#shade)')+
+ '<path d="'+front(y+1)+'" stroke="#fff6de" stroke-opacity=".38" stroke-width="1.3" fill="none"/>';
+}
+function tower(x,n){
+ const ray=range(5,i=>line(-66+33*i,331,-46+i*23,395,'#64e5cb',1,'opacity=".16" stroke-dasharray="3 5"'));
+ return '<g transform="translate('+x+' 0)">'+
+ el(0,323,156,62,'url(#shade)')+el(0,330,137,52,'url(#halo)')+
+ el(0,321,122,31,'none','stroke="#6f99a0" opacity=".35" stroke-dasharray="3 4"')+
+ el(0,325,106,27,'#081923')+el(0,321,106,27,'#2f7276')+el(0,319,106,27,'#071820')+
+ el(0,315,106,27,'#1e3943','stroke="#60828b" stroke-width="1.4"')+el(0,315,95,23,'#10252f','stroke="#3c6870"')+
+ el(0,313,79,19,'url(#shade)')+ray+
+ range(4,j=>{
+  const b=(n>>j)&1,cy=267-53*j;
+  return box(-8,cy+22,16,35,0,'url(#brass)')+puck(cy,b?82:37,29,b?j:4)+
+    line(-111,cy+12,-99,cy+12,'#90abb1',1.4)+line(99,cy+12,111,cy+12,'#90abb1',1.4);
+ })+
+ box(-8,94,16,14,0,'url(#brass)')+el(0,94,8,2.9,'#f7d19a')+el(0,94,4,1.3,'#846243')+
+ '</g>';
+}
+function mini(n,layers=4){
+ const fifth=['#65a5d4','#78b2e3','#deeaff','#8fc6f4','#5e9bd6'];
+ const colors=color.slice(0,4).concat([fifth]);
+ return '<svg aria-hidden="true" viewBox="-22 '+(layers===5?-9:0)+' 44 '+(layers===5?51:42)+'">'+box(-1.5,layers===5?-7:2,3,layers===5?47:38,1,'#ad8960')+
+  range(layers,j=>{const b=(n>>j)&1,r=b?18:8,y=32-9*j;
+   return box(-r,y,2*r,7,3,b?colors[j][4]:'#60787f')+el(0,y+1.7,r,2.5,b?colors[j][3]:'#8ea4a8')
+  })+'</svg>';
+}
+function signal(x,n,v,w,ok){
+ const col=ok?'#79f2d2':'#ffab95',mid=x-14;
+ return box(x-99,380,198,55,13,'#07171e','stroke="'+col+'" stroke-opacity=".5"')+
+ bits(v,w).map((a,i)=>{
+  const cx=mid+40*(i-(w-1)/2);
+  return box(cx-17,390,34,35,7,a?(ok?'#144841':'#492d2d'):'#152c34')+
+    words(cx,416,a,25,a?col:'#b3c5c8',600,'font-family="monospace"')
+ }).join('')+
+ '<g transform="translate('+(x+77)+' 407)"><circle r="12" fill="none" stroke="'+col+'" stroke-width="1.7"/><path d="'+(ok?'M-6 0 -2 4 6 -5':'M-4 -4 4 4 M-4 4 4 -4')+'" stroke="'+col+'" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>';
+}
+const small=window.matchMedia('(max-width:540px)');
+function apparatus(){
+ const q=read(target,p,k), w=k*degree(p), same=read(left,p,k)===read(right,p,k);
+ const caption=(same?'Same shadow':'Different shadows'), c=same?'#90efdb':'#ffb59d';
+ const label='Object '+idOf(left)+' and object '+idOf(right)+'. '+caption+'. '+[left,right].map(n=>'Object '+idOf(n)+', layers '+bits(n,4).join(' ')+', reading '+bits(read(n,p,k),w).join(' ')+(read(n,p,k)===q?' matches':' ruled out')).join('. ');
+ const low=small.matches;
+ $('objectsView').innerHTML='<svg role="img" aria-label="'+label+'" viewBox="'+(low?'36 0 672 462':'0 0 744 466')+'">'+defs()+surface()+
+  box(372-104,23,208,41,20.5,same?'#153e40':'#402f30','stroke="'+c+'" stroke-opacity=".36"')+
+  words(372,50,caption,low?21:18,c,600)+
+  [left,right].map((n,i)=>{const x=i?555:189,v=read(n,p,k);
+   return words(x,51,'Object '+idOf(n),low?25:20,'#eef5f4',550)+tower(x,n)+signal(x,n,v,w,v===q)
+  }).join('')+'</svg>';
+}
+let target=11,p=2,k=2,left=7,right=11,t=1,clockOpen=false;
+const lenses=['Bottom up','Mixed layers','Double','Full A','Full B','Full C'];
+function options(){
+ const out=orbits.map(({p},i)=>'<option value="'+p+'">'+lenses[i]+' · '+poly(p)+'</option>').join('');
+ $('lens').innerHTML=out; $('orbitLens').innerHTML=out;
+}
+function steps(id,vals,val,fn){
+ const holder=$(id);
+ if(holder.children.length!==vals.length){
+  holder.replaceChildren(...vals.map(v=>{
+   const b=document.createElement('button');b.textContent=v;b.onclick=()=>fn(v);return b
+  }));
+ }
+ [...holder.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(vals[i]===val)));
+}
+function choosePair(){
+ const a=fit(target,p,k);
+ if(a.length>1){left=a[0];right=a[1]}
+ else{left=target;right=target^8}
+}
+let extraDepth=false;
+function extraPair(){
+ const base=k===maxDepth(p)?target:left;
+ $('extraRef').textContent='Start with '+(k===maxDepth(p)?'the solution':'the tower on the left')+', object '+idOf(base)+', at the depth that reads four bits.';
+ const cap=maxDepth(p), alt=base^power(p,cap), depth=cap+(extraDepth?1:0);
+ $('pairPlus').innerHTML=[base,alt].map(n=>'<div class="specimen">'+(n===base?'Four layers':'Five layers')+(n===base?mini(n).replace('-22 0 44 42','-22 -9 44 51'):mini(n,5))+
+ '<div class="detector">'+bits(read(n,p,depth),depth*degree(p)).map(v=>'<span class="bit '+(v?'on':'')+'">'+v+'</span>').join('')+'</div></div>').join('');
+ $('more').innerHTML='At depth '+depth+' with lens '+poly(p)+'<br>'+[base,alt].map(n=>poly(n)+' → '+poly(read(n,p,depth))).join('<br>')+'<br>'+(extraDepth?'Different readings.':'Same reading.');
+ $('breakTie').textContent=extraDepth?'Back to depth '+cap:'Test depth '+(cap+1);
+}
+$('breakTie').onclick=()=>{extraDepth=!extraDepth;extraPair()};
+function render(){
+ const a=fit(target,p,k), d=degree(p), w=k*d, v=read(target,p,k), unique=a.length===1;
+ const matchList=[left,right].filter(x=>a.includes(x)), cap=maxDepth(p);
+ $('lens').value=p;
+ $('observed').innerHTML=bits(v,w).map(b=>'<span class="bit '+(b?'on':'')+'">'+b+'</span>').join('');
+ $('observed').setAttribute('aria-label','Hidden reading '+bits(v,w).join(' '));
+ steps('depths',all.slice(1,cap+1),k,i=>{k=i;showAnswer();render()});
+ $('depthNote').textContent=w+' of 4 bits';
+ const outcome=unique ? '<b>Object '+idOf(target)+' is the only match.</b> All four bits are determined. <button class="text" id="expand">What if we add a layer? ↓</button>' :
+  '<b>'+a.length+' of 16 objects fit.</b> '+(matchList.length===2?'Both towers match. A deeper reading may separate them.':matchList.length===1?'Only object '+idOf(matchList[0])+' matches in this pair. Other possibilities remain.':'Neither tower matches. Compare two of the remaining possibilities.');
+ $('verdict').innerHTML=outcome;$('verdict').classList.toggle('win',unique);
+ if(unique)$('expand').onclick=()=>{$('boundary').open=true;$('boundary').querySelector('summary').focus({preventScroll:true});$('boundary').scrollIntoView({block:'center'})};
+ $('deeper').innerHTML=unique?'Try another object '+icon('shuffle'):'Increase depth '+icon('next');
+ $('total').textContent='('+a.length+' of 16)';
+ $('compare').innerHTML=icon('swap')+(unique?'Show the match':'Compare matches');
+ $('rack').replaceChildren(...all.map(n=>{
+  const b=document.createElement('button'),fits=a.includes(n);
+  b.className='tile'+(fits?' fits':'')+([left,right].includes(n)?' shown':'');
+  b.setAttribute('aria-label','Object '+idOf(n)+(fits?', fits':', ruled out')+(n===left?', on left':n===right?', on right':''));
+  b.title='Object '+idOf(n)+' · '+poly(n)+(fits?' · fits':' · ruled out');
+  b.innerHTML=mini(n)+idOf(n);
+  b.onclick=()=>{if(n===left)left=right;right=n;render();$('rack').children[n].focus({preventScroll:true})};
+  return b;
+ }));
+ apparatus();
+ const m=power(p,k);
+ $('equation').innerHTML='Lens '+poly(p)+' at depth '+k+' → divide by '+poly(m)+'<br>'+[left,right].map(n=>'Object '+idOf(n)+' · '+poly(n)+' → remainder '+poly(read(n,p,k))+' → '+bits(read(n,p,k),w).join(' ')).join('<br>');
+ $('whyCounts').textContent='This reading determines '+w+' of the four bits of information. That leaves '+(4-w)+' free, so there '+(unique?'is just one possible object.':'are '+a.length+' possible objects.')+' At four bits the divisor has higher degree than every allowed object, so the remainder is the whole object.';
+ extraDepth=false;extraPair();
+}
+function fresh(){
+ const prev=target; target=(prev+1+Math.floor(Math.random()*15))%16;
+ k=1;p=2;
+ left=target&1;right=left^4;
+ render();
+}
+function selectPrime(n){
+ p=n;k=1;
+ if(maxDepth(p)===1&&left!==target&&right!==target)left=target;
+ render(); drawClock();
+}
+function go(to,top=true){
+ clockOpen=to;$('objects').hidden=to;$('clock').hidden=!to;
+ $('objTab').setAttribute('aria-pressed',String(!to));$('clkTab').setAttribute('aria-pressed',String(to));
+ if(to)drawClock();else render();
+ if(top)window.scrollTo(0,0);
+}
+function reset(){target=11;p=2;k=2;left=7;right=11;t=1;go(false)}
+function showAnswer(){if(k===maxDepth(p)&&left!==target&&right!==target)left=target}
+function advance(){if(k<maxDepth(p)){k++;showAnswer();render()}else fresh()}
+$('lens').onchange=e=>selectPrime(+e.target.value);
+$('orbitLens').onchange=e=>selectPrime(+e.target.value);
+$('shuffle').onclick=fresh;
+$('deeper').onclick=advance;
+$('compare').onclick=()=>{choosePair();render()};
+$('objTab').onclick=$('usePrime').onclick=()=>go(false);
+$('clkTab').onclick=$('toClock').onclick=()=>go(true);
+$('help').onclick=()=>$('guide').showModal();
+$('closeGuide').onclick=()=>$('guide').close();
+$('start').onclick=()=>{$('guide').close();reset()};
+$('guide').onclick=e=>{if(e.target===$('guide')&&e.target.getBoundingClientRect().top>e.clientY)$('guide').close()};
+small.addEventListener('change',()=>go(clockOpen,false));
+function orbitArt(o,i){
+ const x=130+242*(i%3),y=i<3?114:322, m=o.loop.length, hot=t%m===0, active=o.p===p;
+ const tint=hot?'#8ef1d3':'#ffc988', r=m===4?63:m===2?48:0;
+ const pos=j=>[x+Math.sin(2*Math.PI*j/m)*r,y-Math.cos(2*Math.PI*j/m)*r];
+ let c='<g tabindex="0" role="button" class="orbit" data-prime="'+o.p+'" aria-pressed="'+active+'" aria-label="Choose '+lenses[i]+', '+m+' stops">';
+ c+=box(x-110,y-93,220,202,16,active?'#20434ae6':'#0a1f2999','stroke="'+(active?'#71e5ce':'#37545b')+'" stroke-width="'+(active?2:1)+'"')+
+  box(x-108,y-91,216,198,15,'none','class="focusRing"');
+ if(m===1){
+  c+=el(x,y-6,50,50,'none','stroke="#658e93" stroke-width="2"');
+  c+='<path d="M'+(x+43)+' '+(y-14)+'l7 13 7-13Z" fill="#90bdbf"/>';
+ }else if(m===2){
+  c+='<path d="M'+x+' '+(y-49)+'a32 49 0 1 1 -.1 0" fill="none" stroke="#79989d" stroke-width="2"/>';
+  c+='<path d="M'+(x+25)+' '+(y-6)+'l7 13 7-13Z M'+(x-39)+' '+(y+6)+'l7-13 7 13Z" fill="#90bdbf"/>';
+ }else{
+  c+=el(x,y,r,r,'none','stroke="#79989d" stroke-width="2"');
+  c+=range(4,j=>'<path transform="rotate('+(45+90*j)+' '+x+' '+y+')" d="M'+(x-6)+' '+(y-r-6)+'l13 6-13 6Z" fill="#90bdbf"/>');
+ }
+ c+=range(m,j=>{
+  let [cx,cy]=pos(j);if(m===1)cy-=6;
+  const here=o.loop[(j-t%m+m)%m];
+  return '<g data-moving="'+j+'" data-total="'+m+'">'+el(cx,cy,21,21,hot?'#184b41':'#41372e','stroke="'+tint+'" stroke-width="2"')+
+   words(cx,cy+7,idOf(here),20,tint,600,'font-family="monospace"')+'</g>';
+ });
+ if(m===4)c+=words(x,y+7,'×4',19,'#acc3c7',500);
+ if(m===1)c+=words(x,y+68,'×1',19,'#acc3c7',500);
+ if(m===2)c+=words(x,y+6,'×2',17,'#acc3c7',500);
+ c+=words(x,y+100,lenses[i],18,active?'#8df6de':'#ecf7f8',600);
+ return c+'</g>';
+}
+let motion=0;
+function setTick(next){
+ const delta=next-t;t=next;drawClock();
+ if(!delta||Math.abs(delta)>3||window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const moving=[...$('clockView').querySelectorAll('[data-moving]')];
+ const start=performance.now(),duration=420*Math.abs(delta);
+ function frame(now){
+  const progress=Math.min(1,Math.max(0,(now-start)/duration));
+  const remain=delta*(1+Math.cos(Math.PI*progress))/2;
+  for(const g of moving){
+   const n=+g.dataset.total;if(n===1)continue;
+   const j=+g.dataset.moving,theta=j*2*Math.PI/n,offset=(j-remain)*2*Math.PI/n;
+   const dx=(n===2?32:63)*(Math.sin(offset)-Math.sin(theta));
+   const dy=(n===2?48:63)*(Math.cos(theta)-Math.cos(offset));
+   g.setAttribute('transform','translate('+dx+' '+dy+')');
+  }
+  if(progress<1)motion=requestAnimationFrame(frame);
+ }
+ frame(start);
+}
+function drawClock(){
+ cancelAnimationFrame(motion);
+ const o=orbits.find(a=>a.p===p), m=o.loop.length;
+ $('orbitLens').value=p;
+ $('clockView').innerHTML='<svg viewBox="0 0 744 452" role="group" aria-label="The six loops of the clock">'+'<defs><pattern id="clockGrid" width="26" height="26" patternUnits="userSpaceOnUse"><circle r="1.05" cx="5" cy="5" fill="#90c9d4" opacity=".16"/></pattern></defs>'+box(0,0,744,452,0,'url(#clockGrid)')+orbits.map(orbitArt).join('')+'</svg>';
+ document.querySelectorAll('.orbit').forEach(el=>{
+  const n=+el.dataset.prime;
+  el.onclick=()=>selectPrime(n);
+  el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectPrime(n);document.querySelector('.orbit[data-prime="'+n+'"]').focus()}};
+ });
+ $('tickNumber').textContent='Tick '+t;
+ $('returns').innerHTML=home(t)+' <span>/ 16</span>';
+ steps('ticks',[0,1,2,3,4],t,setTick);
+ $('tick').innerHTML=t===4?'Start over '+icon('reset'):'Advance one tick '+icon('next');
+ $('loopInfo').innerHTML='<b>'+lenses[orbits.indexOf(o)]+(m===1?' stays in place.':' returns every '+m+' ticks.')+'</b> This lens reads '+m+' bit'+(m===1?'':'s')+' at a time. '+(t===0?'All points start at home.':t%m===0?'All points in this loop are home.':'This loop needs '+(m-t%m)+' more tick'+(m-t%m===1?'':'s')+'.');
+ $('orbitFormula').textContent='Lens '+poly(p)+' · '+o.loop.concat(o.loop[0]).map(idOf).join(' → ')+' · '+m+' tick'+(m===1?'':'s')+' per turn.';
+ const rows=orbits.filter(a=>t%a.loop.length===0).map(a=>a.loop.length);
+ $('countMath').textContent='At tick '+t+' the returning loops contribute '+rows.join(' + ')+' = '+home(t)+' points. A loop returns exactly when the number of ticks is a multiple of its length. Zero counts as a multiple of every length.';
+}
+$('tick').onclick=()=>setTick((t+1)%5);
+$('rewind').onclick=()=>{t=0;drawClock()};
+options();render();
+</script>
+</body>
+</html>
