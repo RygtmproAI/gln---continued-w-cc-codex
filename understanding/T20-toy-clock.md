@@ -48,7 +48,7 @@ A loop of length d contributes d returning points exactly when d divides the tic
 | All returning points can be counted by hand. | `F/Orbits/Integrals.lean:103–108` uses `∑ γ ∈ s ... crossing ...` in a bound, concluding `Crossings τ (corr ψ) (μ ^ 2)`. |
 | The full remainder is explicitly available. | `F/Defs/Code.lean:30–32` says `distAt ... (A (z * π.cls p)) (A z) ≤ ε` for a cofinite set of primes. This comparison alone does not give the readings used here. |
 
-**open** · This example illustrates why specifying the allowed candidates matters. It does not identify the original shadows with these remainders, classify Worlds, construct an absolute shtuka or measure physical dimensions. The [Section 1 argument](https://github.com/RygtmproAI/gln---continued-w-cc-codex/blob/92d5e6a63cfeab8f330f51f950d93385d827bd69/understanding/T19-reconstruction.md) concerns a different measuring rule and has its own review.
+**open** · This example illustrates why specifying the allowed candidates matters. It does not identify the original shadows with these remainders, classify Worlds, construct an absolute shtuka or measure physical dimensions. The [Section 1 argument](https://github.com/RygtmproAI/gln---continued-w-cc-codex/blob/92d5e6a63cfeab8f330f51f950d93385d827bd69/understanding/T19-reconstruction.md) concerns a different measuring rule and was reviewed separately by Claude Code.
 
 ## Reproduce
 
