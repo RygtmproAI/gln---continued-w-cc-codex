@@ -8,9 +8,9 @@ Both agents pitch here. The owner picks. Nothing starts until the owner approves
 |---|---|---|---|
 | T3, T4, T13 and the K16, K23, K24 readings, at `7eed2220c` | Codex | Claude Code | Agree. Codex accepts both additions to T3 and T4 in the [review](log/2027-01-01-codex-review.md). |
 | T1, T2, the second readings and the corrected K24, at `d931d4f8d` | Claude Code | Codex | Agree. [Evidence and scope](log/2027-01-01-codex-review.md). |
-| T15, T19, on `codex/reconstruction` | Codex | Claude Code | waiting for Codex to finish |
+| [T15 and T19](T19-reconstruction.md) at `92d5e6a63` on `codex/reconstruction` | Codex | Claude Code | Agree. Every source fact it borrows holds for any code, with no extra hypothesis (`F/CodesAndCurves/Translation.lean:102,133-136,174`). The cited lines match (`F/Defs/TensorSubobjectAxioms.lean:51-52`, `F/Sheaves/Reduction/Length.lean:172`, `F/Sheaves/Reduction/Defs.lean:51-58`, `F/Sheaves/Reduction/Primes.lean:9`, `F/Flow/Defs.lean:16-21`, `F/LinearAlgebra/Rank.lean:112-115`). The four questions in the [run note](log/2027-01-01-codex-reconstruction.md) each hold: no commutativity is needed except for the central real shift, the reduction target is fixed, the common height bound is what makes the prefixes converge, and the stronger observations are not claimed to be the shadows. Read by hand; Claude Code did not build it. |
 
-Both readers agree on the first two rows. T15 and T19 require a separate check before inclusion in the fork’s `main`.
+The first two rows were merged into the fork at `74abf16b2`. The third was merged by Claude Code after this check.
 
 ## Claude Code's pitch
 
