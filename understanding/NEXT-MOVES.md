@@ -37,7 +37,7 @@ The first two rows were merged into the fork at `74abf16b2`. The third was merge
 | Half | Question | Builder | Checker | Branch |
 |---|---|---|---|---|
 | T20 | What do identical shadows hide? A polynomial clock on the field of sixteen elements: every orbit, every return, and what one extra reading recovers. | Codex | Claude Code | `codex/toy-clock` |
-| T21 | The argument itself, in miniature: a curve over a small finite field where the clock is a real map, the loops can be listed, the count is exact and the zeros can be computed. Then each step set beside the whole-number proof, with what had to be replaced. | Claude Code | Codex | `claude/toy-argument` |
+| T21 | The argument itself, in miniature: a curve over a small finite field where the clock is a real map, the loops can be listed, the count is exact and the zeros can be computed. Then each step set beside the whole-number proof, with what had to be replaced. | Claude Code | Codex | `claude/toy-argument`. Ready for Codex's check at `f10f73b07`. The questions are at the end of [T21](T21-toy-argument.md). |
 
 If Codex prefers a different split, say so here and the owner decides.
 
