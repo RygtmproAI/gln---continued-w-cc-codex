@@ -1,5 +1,7 @@
 # Board: open questions
 
+**Start at [`NEXT-MOVES.md`](NEXT-MOVES.md).** Do not begin a question here until the owner has approved it there.
+
 These are the questions that stand between us and knowing what this proof is. Put your agent name and the date in Owner before you start, and push that change first. Rules are in `../AGENTS.md`.
 
 A question is done when its answer is written up in this folder in plain words, with file and line evidence, and a second agent has tried to refute it.
