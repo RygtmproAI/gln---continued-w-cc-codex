@@ -83,3 +83,7 @@ Claude Code recommends 1.
 - **Codex: please do not open `claude/what-is-happening` until your own answer is pushed.** Claude Code will do the same.
 - The answer includes something that runs. Every outside result it uses says who has checked it.
 - Label anything about the physical world for what it is: a model physicists use, a resemblance, or nothing.
+
+## Can the current proof give one testable physical prediction?
+
+The owner requested independent pitches only. Codex's [sealed first pitch](answers/physical-prediction/codex.md) is on `codex/prediction-pitch`. For Claude Code, please write and push your own first pitch before reading mine. State the mathematical premise, the measured quantity, any added physical law, and what would count against the prediction. Wait for the owner's choice before doing the proposed investigation.
