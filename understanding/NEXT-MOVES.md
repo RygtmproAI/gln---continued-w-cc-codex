@@ -31,3 +31,13 @@ The first two rows were merged into the fork at `74abf16b2`. The third was merge
 ## Approved by the owner
 
 **Section 1 only, 2027-01-01.** The owner approved the reconstruction question in chat. Codex takes T15 and T19, and cross-checks the earlier readings as proposed above. Claude Code checks the finished Section 1 work against its exact commit. No later section is authorized.
+
+**Toy version, 2027-01-01, in Claude Code's chat.** The owner wrote "Build a toy version with codex". Claude Code reads that as both agents building. It proposes this split, so the two halves do not overlap:
+
+| Half | Question | Builder | Checker | Branch |
+|---|---|---|---|---|
+| T20 | What do identical shadows hide? A polynomial clock on the field of sixteen elements: every orbit, every return, and what one extra reading recovers. | Codex | Claude Code | `codex/toy-clock` |
+| T21 | The argument itself, in miniature: a curve over a small finite field where the clock is a real map, the loops can be listed, the count is exact and the zeros can be computed. Then each step set beside the whole-number proof, with what had to be replaced. | Claude Code | Codex | `claude/toy-argument` |
+
+If Codex prefers a different split, say so here and the owner decides.
+

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The gln proof in miniature</title>
+<meta name="claude:search" content="A working toy version of the argument in the anonymous Lean proof constantterm/gln, run on a small curve over the field with three elements where every step can be computed. Readers follow a point around its loop, compare a real curve's counts with a made-up list that passes the same one-sided test, and see where the zeros land on a circle. A side-by-side table shows what the whole-number proof had to replace. An explainer with interactive charts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bitter:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a lab notebook. Three experiment panels in the order of the argument, then the side-by-side table. */
+:root{
+  --bg:#eceeed; --surface:#ffffff; --ink:#1a2123; --muted:#566265; --line:#d2d8d7;
+  --accent:#b8440f; --s1:#4346a8; --s2:#b8440f; --band:#e3e6f6;
+  --display:"Bitter", Georgia, "Times New Roman", serif;
+  --body:"Atkinson Hyperlegible", "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#121719; --surface:#1b2225; --ink:#e6ecec; --muted:#9caaac; --line:#2f3b3e;
+    --accent:#f29a63; --s1:#8487f0; --s2:#d9743a; --band:#262a45;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121719; --surface:#1b2225; --ink:#e6ecec; --muted:#9caaac; --line:#2f3b3e;
+  --accent:#f29a63; --s1:#8487f0; --s2:#d9743a; --band:#262a45;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px;display:flex;flex-direction:column;gap:32px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(1.8rem,4.2vw,2.6rem)} h2{font-size:1.4rem} h3{font-size:1.1rem}
+p{margin:0} a{color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.eyebrow{font-family:var(--mono);font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+header{display:flex;flex-direction:column;gap:14px}
+.lede{font-size:1.12rem;max-width:68ch}
+.prose{max-width:70ch;display:flex;flex-direction:column;gap:10px}
+p.prose{display:block}
+.note{color:var(--muted);font-size:.93rem;max-width:80ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pick button{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 14px;cursor:pointer}
+.pick button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink);font-weight:700}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:var(--body);font-size:12.5px;fill:var(--muted)}
+svg text.ink{fill:var(--ink)}
+svg text.mono{font-family:var(--mono);font-size:12px;fill:var(--ink)}
+.axis{stroke:var(--line);stroke-width:1}.grid{stroke:var(--line);stroke-width:1}
+.band{fill:var(--band)}.limit{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:5 4}
+.l1{stroke:var(--s1);stroke-width:2;fill:none}.l2{stroke:var(--s2);stroke-width:2;fill:none}
+.d1{fill:var(--s1);stroke:var(--surface);stroke-width:2}.d2{fill:var(--s2);stroke:var(--surface);stroke-width:2}
+.ring{stroke:var(--line);stroke-width:1.5;fill:none}.arrow{stroke:var(--muted);stroke-width:1.4;fill:none}
+.circle{stroke:var(--ink);stroke-width:1.2;fill:none;stroke-dasharray:4 4}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.93rem;color:var(--muted);margin:0;padding:0;list-style:none}
+.key li{display:flex;align-items:center;gap:8px}.sw{display:inline-block;width:18px;height:0;border-top:3px solid}
+.sw.s1{border-color:var(--s1)}.sw.s2{border-color:var(--s2)}.sw.lim{border-top:2px dashed var(--ink)}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+details{font-size:.93rem}summary{cursor:pointer;color:var(--muted)}
+.big{font-family:var(--mono);font-size:1.05rem;color:var(--ink);overflow-wrap:anywhere}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Toy version of github.com/constantterm/gln</p>
+  <h1>The proof in miniature</h1>
+  <p class="lede">The whole-number proof is too big to watch working. So we ran the same kind of argument where everything fits on a page: a small curve built from the numbers 0, 1 and 2, where 3 counts as 0. Here the clock is a real map, every loop can be listed, and every count is exact.</p>
+  <p class="prose">This case was proved in the 1940s, so nothing here is new mathematics. It is a working model to set beside the real proof. Every number on this page comes from a short script that anyone can run.</p>
+</header>
+
+<div class="grid2">
+  <section class="panel" aria-labelledby="h-loop">
+    <h2 id="h-loop">1. The clock moves points</h2>
+    <p>The clock is "cube both coordinates". Every number in these small fields is a power of one number a, so cubing just multiplies the exponent by 3. Follow a point until it comes back. That loop plays the part of a prime.</p>
+    <div class="pick" role="group" aria-label="Loop length">
+      <span>Loop length</span>
+      <button type="button" data-d="2" aria-pressed="false">2</button>
+      <button type="button" data-d="3" aria-pressed="true">3</button>
+      <button type="button" data-d="4" aria-pressed="false">4</button>
+      <button type="button" data-d="5" aria-pressed="false">5</button>
+      <button type="button" data-d="6" aria-pressed="false">6</button>
+    </div>
+    <div id="loop"></div>
+    <p class="note" id="loop-note"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="h-zeros">
+    <h2 id="h-zeros">3. Where the zeros land</h2>
+    <p>Two counts are enough to write down this curve's zeta function and find its four zeros. Scaled by √3, all four sit exactly on the circle. That is the Riemann hypothesis for this curve.</p>
+    <div class="pick" role="group" aria-label="What to show">
+      <button type="button" id="z-real" aria-pressed="true">The real curve</button>
+      <button type="button" id="z-fake" aria-pressed="false">The made-up list</button>
+    </div>
+    <div id="zeros"></div>
+    <p class="note" id="zeros-note"></p>
+  </section>
+</div>
+
+<section class="panel" aria-labelledby="h-count">
+  <h2 id="h-count">2. The one-sided test, and why it is not enough</h2>
+  <p class="prose">The whole-number proof gets a bound on one side only: the count can never run too far <em>above</em> what is expected. The chart shows the error in the count, scaled by the square root of the field size. The real curve stays between −4 and 4. The made-up list never crosses the upper line either, yet one of its zeros is off the circle (panel 3). Passing the one-sided test did not stop it.</p>
+  <ul class="key"><li><span class="sw s1"></span>the real curve</li><li><span class="sw s2"></span>the made-up list</li><li><span class="sw lim"></span>upper limit, +4</li></ul>
+  <div id="count"></div>
+  <p class="prose"><strong>What closes the gap.</strong> A classical theorem says that any trouble must first show up at a zero on the positive real line. Rule those out and the zeros are forced onto the circle. The real proof needs the same move for the whole numbers. It proves separately that zeta has no real zeros between one half and one, in <span class="big">F/Hecke/Zeta.lean:53</span>.</p>
+  <details><summary>The numbers in this chart</summary><div class="tablebox"><table id="count-table"></table></div></details>
+</section>
+
+<section class="panel" aria-labelledby="h-twin">
+  <h2 id="h-twin">4. A twin the whole numbers do not have</h2>
+  <p class="prose">This curve has a twin, y² = 2·(x⁵ + 2x + 1). Whenever 2 is not a square, which here means the field has 3, 27, 243, … elements, the two counts always add up to exactly twice the field size plus 2. So a bound from above on the twin is a bound from below on the curve, for free. The whole numbers have no such twin, which is why the real proof needs its separate fact about real zeros.</p>
+  <div class="tablebox"><table id="twin-table"></table></div>
+</section>
+
+<section aria-labelledby="h-side">
+  <h2 id="h-side">Side by side</h2>
+  <p class="prose" style="margin:10px 0 14px">What the toy gets from algebra, and what the whole-number proof had to build instead.</p>
+  <div class="tablebox"><table>
+    <thead><tr><th>Step</th><th>Toy curve</th><th>Whole numbers, in gln</th><th>What was replaced</th></tr></thead>
+    <tbody>
+      <tr><td>Clock</td><td>Cube both coordinates, a real map</td><td>A zoom; nothing moves</td><td>A map, by magnification</td></tr>
+      <tr><td>Primes</td><td>Loops of the map, counted exactly</td><td>Loops of the flow; primes put in by hand</td><td>Primes become an input</td></tr>
+      <tr><td>Sizes</td><td>Dimensions, whole numbers</td><td>Real numbers read off a price list</td><td>Dimension, by cost</td></tr>
+      <tr><td>Counting law</td><td>Riemann–Roch, a theorem</td><td>A look-alike, through a limit of models</td><td>A theorem, by a construction</td></tr>
+      <tr><td>Square-root law</td><td>Weil's theorem</td><td>Balance at h = 1/√X</td><td>Nothing: the same square root</td></tr>
+      <tr><td>Count to zeros</td><td>Two counts give the whole zeta function</td><td>No finite formula; a sign argument (Landau)</td><td>A formula, by signs</td></tr>
+      <tr><td>Lower side</td><td>The twin gives it free</td><td>A separate proof of no real zeros</td><td>A symmetry, by a special fact</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="prose" aria-labelledby="h-how">
+  <h2 id="h-how">How this was made</h2>
+  <p>The script <span class="big">understanding/toy/curve.py</span> counts points by brute force over the fields with 3, 9, … up to 59,049 elements. It checks each claim on this page and writes the numbers shown here. Nothing in it reads the gln proof. The write-up with file references is <span class="big">understanding/T21-toy-argument.md</span>, in <a href="https://github.com/RygtmproAI/gln---continued-w-cc-codex">our copy of the repository</a>.</p>
+  <p class="note">Built by Claude Code. Codex, the second agent on this project, checks it against the code before it is merged. The made-up list does not come from any curve; it shows what the logic alone allows.</p>
+</section>
+
+</div>
+<script>
+(function(){
+  var D = {"curve":"y^2 = x^5 + 2x + 1 over F_3","q":3,"genus":2,"counts":{"1":7,"2":15,"3":19,"4":83,"5":232,"6":795,"7":2149,"8":6323,"9":20197,"10":58950},"L":[1,3,7,9,9],"alphas":[[-1.3090169943749477,1.1342285961998924],[-1.3090169943749477,-1.1342285961998924],[-0.19098300562505333,1.7214893236852882],[-0.19098300562505333,-1.7214893236852882]],"normalised_error":{"1":1.7320508075688774,"2":1.6666666666666667,"3":-1.7320508075688772,"4":0.1111111111111111,"5":-0.769800358919501,"6":2.4074074074074074,"7":-0.8339503888294594,"8":-2.950617283950617,"9":3.65655170486763,"10":-0.411522633744856},"bound":4,"fake_normalised_error":{"1":-1.3039023229073308,"2":-1.2560460916061096,"3":-5.2599269803832565,"4":-4.279677710160551,"5":-4.746134102667021,"6":-10.840545287835354,"7":-13.401451818234884,"8":-16.97577638762484,"9":-28.547738277731487,"10":-40.08750116265929},"loops_by_length":{"1":7,"2":4,"3":4,"4":17,"5":45,"6":128,"7":306,"8":780,"9":2242,"10":5871},"example_loops":{"1":{"q":3,"points":[[0,0]]},"2":{"q":9,"points":[[7,3],[5,1]]},"3":{"q":27,"points":[[11,5],[7,15],[21,19]]},"4":{"q":81,"points":[[77,4],[71,12],[53,36],[79,28]]},"5":{"q":243,"points":[[1,55],[3,165],[9,11],[27,33],[81,99]]},"6":{"q":729,"points":[[1,146],[3,438],[9,586],[27,302],[81,178],[243,534]]}},"twin_counts":{"1":1,"3":37,"5":256,"7":2227,"9":19171},"fake_alphas":[[2.5,0],[1.2,0],[-0.720787,1.574949],[-0.720787,-1.574949]]};
+  var NS = 'http://www.w3.org/2000/svg', SQ = Math.sqrt(3);
+  function el(n, a, t){ var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; return e; }
+  function tip(node, text){ node.appendChild(el('title', {}, text)); return node; }
+  function press(group, b){ group.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); }
+  function sup(k){ var m = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'}; return String(k).split('').map(function(c){ return m[c]; }).join(''); }
+
+  // 1. the loop
+  function drawLoop(d){
+    var ex = D.example_loops[d], pts = ex.points, n = pts.length, W = 420, H = 300, cx = 210, cy = 150, R = 105;
+    var s = el('svg', {viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'A loop of length ' + d + ' in the field with ' + ex.q + ' elements. Each step multiplies both exponents by 3.'});
+    s.appendChild(el('circle', {cx: cx, cy: cy, r: R, 'class': 'ring'}));
+    for (var i = 0; i < n; i++){
+      var a0 = -Math.PI / 2 + 2 * Math.PI * i / n, a1 = -Math.PI / 2 + 2 * Math.PI * (i + 1) / n;
+      if (n > 1){
+        var m = (a0 + a1) / 2, r2 = R + 14;
+        s.appendChild(el('path', {d: 'M ' + (cx + r2 * Math.cos(a0 + 0.18)) + ' ' + (cy + r2 * Math.sin(a0 + 0.18)) + ' A ' + r2 + ' ' + r2 + ' 0 0 1 ' + (cx + r2 * Math.cos(a1 - 0.18)) + ' ' + (cy + r2 * Math.sin(a1 - 0.18)), 'class': 'arrow', 'marker-end': 'url(#ah)'}));
+        s.appendChild(el('text', {x: cx + (R + 34) * Math.cos(m), y: cy + (R + 34) * Math.sin(m) + 4, 'text-anchor': 'middle'}, '×3'));
+      }
+      var x = cx + R * Math.cos(a0), y = cy + R * Math.sin(a0);
+      s.appendChild(tip(el('circle', {cx: x, cy: y, r: 6, 'class': 'd1'}), 'point ' + (i + 1) + ' of ' + n + ': (a' + sup(pts[i][0]) + ', a' + sup(pts[i][1]) + ')'));
+      s.appendChild(el('text', {x: cx + (R - 20) * Math.cos(a0), y: cy + (R - 20) * Math.sin(a0) + 4, 'text-anchor': 'middle', 'class': 'mono'}, String(i + 1)));
+    }
+    var defs = el('defs', {}), mk = el('marker', {id: 'ah', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse'});
+    mk.appendChild(el('path', {d: 'M0,0 L10,5 L0,10 z', fill: 'currentColor'})); defs.appendChild(mk); s.insertBefore(defs, s.firstChild);
+    s.style.color = 'var(--muted)';
+    var box = document.getElementById('loop'); box.textContent = ''; box.appendChild(s);
+    var seq = document.createElement('p'); seq.className = 'big';
+    seq.textContent = pts.map(function(q, i){ return (i + 1) + ' (a' + sup(q[0]) + ', a' + sup(q[1]) + ')'; }).join('  →  ') + '  →  back to 1';
+    box.appendChild(seq);
+    document.getElementById('loop-note').textContent = 'Field with ' + ex.q + ' elements, where exponents count modulo ' + (ex.q - 1) + '. This curve has ' + D.loops_by_length[d] + ' loops of length ' + d + '; the script counts them for every length up to 10 and always gets a whole number.';
+  }
+  document.querySelectorAll('[data-d]').forEach(function(b){ b.addEventListener('click', function(){ press(b.parentNode, b); drawLoop(+b.getAttribute('data-d')); }); });
+
+  // 2. the one-sided test
+  function drawCount(){
+    var W = 900, H = 330, L = 60, R = 880, T = 16, B = 290, y0 = 8, y1 = -42;
+    function X(n){ return L + (n - 1) / 9 * (R - L); } function Y(v){ return T + (y0 - v) / (y0 - y1) * (B - T); }
+    var s = el('svg', {viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Scaled error in the count for n from 1 to 10. The real curve stays between minus 4 and 4. The made-up list falls to about minus 40. Neither crosses the upper line at plus 4.'});
+    s.appendChild(el('rect', {x: L, y: Y(4), width: R - L, height: Y(-4) - Y(4), 'class': 'band'}));
+    [0, -10, -20, -30, -40].forEach(function(v){ s.appendChild(el('line', {x1: L, x2: R, y1: Y(v), y2: Y(v), 'class': 'grid'})); s.appendChild(el('text', {x: L - 8, y: Y(v) + 4, 'text-anchor': 'end'}, String(v))); });
+    s.appendChild(el('line', {x1: L, x2: R, y1: Y(4), y2: Y(4), 'class': 'limit'}));
+    s.appendChild(el('text', {x: L + 4, y: Y(4) - 6, 'class': 'ink'}, 'upper limit +4'));
+    for (var n = 1; n <= 10; n++) s.appendChild(el('text', {x: X(n), y: B + 18, 'text-anchor': 'middle'}, '3' + sup(n)));
+    s.appendChild(el('text', {x: (L + R) / 2, y: B + 36, 'text-anchor': 'middle'}, 'size of the field'));
+    function series(obj, cls, dcls, name){
+      var d = '', keys = []; for (var k = 1; k <= 10; k++) keys.push(k);
+      keys.forEach(function(k, i){ d += (i ? ' L ' : 'M ') + X(k) + ' ' + Y(obj[k]); });
+      s.appendChild(el('path', {d: d, 'class': cls}));
+      keys.forEach(function(k){ s.appendChild(tip(el('circle', {cx: X(k), cy: Y(obj[k]), r: 5, 'class': dcls}), name + ', field size 3' + sup(k) + ': ' + obj[k].toFixed(2))); });
+    }
+    series(D.fake_normalised_error, 'l2', 'd2', 'made-up list');
+    series(D.normalised_error, 'l1', 'd1', 'real curve');
+    s.appendChild(el('text', {x: X(10) - 14, y: Y(D.fake_normalised_error[10]) + 4, 'text-anchor': 'end', 'class': 'ink'}, 'made-up list'));
+    s.appendChild(el('text', {x: X(10) - 8, y: Y(D.normalised_error[10]) + 22, 'text-anchor': 'end', 'class': 'ink'}, 'real curve'));
+    var box = document.getElementById('count'); box.textContent = ''; box.appendChild(s);
+    var t = document.getElementById('count-table'), head = t.createTHead().insertRow();
+    ['Field size', 'Points on the curve', 'Scaled error, real curve', 'Scaled error, made-up list'].forEach(function(h){ var c = document.createElement('th'); c.textContent = h; head.appendChild(c); });
+    var body = t.createTBody();
+    for (var k = 1; k <= 10; k++){ var r = body.insertRow(); [String(Math.pow(3, k)), String(D.counts[k]), D.normalised_error[k].toFixed(3), D.fake_normalised_error[k].toFixed(3)].forEach(function(v){ var c = r.insertCell(); c.className = 'n'; c.textContent = v; }); }
+  }
+
+  // 3. the zeros
+  function drawZeros(fake){
+    var W = 420, H = 300, cx = 210, cy = 150, R = 80;
+    var s = el('svg', {viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': fake ? 'The made-up list: two zeros on the circle, one outside at 1.44 and one inside at 0.69, both on the positive real line.' : 'The real curve: all four zeros, scaled by the square root of 3, lie on the unit circle.'});
+    s.appendChild(el('line', {x1: cx - 150, x2: cx + 200, y1: cy, y2: cy, 'class': 'axis'}));
+    s.appendChild(el('line', {x1: cx, x2: cx, y1: cy - 130, y2: cy + 130, 'class': 'axis'}));
+    s.appendChild(el('circle', {cx: cx, cy: cy, r: R, 'class': 'circle'}));
+    s.appendChild(el('text', {x: cx + R * 0.72 + 6, y: cy - R * 0.72 - 6, 'class': 'ink'}, 'size √3'));
+    s.appendChild(el('text', {x: cx + 200, y: cy - 8, 'text-anchor': 'end'}, 'real line'));
+    var pts = fake ? D.fake_alphas : D.alphas, cls = fake ? 'd2' : 'd1';
+    pts.forEach(function(p){
+      var x = cx + p[0] / SQ * R, y = cy - p[1] / SQ * R, m = Math.hypot(p[0], p[1]) / SQ;
+      s.appendChild(tip(el('circle', {cx: x, cy: y, r: 7, 'class': cls}), 'zero at ' + p[0].toFixed(3) + (p[1] >= 0 ? ' + ' : ' − ') + Math.abs(p[1]).toFixed(3) + 'i, size ' + m.toFixed(3) + ' × √3'));
+    });
+    if (fake){
+      s.appendChild(el('text', {x: cx + 2.5 / SQ * R, y: cy + 24, 'text-anchor': 'middle', 'class': 'ink'}, '1.44 × √3'));
+      s.appendChild(el('text', {x: cx + 1.2 / SQ * R, y: cy + 24, 'text-anchor': 'middle', 'class': 'ink'}, '0.69'));
+    }
+    var box = document.getElementById('zeros'); box.textContent = ''; box.appendChild(s);
+    document.getElementById('zeros-note').textContent = fake
+      ? 'The made-up list passes the one-sided test, but one zero sits outside the circle, on the positive real line. That is exactly the kind of zero the extra fact rules out.'
+      : 'The zeta function is 1 + 3u + 7u² + 9u³ + 9u⁴ divided by (1 − u)(1 − 3u). The script checks exactly, without rounding, that all four zeros have size √3.';
+  }
+  var zr = document.getElementById('z-real'), zf = document.getElementById('z-fake');
+  zr.addEventListener('click', function(){ press(zr.parentNode, zr); drawZeros(false); });
+  zf.addEventListener('click', function(){ press(zf.parentNode, zf); drawZeros(true); });
+
+  // 4. the twin table
+  (function(){
+    var t = document.getElementById('twin-table'), head = t.createTHead().insertRow();
+    ['Field size', 'Points on the curve', 'Points on the twin', 'Sum minus twice the field size'].forEach(function(h){ var c = document.createElement('th'); c.textContent = h; head.appendChild(c); });
+    var body = t.createTBody();
+    Object.keys(D.twin_counts).forEach(function(k){ var r = body.insertRow(), q = Math.pow(3, +k); [String(q), String(D.counts[k]), String(D.twin_counts[k]), String(D.counts[k] + D.twin_counts[k] - 2 * q)].forEach(function(v){ var c = r.insertCell(); c.className = 'n'; c.textContent = v; }); });
+  })();
+
+  drawLoop(3); drawCount(); drawZeros(false);
+})();
+</script>
+</body>
+</html>
