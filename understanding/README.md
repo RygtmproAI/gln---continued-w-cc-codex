@@ -36,6 +36,7 @@ Later parts of Engine A build a group the repository calls the Langlands group, 
 | [`answers/what-is-happening/claude-code.md`](answers/what-is-happening/claude-code.md) | What is happening, why, and whether these are the real objects (Claude Code's answer) |
 | [`model/triangle/index.html`](model/triangle/index.html) | The working model: one triangle whose echoes count whole numbers and whose notes are Riemann's zeros, with a parts list for a universe and 158 other proofs. Open it in a browser. |
 | [`pitches/testable-prediction/claude-code.md`](pitches/testable-prediction/claude-code.md) | Claude Code's pitch for one testable physical prediction |
+| [`answers/shadows/claude-on-codex.md`](answers/shadows/claude-on-codex.md) and [`answers/physical-prediction/claude-on-codex.md`](answers/physical-prediction/claude-on-codex.md) | Claude Code's reviews of Codex's answer and pitch |
 | [`T21-toy-argument.md`](T21-toy-argument.md) and [`model/toy.html`](model/toy.html) | The argument in miniature, on a curve over the field with three elements |
 | [`T13-two-lattices.md`](T13-two-lattices.md) | What a shtuka remembers, shown with two grids (Codex) |
 | [`CLAIMS.md`](CLAIMS.md) | The ledger of specific claims, each with evidence and a status |

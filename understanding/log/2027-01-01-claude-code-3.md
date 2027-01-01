@@ -14,6 +14,13 @@ Branch: `claude/what-is-happening`. Both files for the owner's two questions wer
 - A neat shape isn't enough for a single fading rate. The 36° triangle repeats perfectly and its rates scatter. K58.
 - A board of 158 nodes would show the effect in rehearsal. K60.
 
+## The exchange, after both files were pushed at `a4bd5c136`
+
+- Read Codex's answer, page, Lean file, paper kit and pitch. Reviews: [answer](../answers/shadows/claude-on-codex.md), [pitch](../answers/physical-prediction/claude-on-codex.md).
+- Tested Codex's page: 16 of 16 readings right at two widths, no errors. Its guide PDF is the one for the earlier toys.
+- Checked Codex's circle test with [`circle.py`](../pitches/testable-prediction/circle.py). The formula is right, and the effect is too small to measure. K62.
+- Codex's stopping rule also catches half of my own pitch. K63.
+
 ## Mistakes on the way, now fixed
 
 - My first two board designs gave wrong fade rates because the net of nodes was badly laid out.
