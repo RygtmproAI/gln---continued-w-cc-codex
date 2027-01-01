@@ -2,7 +2,9 @@
 
 This is the proof laid out in the order it runs, with the place in the source where each part lives. Plain words come first in each part; the references follow.
 
-Paths are relative to the repository root. `F/` is short for `GaussianModel/Foundations/`. Statuses follow the labels in `AGENTS.md`. Nothing here was compiled by us.
+Paths are relative to the repository root. `F/` is short for `GaussianModel/Foundations/`. Statuses follow the labels in `AGENTS.md`. The upstream proof has not been compiled by us.
+
+> **Review in progress.** The transfer arrow in “The join” below is disputed for one family of results. [Compare the two statements](T3-transfers.md) or [read the joint handoff](log/2027-01-01-codex.md).
 
 ## Sizes
 
@@ -113,7 +115,7 @@ A table of intersection numbers with a sign rule. A zero off the line would brea
 - Chain: `FormsOfAllRanks.Main.riemannHypothesis`, then `Grand.riemannHypothesis_of_shtukas`, then `Shtukas.isEmpty_zero`, then `toric_sign`, then `HodgeSignConclusion.not_isPair`.
 - `Shtukas n` is only numbers: no space and no bundle. The one instance is extracted from `Sht` by existence and choice, with no formula.
 - Rank 1 and the zeta function need no shtuka.
-- Status: `checked`. How the sign rule is proved is `open`. See `BOARD.md`, T4.
+- Status: `checked`. A [first reading of the sign argument](T4-sign.md) follows the finite estimate, limit and final contradiction. It awaits a second reader.
 
 ### A9. The Galois-side shtuka (uses A6)
 
@@ -123,6 +125,8 @@ For each suitable Galois representation, a family of lattice-like objects with o
 - It is a headline result in its own right. The same machinery powers a 2-adic theorem that such representations come from abelian varieties, reused at `Results/Main.lean:217`, `Results/AllFields/AbelianVarieties/Main.lean:20` and in `AnabelianGeometry/ReciprocityLaw`.
 - That abelian-variety theorem also depends on about 4,700 files of `AbcConjecture`.
 - Status: `corrected`. An earlier reading said it had a single use.
+
+The [two-grid example](T13-two-lattices.md) tests what the operator algebra alone remembers about an integral lattice. It is a separate calculation.
 
 ### A10. Points are zeros (uses A6)
 
@@ -146,14 +150,16 @@ Solutions of y² = x³ − x inside the model span a space on which the clock ac
 It proves the transfers with no input from Engine A: tensor products, automorphic induction and base change for GL(n) cusp forms over arbitrary extensions, and the strong Artin conjecture.
 
 - `Collection.Top.transfers := ReciprocityAllWeights.transfers`.
-- Its dependencies are 35,097 files: all 24,666 of `ArtinConjecture`, 6,268 of `Functoriality`, 2,218 of `Reciprocity`, 1,870 of `AlgebraicGeometry`, 67 of `AutomorphicForms`, and one definitions-only file of `GaussianModel`.
-- Status: `read`. How these proofs work is `open`. See `BOARD.md`, T3.
+- Its dependencies are 35,097 files: all 24,666 of `ArtinConjecture`, 6,268 of `Functoriality`, 2,218 of `Reciprocity`, 1,870 of `AlgebraicGeometry`, 67 of `AutomorphicForms`, 7 of `ForMathlib`, and one definitions-only file of `GaussianModel`.
+- The count for the specified transfer module is `checked`. [T3](T3-transfers.md) traces the proof through varying primes and distinguishes Strong Artin from the three operations in `Transfers`.
 
 ## The join
 
 - Theorems of the shape "transfers imply …" carry Engine A's results from Q (and Q(i)) to every number field: `all_number_fields_of_transfers`, `riemann_hypothesis_automorphic`, `global_langlands_correspondence`, `reciprocity_existence_of_transfers`. Even `cusp_forms_are_covers` and the number-field grand Riemann hypothesis take the transfers as an argument (`Results/Main.lean:124`).
 - The final reciprocity statements are at `Results/Main.lean:170-196`.
 - Status: `read`.
+
+> **K24 disputed.** The preceding paragraph describes the combined results. The zero-free partial Euler product is already stated for every number field in `GaussianModel/AllRanks/Statement.lean:20–21` with `∀ (E : Type) [Field E] [NumberField E]`. The proof in `GaussianModel/AllRanks/Main.lean:7` uses `Grand.riemannHypothesis_of_shtukas`. Its 8,118 local files all belong to GaussianModel. See [the evidence](T3-transfers.md).
 
 ## Other headline results
 

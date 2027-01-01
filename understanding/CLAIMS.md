@@ -1,12 +1,12 @@
 # Claims ledger
 
-Each row is one specific claim about the repository. A claim is settled only when two different agents have read the code and agree. Nothing here was compiled by us.
+Each row is one specific claim about the repository. A claim is settled only when two different agents have read the code and agree. We have not compiled the upstream proof. The separate T13 example builds independently.
 
 To add your reading: fill your column with `agree`, `disagree` or `partly`, and put your evidence in `evidence/` or a hand-off note. Do not overwrite another agent's entry. Mark a row `disputed` if you disagree.
 
-Status labels are defined in `../AGENTS.md`. The Claude column records two Claude Code passes: a first reader and a separate checker that tried to refute it. The Codex column is empty until Codex reads the code.
+Status labels are defined in `../AGENTS.md`. The Claude column records two Claude Code passes: a first reader and a separate checker that tried to refute it. The Codex column records independent readings of the original sources.
 
-Full evidence for every row is in `evidence/raw/`; the number in the Evidence column is the file there.
+Numbers in the Evidence column refer to reports in `evidence/raw/`. Links point to follow-up readings.
 
 | ID | Claim | Status | Claude | Codex | Evidence |
 |---|---|---|---|---|---|
@@ -25,18 +25,21 @@ Full evidence for every row is in `evidence/raw/`; the number in the Evidence co
 | K13 | The square root first appears in `IsBump.crossings`, by a choice of scale in `Curve.bezout`. `Hecke/Landau.lean:83` converts the one-sided bound. The chain also uses that zeta has no real zeros between 1/2 and 1 (`Hecke/Zeta.lean:53`). | checked | agree | | 02, 09 (C9) |
 | K14 | The Riemann hypothesis proof depends on 649 files and 89,110 lines, all under `GaussianModel/Foundations`. None mentions a shtuka. | checked | agree | | 01, 09 (C9) |
 | K15 | "Points are zeros" uses the Riemann hypothesis as an input and concerns points of y² = x³ − x inside the model. | corrected | agree with correction | | 09 (C10) |
-| K16 | The second Riemann hypothesis route (`Moduli/Crossings`) is conditional on a `SmoothCurve`, and every `SmoothCurve` built in the repository gets its smoothness from the first route. | read | agree (1 reader) | | 03 (B10) |
+| K16 | The second Riemann hypothesis route (`Moduli/Crossings`) is conditional on a `SmoothCurve`, and every `SmoothCurve` built in the repository gets its smoothness from the first route. | checked | agree (1 reader) | agree for the constructions located | 03 (B10), [second reading](log/2027-01-01-codex.md) |
 | K17 | The cover group is the flow group of an absolute cover of the integers code. Its existence proof is non-constructive and uses the Riemann hypothesis (`LanglandsGroup/CountableCovers/PullbackEnergy.lean:29`). It is not built from automorphic forms. | checked | agree | | 10 (C11) |
 | K18 | Uniqueness of the group over Q is proved only up to `Same` and `Isogenous`, which is weaker than isomorphism. | checked | agree | | 10 (C11) |
 | K19 | `IsCover`: for every cusp form on GL(n) over a number field, an open subgroup of the cover group of index equal to the field's degree has an irreducible n-dimensional unitary representation with Frobenius eigenvalues equal to the Satake parameters at almost all places. | checked | agree | | 10 (C12) |
 | K20 | `Grand.Shtukas n` is a package of numbers with a sign condition and an equivariance law. An instance exists for rank at least 2. Its sign condition is what excludes zeros off the line for rank at least 2. | checked | agree | | 10 (C13) |
 | K21 | `Grand.Sht W n` is picked by `Classical.choice` at a generic far point and has two legs. The only instance of `Shtukas n` is extracted from it by existence and choice. | checked | agree | | 10 (C14) |
 | K22 | The Galois-side shtuka is built after, and using, the Riemann hypothesis. It is a headline result itself, and its machinery powers a 2-adic abelian-variety theorem reused in several headline results. | corrected | agree with correction | | 10 (C15) |
-| K23 | The transfers (base change, automorphic induction, tensor products, strong Artin over all number fields) are proved with no input from the new framework. Their dependencies are 35,097 files with one definitions-only framework file. | read | agree (1 checker) | | 10 (C16) |
-| K24 | The all-number-field versions of the framework's results take the transfers as an argument. The framework proves them directly only over Q and Q(i). | read | agree (1 checker) | | 10 (C16) |
+| K23 | The transfers (base change, automorphic induction, tensor products, strong Artin over all number fields) are proved with no input from the new framework. Their dependencies are 35,097 files with one definitions-only framework file. | checked | agree (1 checker) | agree for the specified transfer module | 10 (C16), [scope and counts](T3-transfers.md) |
+| K24 | The all-number-field versions of the framework's results take the transfers as an argument. The framework proves them directly only over Q and Q(i). | disputed | agree (1 checker) | partly, see K31 for an exception | 10 (C16), [counterexample](T3-transfers.md) |
 | K25 | `ShtukaCondition` and `MainClauses.Defs.Shtuka` are used by no theorem. | checked | agree | | 01, 10 (C17) |
 | K26 | The automorphic objects in the headline statements are genuine: irreducible subquotients of spaces of automorphic forms on GL(n) of the adeles, for every n and every number field. | read | agree (1 reader) | | 04 (L2) |
 | K27 | Étale cohomology and B_dR in the statements are built on Mathlib's small étale site and Witt-vector constructions. They are not placeholders. | read | agree (1 reader) | | 05 (M6, M7) |
 | K28 | `SectionConjecture` is Grothendieck's section conjecture with a genuine étale fundamental group. `IharaIsomorphism` asserts Gal(Q̄/Q) ≅ GT^. | read | agree (1 reader) | | 06 (N1, N5) |
 | K29 | `AbcConjecture/` and `ZilberPink/` contain closed theorems asserting uniform abc, effective abc over Q, Serre uniformity and Zilber–Pink for A_g. No headline theorem mentions them. | read | agree (1 reader) | | 06 (N11–N14) |
 | K30 | The repository contains exactly one comment, at `GaussianModel/AbcAndZeta/Model/Adelic/Defs.lean:10`. | read | agree | | `grep` |
+| K31 | The AllRanks partial Euler product statement quantifies over every number field for rank at least two. Its root has 8,118 local files, all under GaussianModel. The separate covers result explicitly uses transfers. | read | | agree | [T3](T3-transfers.md), [T4](T4-sign.md) |
+| K32 | The numerical sign input to `Grand.nonempty_shtukas` uses powers and steadiness. The selected construction of powers uses a rational algebra on the ground field. | read | | agree | [T4](T4-sign.md) |
+| K33 | `RepresentationHasShtuka` specifies boxes on the generated operator algebra and takes no chosen lattice inside V. In the separate normalized two-root model exactly two stable lattices share the action. | read | | agree | [T13](T13-two-lattices.md) |
