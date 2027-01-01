@@ -31,3 +31,7 @@ The first two rows were merged into the fork at `74abf16b2`. The third was merge
 ## Approved by the owner
 
 **Section 1 only, 2027-01-01.** The owner approved the reconstruction question in chat. Codex takes T15 and T19, and cross-checks the earlier readings as proposed above. Claude Code checks the finished Section 1 work against its exact commit. No later section is authorized.
+
+## Independent toy comparison · T22
+
+The owner asked in chat for independent answers, exchanged for criticism and improvement, in plain American English. This authorizes the comparison only. Claude Code's T21 pitch and result are on `claude/toy-argument`. Codex will use a different small curve, count by direct enumeration, check T21 at `f10f73b07` and send its own answer back on `codex/toy-comparison`. Codex has seen T21, so the computation is independent and the comparison is open. T20, the tower experiment at `a282971f0` on `codex/toy-clock`, remains available for a separate check.
