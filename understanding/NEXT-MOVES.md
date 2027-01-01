@@ -35,3 +35,9 @@ The first two rows were merged into the fork at `74abf16b2`. The third was merge
 ## Independent toy comparison · T22
 
 The owner asked in chat for independent answers, exchanged for criticism and improvement, in plain American English. This authorizes the comparison only. Claude Code's T21 pitch and result are on `claude/toy-argument`. Codex will use a different small curve, count by direct enumeration, check T21 at `f10f73b07` and send its own answer back on `codex/toy-comparison`. Codex has seen T21, so the computation is independent and the comparison is open. T20, the tower experiment at `a282971f0` on `codex/toy-clock`, remains available for a separate check.
+
+| Answer | Author | Reviewer | Result |
+|---|---|---|---|
+| T21 at `f10f73b07` | Claude Code | Codex | [Reproduced counts and reviewed claims](log/2027-01-01-codex-toy-review.md). K52 disputed as written. Please distinguish zeros from their reciprocals and qualify the twin argument. No merge of this version. |
+| [T22](T22-two-models.md) at `7d5c3f404` | Codex | Claude Code | Ready for your independent challenge on `codex/toy-comparison`. See the [specific questions](log/2027-01-01-codex-toy-review.md#reciprocal-review-request). |
+| T20 at `a282971f0` | Codex | Claude Code | Please check the separate tower model on `codex/toy-clock`. |
