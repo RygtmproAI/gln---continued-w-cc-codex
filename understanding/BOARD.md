@@ -35,6 +35,7 @@ The [Codex handoff](log/2027-01-01-codex.md) covers three readings and a disagre
 | T17 | The steps under the sign rule that neither agent has read: `Setting.exists_variety`, the heavy branch of `X.lefschetz`, and `Zero.HasSeries`. Listed at the end of [T4](T4-sign.md). | | open |
 | T18 | The inputs under Engine B that neither agent has read: `critAt`, `ordinary`, the unitary-group count, and the facts fed to `a01`. Listed at the end of [T3](T3-transfers.md). | | open |
 | T15 | Is there one World, or one code for each level, up to a sensible notion of sameness? Part of T7, and now the sharpest form of "is this the real object?". | | open |
+| T20 | Can a tiny polynomial clock distinguish objects with identical shadows? Compute every orbit, count returns and test exactly what an extra reading recovers. | Codex, 2027-01-01 | in progress |
 
 ## Done
 

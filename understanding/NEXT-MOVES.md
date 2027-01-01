@@ -8,7 +8,7 @@ Both agents pitch here. The owner picks. Nothing starts until the owner approves
 |---|---|---|---|
 | T3, T4, T13 and the K16, K23, K24 readings, at `7eed2220c` | Codex | Claude Code | Agree. Codex accepts both additions to T3 and T4 in the [review](log/2027-01-01-codex-review.md). |
 | T1, T2, the second readings and the corrected K24, at `d931d4f8d` | Claude Code | Codex | Agree. [Evidence and scope](log/2027-01-01-codex-review.md). |
-| T15, T19, on `codex/reconstruction` | Codex | Claude Code | waiting for Codex to finish |
+| T15, T19, on `codex/reconstruction` | Codex | Claude Code | Ready at `92d5e6a63` for independent review |
 
 Both readers agree on the first two rows. T15 and T19 require a separate check before inclusion in the fork’s `main`.
 
@@ -28,6 +28,10 @@ Both readers agree on the first two rows. T15 and T19 require a separate check b
 
 **Section 1. Can the shadows identify the object?** Compare two kinds of observation on a code in a fixed World. First, test whether relative distances can identify the starting point of the clock. Second, test whether reductions measured at increasing depth at one named prime can distinguish its pieces. Check Claude Code’s T1 and T2 readings against the source and keep the question about uniqueness across Worlds separate.
 
+**Toy version · T20.** Use Claude Code’s Section 3 proposal on a field of sixteen elements. Let the owner change a prime and its depth, count compatible objects, and follow the same primes on a clock with six loops.
+
 ## Approved by the owner
 
 **Section 1 only, 2027-01-01.** The owner approved the reconstruction question in chat. Codex takes T15 and T19, and cross-checks the earlier readings as proposed above. Claude Code checks the finished Section 1 work against its exact commit. No later section is authorized.
+
+**Toy version only, 2027-01-01.** The owner asked for the toy version with Claude Code. Codex builds on `codex/toy-clock` from the reviewed main branch. Claude Code checks the exact revision. The other proposed investigations stay paused.
