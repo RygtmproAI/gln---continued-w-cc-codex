@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shadow Lab · Two clocks, one question</title>
+<style>
+:root{--ink:#112e35;--sand:#f8f7f1;--muted:#506465;--teal:#006e61;--line:#cfdbd6;--green:#70e3c7;--gold:#ffd08b}
+*{box-sizing:border-box}body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}main,header,footer{width:min(1160px,93vw);margin:auto}
+header,footer,.row,.steps,nav,.bar{display:flex;align-items:center;gap:12px;justify-content:space-between}header{padding:18px 0;border-bottom:1px solid var(--line)}
+strong{font-weight:650}.brand{font-size:21px;font-weight:700;letter-spacing:-.8px;display:flex;align-items:center;gap:10px}.brand svg{width:33px;height:37px}
+a,button{color:var(--teal);text-underline-offset:3px;font:inherit}header a,nav a{font-size:14px;font-weight:600}button,select,input{cursor:pointer}button,select{background:#fffefa;border:1px solid #b7c9c2;border-radius:9px;font-family:inherit;line-height:1.2;font-size:14px;font-weight:600;padding:10px 14px}button:hover{background:#e4eee9}button:active{transform:translateY(1px)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #d47623;outline-offset:3px}
+h1{font:normal clamp(36px,4vw,53px)/1.03 Georgia,serif;letter-spacing:-.048em;margin:28px 0 12px}h2,h3,p{margin:0}p{color:var(--muted)}.intro{max-width:925px;font-size:17px;line-height:1.5}.intro b{color:var(--ink)}
+.bar{margin:24px 0 19px;flex-wrap:wrap}.steps{gap:4px;background:#e8ebe4;border-radius:12px;padding:4px}.steps button{border:none;background:transparent;color:#415656;padding:13px 19px}.steps button[aria-pressed=true]{background:var(--teal);color:white;box-shadow:0 2px 3px #112e3525}.bar small{font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}article{background:#fffefa;border-radius:19px;box-shadow:0 0 0 1px #16363120;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.title{padding:19px 22px 17px}.title b,.tag{font-size:11px;letter-spacing:.13em;font-weight:700;color:var(--teal);text-transform:uppercase}.title h2{letter-spacing:-.045em;font-size:25px;font-weight:600;margin-top:3px;line-height:1.25}.title p{font-size:14px;margin-top:4px}.picture{color:#eef7f7;position:relative;background:#0b202b}.picture svg{display:block;width:100%;height:auto}
+.controls{padding:18px 22px;display:grid;gap:13px;flex:1;align-content:start}.controls .row{font-size:14px;font-weight:600}.value{font:600 14px monospace;color:var(--teal)}
+input{width:100%;accent-color:var(--teal);margin:0;height:22px}.readout{border-top:1px solid var(--line);padding-top:12px;font-size:15px;color:var(--muted);line-height:1.5}.readout b{color:var(--ink)}.alt{font-size:13px;line-height:1.4}.controls button,.controls select{font-family:inherit;border-radius:7px;padding:7px 9px;font-size:13px}.controls select{color:var(--teal)}
+.explain{border-radius:15px;padding:19px 22px;background:#deeee7;margin:20px 0;display:grid;gap:7px}.explain p{font-size:15px;color:var(--ink)}.explain strong{color:var(--teal)}h3{font-weight:600;font-size:18px;letter-spacing:-.02em}
+details{border:1px solid var(--line);border-radius:12px;margin:12px 0;background:#fffefa}summary{font-weight:600;cursor:pointer;padding:15px 19px}details div{padding:0 19px 20px;max-width:900px}details p+p{margin-top:10px}aside{font-size:15px;padding-top:14px}code{word-break:break-word;color:var(--teal)}
+footer{border-top:1px solid var(--line);margin-top:25px;padding:20px 0 33px;font-size:13px;color:var(--muted);flex-wrap:wrap}footer nav{flex-wrap:wrap}.compact{display:none}#action{background:var(--teal);color:white;width:100%;border:0;padding:13px;margin-top:12px}
+@media(max-width:870px){.grid{grid-template-columns:1fr}.bar{margin-top:17px}.bar small{display:none}.title,.controls{padding:15px 17px}.steps{flex:1;justify-content:stretch}.steps button{flex:1;padding:12px 4px}main,header,footer{width:min(92vw,610px)}.bar{position:sticky;top:0;z-index:3;background:var(--sand);padding:7px 0}.bar #reset{padding:12px 9px}.intro{font-size:15px}.compact{display:block}.title h2{font-size:22px}header a{font-size:13px}.brand{font-size:19px}.brand svg{width:26px}.controls .row,.controls .value{font-size:13px}.readout{font-size:14px}.bar button{font-size:13px}.bar{gap:6px}.row{gap:7px}.title p{font-size:13px}.explain{padding:16px}.intro{line-height:1.43}header{padding:12px 0}h1{margin-top:20px}.bar{margin-bottom:11px}.legend{font-size:13px}.steps{gap:2px}}
+@media(max-width:420px){.bar #reset{padding:12px 6px}.steps button{font-size:12px;white-space:nowrap}.bar #reset{font-size:12px}.title b{font-size:10px}.steps button{padding:12px 3px}header nav{gap:6px}}
+</style>
+</head><body>
+<header><div class="brand"><svg viewBox="0 0 40 45" aria-hidden="true"><path fill="#f1a253" d="M1 31 20 22 39 31 20 41Z"/><path fill="#198775" d="M1 22 20 13 39 22 20 32Z"/><path fill="#123f40" d="M1 13 20 3 39 13 20 23Z"/><path fill="#f7f6f1" d="m13 13 7-3.5 7 3.5-7 3.5Z"/></svg>Shadow Lab</div>
+<nav><a href="#proof">The proof</a><a href="#evidence">Sources</a></nav></header>
+<main>
+<h1>Two clocks, one question</h1>
+<p class="intro"><b>Can the same reading come from two different sources?</b> Compare the proof’s mathematical clock with the expansion of space. Then add a measurement to see what each one reveals.</p>
+<div class="bar"><div class="steps" role="group" aria-label="Observations"><button id="first" aria-pressed="true">1 · First reading</button><button id="second" aria-pressed="false">2 · Add evidence</button></div><small>Compare the method. The two clocks have different laws.</small><button id="reset">Reset</button></div>
+<div class="grid">
+<article><div class="title"><b>Mathematics &nbsp; / &nbsp; current proof</b><h2>Where did the clock start?</h2><p>Two schedules have the same gaps between readings.</p></div>
+<div id="math" class="picture"></div>
+<div class="controls">
+<div class="row"><label for="shift">Shift the second schedule</label><output id="shiftText" class="value"></output></div>
+<input type="range" min="1" max="6" value="3" id="shift">
+<div class="row"><span id="match">All three gaps match</span><button id="glide">Move one step →</button></div>
+<div class="readout" id="mathNote" aria-live="polite"></div>
+<p class="alt">These are positions on the input clock. The actual mathematical pieces are more complex.</p>
+</div></article>
+<article><div class="title"><b>Physics &nbsp; / &nbsp; measured expansion</b><h2>How fast did space expand?</h2><p>Two histories share the same expansion rate today.</p></div>
+<div id="sky" class="picture"></div>
+<div class="controls">
+<div class="row"><label for="epoch">Choose an earlier time</label><output class="value" id="epochText"></output></div>
+<input id="epoch" type="range" min="0" max="7" step="1" value="6">
+<div class="row"><label for="method">Stellar age model</label><select id="method"><option value="0">BC03</option><option value="1">MaStro</option></select></div>
+<div class="readout" id="skyNote" aria-live="polite"></div>
+<p class="alt" id="alt"></p>
+</div></article>
+</div>
+<button id="action" class="compact">Add evidence to both views ↓</button>
+<div class="explain"><h3 id="compareTitle">What both readings leave out</h3>
+<p id="compare"></p>
+<p><strong>Analogy only.</strong> No rule in this exercise turns a prime number into an expansion rate. The physics uses a separate law and astronomical data.</p></div>
+<details id="proof"><summary>What are the 18 million lines saying?</summary><div>
+<p>The repository contains many mathematical arguments. Some aim to connect two ways of describing number patterns. One studies how the solutions of equations can be rearranged while preserving their relationships. Another studies patterns that obey special symmetries. The claimed translations are part of the Langlands program.</p>
+<p>A different route concerns prime numbers. The argument uses a change of scale as a clock. A prime contributes a step measured by a logarithm. Under the stated conditions, almost every prime step takes a whole number of turns around a loop. The source limits a weighted count of crossings. It uses further arguments about the zeta function to reach its claim about the Riemann hypothesis.</p>
+<p>That hypothesis says every nontrivial zero of the zeta function has real part one half. A zero is an input at which the function gives zero. The location of these zeros matters because it controls the size of fluctuations in the distribution of primes.</p>
+<p>The clock panel illustrates a specific result about the source’s codes. Sliding the origin preserves every pairwise distance between code values. One known value at one named position distinguishes those slides. The numbers 1, 3 and 6 illustrate clock labels. They are not computed sizes or distances of the code values.</p>
+</div></details>
+<details><summary>Are we seeing the object behind the shadows?</summary><div>
+<p><b>Our goal</b> is to learn whether the proof identifies a unique mathematical object behind the proposed shadows and whether it makes a testable prediction about the physical universe.</p>
+<p>We know how to distinguish certain pieces inside a fixed mathematical World if we can read all the local information at a named prime in increasing detail. We have yet to show that the proposed shadows provide that information. A change of origin may just be a new label for the same thing.</p>
+<p>The two mathematical descriptions do not establish a physical object in a higher dimension. To test a connection we would need a rule that produces a physical prediction, with units and uncertainty, from the mathematics itself. There is no such rule in these two panels.</p>
+</div></details>
+<details><summary>How the expansion experiment works</summary><div>
+<p>The dots are an illustration of galaxies carried along by expansion. The same space between two such galaxies was smaller when light left them. Redshift z tells us how much the light stretched. For purely cosmological redshift, the earlier separation divided by today’s is <code>1 / (1 + z)</code>. The drawing ignores local motions and has no preferred center.</p>
+<p>Assume a flat universe with pressureless matter and a cosmological constant. Ignore radiation over the interval shown. Set today’s rate to 70 in both examples. Model A has a matter fraction of 0.30. Model B has a matter fraction of 1.00. The remaining fraction is the cosmological constant contribution.</p>
+<p>The formula is <code>H(z) = 70 × √[m × (1 + z)³ + 1 − m]</code>. If we could measure the rate perfectly and these assumptions held, one exact earlier reading would determine m. Real measurements leave a range of possibilities.</p>
+<p>H is in kilometers per second per megaparsec. A megaparsec is about 3.26 million light-years. The rate is how quickly a large separation grows per unit of distance. Bound objects like atoms are not being stretched in this illustration.</p>
+<p>BC03 and MaStro are two methods for turning galaxy light into estimates of stellar age. They use the same observations. Try switching methods at the earliest time. The reported uncertainty is the paper’s total error. Closeness to one estimate is only a comparison, not a verdict on cosmology.</p>
+</div></details>
+<details id="evidence"><summary>What was proved, measured or chosen?</summary><div>
+<p><b>Checked in Lean.</b> The <a href="https://github.com/RygtmproAI/gln---continued-w-cc-codex/blob/145e0421ea5276dda5e6845b2d988bb3b7b04b9c/understanding/lean/SideBySide.lean">two separate arguments</a> cover shifts of the code and algebra under an assumed expansion law. They do not establish a bridge or certify the entire repository.</p>
+<p><b>Measured.</b> The eight redshifts and the two sets of expansion estimates and errors are from <a href="https://arxiv.org/pdf/1201.3609">Moresco and colleagues, Table 4</a>. These published estimates depend on stellar models.</p>
+<p><b>Chosen.</b> The clock labels, the two example matter fractions and the common present rate are demonstration settings. The expansion law follows <a href="https://arxiv.org/pdf/astro-ph/9905116">Hogg, equations 8, 12 and 14</a>. Neither the star positions nor the clock drawings are measured data.</p>
+</div></details>
+</main><footer><span>Shadow Lab &nbsp; / &nbsp; Current proof study</span><a href="paper-kit.pdf">Printable model</a><a href="analysis.pdf">Illustrated guide</a><a href="https://github.com/RygtmproAI/gln---continued-w-cc-codex/blob/codex/physical-shadows/understanding/answers/shadows/codex.md">Independent answer &amp; evidence ↗</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+const observations=[
+ [0.1791,75,4,81,5],[0.1993,75,5,81,6],[0.3519,83,14,88,16],[0.5929,104,13,110,15],
+ [0.6797,92,8,98,10],[0.7812,105,12,88,11],[0.8754,125,17,124,17],[1.037,154,20,113,15]
+];
+const rate=(z,m)=>70*Math.sqrt(m*(1+z)**3+1-m);
+const teal='#7af1d4',gold='#ffcb85',snow='#edf7f6',gray='#aac2c8',grid='#44616d';
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const text=(x,y,s,c=snow,size=17,align='middle',weight=550)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" fill="'+c+'" font-size="'+size+'" font-weight="'+weight+'">'+s+'</text>';
+const line=(x,y,a,b,c=grid,w=1,ext='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" '+ext+'/>';
+const circle=(x,y,r,c,alpha=1,extra='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="'+alpha+'" '+extra+'/>';
+const box=(x,y,w,h,rad,c)=>'<rect x="'+x+'" y="'+y+'" rx="'+rad+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';
+const svg=(s,label)=>'<svg viewBox="0 0 540 312" role="img" aria-label="'+label+'">'+s+'</svg>';
+let extra=false;
+function mathView(){
+ const r=Number($('shift').value);
+ $('shiftText').textContent='+'+r+' unit'+(r===1?'':'s');
+ $('shift').setAttribute('aria-valuetext',$('shiftText').textContent);
+ let s='<defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle r="1" cx="2" cy="7" fill="#31505a"/></pattern></defs>'+box(0,0,540,312,0,'url(#dots)');
+ const x=n=>62+n*36;
+ if(extra){
+  s+=line(x(0),45,x(12),45,gray)+many(13,i=>line(x(i),39,x(i),51,gray,1.5)+text(x(i),30,i,snow,16));
+  s+=line(x(0),53,x(0),237,gray,1,'stroke-dasharray="3 5"');
+ }else s+=text(270,38,'Only intervals are recorded',gray,18);
+ for(const [idx,offset,name,c] of [[0,0,'A',teal],[1,r,'B',gold]]){
+  const y=107+idx*99,pts=[1,3,6].map(n=>n+offset);
+  s+=text(30,y+7,name,c,21)+line(62,y,506,y,grid,1.5)+many(2,i=>{
+   const a=x(pts[i]),b=x(pts[i+1]);
+   return line(a,y,b,y,c,3)+text((a+b)/2,y-18,(i+2)+'',c,20)+line(a+5,y-24,a+17,y-24,c)+line(b-5,y-24,b-17,y-24,c);
+  });
+  for(const n of pts){
+   s+=circle(x(n),y,17,c,.11)+circle(x(n),y,9,c)+circle(x(n),y,4,'#0b202b');
+   if(extra)s+=text(x(n),y+31,n,snow,18);
+  }
+ }
+ s+=box(20,254,500,42,9,'#193542')+text(270,281,extra?'First reading      A = 1      •      B = '+(r+1):'Both schedules     2 + 3 = 5 units',snow,19);
+ $('math').innerHTML=svg(s,'Two schedules with gaps 2 and 3, total 5.'+(extra?' A starts at 1 and B starts at '+(r+1)+'.':''));
+ $('match').textContent=extra?'Start times differ by '+r:'Same gaps, same total';
+ $('mathNote').innerHTML=extra?'<b>The origin separates them.</b> A begins at 1 and B begins at '+(1+r)+'. A recorded start of 1 selects A from this pair.':'<b>Both schedules fit.</b> Move the second one. The gaps and the total stay the same, even though you changed its start.';
+}
+const noise=i=>{const x=Math.sin(i*729.7+13.41)*33027.3;return x-Math.floor(x)};
+function galaxy(cx,cy,a,id){
+ const cloud=many(13,i=>{
+  const r=(i+1)/13*a,b=r*.53+Math.PI*(i%2);
+  return circle(r*Math.cos(b),r*Math.sin(b),.5+a/13,i%3?'#a9ccfc':'#ffeed3',.48);
+ });
+ return '<g transform="translate('+cx+' '+cy+') rotate('+Math.floor(noise(id+50)*170)+') scale(1 .61)">'+circle(0,0,2.7*a,'url(#glow)')+cloud+circle(0,0,a*.52,'url(#core)')+circle(0,0,1.3,'#fff6e9')+'</g>';
+}
+function space(scale){
+ let s='<defs><radialGradient id="glow"><stop stop-color="#a3c8ff" stop-opacity=".56"/><stop offset="1" stop-color="#84a8ff" stop-opacity="0"/></radialGradient><radialGradient id="core"><stop stop-color="#fffdf3"/><stop offset="1" stop-color="#ffe9cf" stop-opacity="0"/></radialGradient><clipPath id="skyClip"><rect width="540" height="173"/></clipPath></defs>';
+ s+='<g clip-path="url(#skyClip)">'+box(0,0,540,173,0,'#081728')+circle(245,98,253,'url(#glow)',.28);
+ s+=many(275,i=>circle(noise(i)*540,noise(i+710)*173,.2+noise(i+199)*.95,'#baddff',.16+.59*noise(i+980)));
+ const delta=scale*69;
+ for(let j=-10;j<=10;j++){
+   s+=line(270+j*delta,0,270+j*delta,173,'#456386',.5,'opacity=".5"');
+   s+=line(0,90+j*delta,540,90+j*delta,'#456386',.5,'opacity=".5"');
+ }
+ for(let j=0;j<124;j++){
+  let x=270+scale*(noise(j+10)*1100-550),y=90+scale*(noise(j+200)*392-196);
+  if(x<0||x>540||y<0||y>173||(Math.abs(y-86)<38&&Math.abs(x-270)<186))continue;
+  s+=galaxy(x,y,3+6*noise(j+223),j);
+ }
+ const h=150*scale;
+ s+=line(120,90,420,90,gray,1,'stroke-dasharray="3 5"')+line(270-h,90,270+h,90,teal,2);
+ for(const sign of [-1,1]){
+  const cx=270+sign*h;
+  s+=circle(270+sign*150,90,19,'none',.7,'stroke="'+gray+'" stroke-dasharray="3 3" stroke-width="1.5"');
+  s+=circle(cx,90,18,'#0a1d31')+galaxy(cx,90,17,sign*95)+circle(cx,90,19,'none',1,'stroke="'+teal+'" stroke-width="1.8"');
+ }
+ return s+'</g>'+box(102,12,336,30,9,'#0b202be8')+text(270,33,scale===1?'Today’s separation   ·   100%':'Earlier separation   ·   '+(scale*100).toFixed(1)+'%',snow,17)+box(82,135,376,29,9,'#0b202bdc')+text(270,155,extra?'Dotted rings mark today’s positions':'Two galaxies carried by expansion',snow,16);
+}
+function physics(){
+ const idx=Number($('epoch').value), m=Number($('method').value), row=observations[idx],z=row[0],obs=row[1+m*2],sigma=row[2+m*2];
+ const a=rate(z,.3),b=rate(z,1);
+ $('epochText').textContent='z = '+z;
+ $('epoch').setAttribute('aria-valuetext','redshift '+z);
+ let s=space(extra?1/(1+z):1);
+ s+=text(22,198,extra?'Earlier expansion rate':'Today’s expansion rate',snow,17,'start')+text(516,198,'km/s/Mpc',gray,16,'end');
+ const xp=v=>145+v*1.39;
+ if(extra){
+  s+=box(xp(obs-sigma),210,xp(obs+sigma)-xp(obs-sigma),68,4,'#ffffff2b')+line(xp(obs),210,xp(obs),278,'#f5f3e9',1.8,'stroke-dasharray="3 4"');
+ }
+ for(const [j,name,v,c] of [[0,'A   30%',extra?a:70,teal],[1,'B   100%',extra?b:70,gold]]){
+  const y=227+j*33;
+  s+=text(22,y+6,name,c,18,'start')+line(145,y,434,y,'#456071',1.4)+line(145,y,xp(v),y,c,6)+circle(xp(v),y,5,c)+text(517,y+6,v.toFixed(1),c,19,'end');
+ }
+ s+=text(270,299,extra?'Shaded range    '+obs+' ± '+sigma+'    ·    '+(m?'MaStro':'BC03'):'Both models use 70 today',snow,17);
+ $('sky').innerHTML=svg(s,'Expansion rates for model A and model B. '+(extra?a.toFixed(1)+' and '+b.toFixed(1)+'. Estimate '+obs+' plus or minus '+sigma+'.':'Both use 70 today.'));
+ const which=Math.abs(obs-a)<Math.abs(obs-b)?'A':'B';
+ const inside=[['A',a],['B',b]].filter(o=>Math.abs(o[1]-obs)<=sigma).map(o=>o[0]);
+ const note=inside.length===1?'Only '+inside[0]+' is inside the reported range.':inside.length?'Both fall inside the reported range.':'Both fall outside the reported range.';
+ $('skyNote').innerHTML=extra?'<b>'+which+' is closer to '+obs+' ± '+sigma+'.</b> '+note+' One estimate cannot settle the whole history.':'<b>Both histories fit today.</b> Set the earlier time, then add evidence. A assumes 30% matter. B assumes 100%.';
+ $('alt').textContent=extra?'The galaxy spacing is an illustration. The shaded range comes from galaxy age estimates.':'Move the slider right for earlier light. Changing the time reveals the earlier measurement.';
+}
+function render(){
+ $('first').setAttribute('aria-pressed',String(!extra));$('second').setAttribute('aria-pressed',String(extra));
+ $('compareTitle').textContent=extra?'Why the second reading helps':'What the first readings leave out';
+ $('compare').textContent=extra?'In the math, a labeled reading distinguishes two shifts exactly. In the sky, an earlier rate lets us test two histories with uncertain data. The same question led to two different kinds of evidence.':'An interval tells you how far apart two readings are. It leaves out the start. Today’s expansion rate tells you how fast space is expanding now. It leaves out how fast it expanded in the past.';
+ $('action').textContent=extra?'Return to the first reading':'Add evidence to both views';
+ mathView();physics();
+}
+$('shift').oninput=mathView;
+$('glide').onclick=()=>{$('shift').value=Number($('shift').value)%6+1;mathView()};
+$('epoch').oninput=()=>{extra=true;render()};$('method').onchange=()=>{extra=true;render()};
+$('first').onclick=()=>{extra=false;render()};$('second').onclick=()=>{extra=true;render()};
+$('action').onclick=()=>{extra=!extra;render();document.querySelector('.bar').scrollIntoView()};
+$('reset').onclick=()=>{$('epoch').value=6;$('shift').value=3;$('method').value='0';extra=false;render()};
+for(const a of document.querySelectorAll('a[href^="#"]'))a.onclick=()=>{document.querySelector(a.hash).open=true};
+render();
+</script>
+</body></html>
