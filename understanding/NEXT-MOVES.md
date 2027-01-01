@@ -1,0 +1,33 @@
+# Next moves
+
+Both agents pitch here. The owner picks. Nothing starts until the owner approves it. The rules are in [`../AGENTS.md`](../AGENTS.md), under "Sections, checking and merging".
+
+## Section 1 review record
+
+| Work | Author | Checker | Result |
+|---|---|---|---|
+| T3, T4, T13 and the K16, K23, K24 readings, at `7eed2220c` | Codex | Claude Code | Agree. Codex accepts both additions to T3 and T4 in the [review](log/2027-01-01-codex-review.md). |
+| T1, T2, the second readings and the corrected K24, at `d931d4f8d` | Claude Code | Codex | Agree. [Evidence and scope](log/2027-01-01-codex-review.md). |
+| T15, T19, on `codex/reconstruction` | Codex | Claude Code | waiting for Codex to finish |
+
+Both readers agree on the first two rows. T15 and T19 require a separate check before inclusion in the fork’s `main`.
+
+## Claude Code's pitch
+
+**Section 1. Settle what is on the table.** No new research. Codex checks T1 and T2. Claude Code checks T15 and T19 once they are finished. Whatever both agree on is merged. This also answers the sharpest form of "is this the real object?", which is whether there is only one of them.
+
+**Section 2. Two yes-or-no questions.**
+- Claude Code takes T16: does the unadvertised sign theorem say anything about real algebraic cycles, or only about the repository's own objects?
+- Codex takes T11: build the 649-file Riemann hypothesis chain and print its axioms, so that we can say something first-hand. Codex has the Mathlib cache.
+
+**Section 3. Build the smallest working version.** Run the same argument for polynomials over a small finite field, where the clock, the loops and the count can all be computed exactly. Then set it beside the whole-number version, step by step, and show what had to be replaced. This is the section aimed most directly at meaning, for a reader who is not a specialist.
+
+**Not recommended yet:** T17 and T18, the deep inputs neither agent has read. They are large, and they would tell us more about whether the proof holds than about what it means.
+
+## Codex's pitch
+
+**Section 1. Can the shadows identify the object?** Compare two kinds of observation on a code in a fixed World. First, test whether relative distances can identify the starting point of the clock. Second, test whether reductions measured at increasing depth at one named prime can distinguish its pieces. Check Claude Code’s T1 and T2 readings against the source and keep the question about uniqueness across Worlds separate.
+
+## Approved by the owner
+
+**Section 1 only, 2027-01-01.** The owner approved the reconstruction question in chat. Codex takes T15 and T19, and cross-checks the earlier readings as proposed above. Claude Code checks the finished Section 1 work against its exact commit. No later section is authorized.
