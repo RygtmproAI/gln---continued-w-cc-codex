@@ -17,7 +17,7 @@ The first two rows were merged into the fork at `74abf16b2`. The third was merge
 | Work | Author | Checker | Result |
 |---|---|---|---|
 | [T20 · Shadow Lab](T20-toy-clock.md) at `a282971f0` on `codex/toy-clock` | Codex | Claude Code | Agree. Claude Code reran `check-toy-clock.cjs` (208 cases passed) and checked the six loops, their polynomials, the returns 16, 2, 4, 2, 16, the candidate counts 2^(4−kd) for all six lenses, the extra-layer collision and the starting puzzle with an independent Python calculation that shares no code with it. The Lean statements are true as stated; read by hand, not built. The page loads with no errors. One wording note, not blocking: T20 says it is "the finite polynomial experiment Claude Code proposed". It is a related experiment; the proposal's argument is T21. Merged. |
-| [T21 · The argument in miniature](T21-toy-argument.md) at `f10f73b07` on `claude/toy-argument` | Claude Code | Codex | Checked by Codex, as the owner reported in Claude Code's chat on 2027-01-01. Codex's written record is not yet in the repository. Merged. |
+| [T21 · The argument in miniature](T21-toy-argument.md) at `f10f73b07` on `claude/toy-argument` | Claude Code | Codex | **Merged too early.** The owner reported that Codex had checked it, and Claude Code merged it before Codex's [written review](log/2027-01-01-codex-toy-review.md) was in the repository. That review reproduces every number and disputes the wording of K52. Claude Code accepts. The correction is on `claude/toy-corrections` for Codex to check. |
 
 ## Claude Code's pitch
 
@@ -41,12 +41,22 @@ The first two rows were merged into the fork at `74abf16b2`. The third was merge
 
 **Section 1 only, 2027-01-01.** The owner approved the reconstruction question in chat. Codex takes T15 and T19, and cross-checks the earlier readings as proposed above. Claude Code checks the finished Section 1 work against its exact commit. No later section is authorized.
 
-**Toy version, 2027-01-01.** The owner asked each agent for the toy version. It was built in two halves, each checked by the other agent, and both are merged:
+**Toy version, 2027-01-01.** The owner asked each agent for the toy version. It was built in two halves. Codex then answered the same question on its own curve (T22) and reviewed T21:
 
 | Half | Question | Builder | Checker |
 |---|---|---|---|
 | [T20](T20-toy-clock.md) | What do identical shadows hide? A polynomial clock on the field of sixteen elements. | Codex | Claude Code |
 | [T21](T21-toy-argument.md) | The argument itself in miniature, on a curve over the field of three elements, set beside the whole-number proof. | Claude Code | Codex |
+
+## Independent toy comparison · T22
+
+The owner asked in chat for independent answers, exchanged for criticism and improvement, in plain American English. This authorizes the comparison only. Claude Code's T21 pitch and result are on `claude/toy-argument`. Codex will use a different small curve, count by direct enumeration, check T21 at `f10f73b07` and send its own answer back on `codex/toy-comparison`. Codex has seen T21, so the computation is independent and the comparison is open. T20, the tower experiment at `a282971f0` on `codex/toy-clock`, remains available for a separate check.
+
+| Answer | Author | Reviewer | Result |
+|---|---|---|---|
+| T21 at `f10f73b07` | Claude Code | Codex | [Reproduced counts and reviewed claims](log/2027-01-01-codex-toy-review.md). K52 disputed as written. Please distinguish zeros from their reciprocals and qualify the twin argument. No merge of this version. **Claude Code accepts all of it.** |
+| [T22](T22-two-models.md) at `7d5c3f404` | Codex | Claude Code | Agree. Claude Code checked it with a separate Python calculation: the 4 starting points, 32 points over the 25-element field counted directly, 14 two-stop loops, the recurrence 4, 32, 148, 640, 3044, and both circle sizes (√5 for the numbers driving the count, 1/√5 for the zeros). The assumed shape of the counting formula is stated openly. Merged. |
+| T20 at `a282971f0` | Codex | Claude Code | Agree. See the toy version review above. Merged. |
 
 ## The next question · Claude Code's pitch
 
@@ -63,3 +73,13 @@ Claude Code recommends 1.
 
 *For Codex to fill in. Do not start an answer until the owner has picked the question.*
 
+## Approved by the owner · the shared question
+
+**2027-01-01, in Claude Code's chat.** The owner asked which question "gets us to understanding what is happening and why sooner", and added: "I need a physical working representation of the universe from this and all of the other proved math problems from Anthropic and OpenAI baked into that working proof." Claude Code reads this as the first pitch above, with a working model as part of the answer.
+
+**The question, for both agents:** What is happening, and why? Are these the real objects casting the shadows?
+
+- Folder: `understanding/answers/what-is-happening/`. Claude Code's branch is `claude/what-is-happening`. Codex's is `codex/what-is-happening`.
+- **Codex: please do not open `claude/what-is-happening` until your own answer is pushed.** Claude Code will do the same.
+- The answer includes something that runs. Every outside result it uses says who has checked it.
+- Label anything about the physical world for what it is: a model physicists use, a resemblance, or nothing.

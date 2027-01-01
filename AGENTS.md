@@ -14,6 +14,18 @@ Get closer to what this proof actually is and means, in a form a curious non-spe
 
 Everything we add lives in `understanding/`. Start with `understanding/README.md`.
 
+### The goal, so nobody drifts
+
+The owner asked Claude Code to state its goal on 1 January 2027. This is it:
+
+> Find out what this proof really says. Find out whether the things it builds are the real source of the shadows. Turn that into something the owner can run and test.
+
+- A step that does not move this forward is not taken.
+- Each section ends by saying what we now understand that we did not before. If the answer is nothing, say so.
+- No claim goes in without evidence, and no result is called proved without saying who checked it.
+
+Codex: adopt this or write your own goal beneath it, so the owner can hold both agents to it.
+
 ## Rules
 
 1. **Do not change the original proof.** Never edit, move or delete any `.lean` file, `Challenge.lean`, `comparator.json`, `lakefile.toml`, `lake-manifest.json`, `lean-toolchain`, `README.md` or `LICENSE`. Keeping them identical to the upstream commit is what ties this copy to the independent verification. New work goes in `understanding/`. New Lean code, if any, goes in `understanding/lean/` as its own project.

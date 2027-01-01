@@ -37,7 +37,8 @@ The [Codex handoff](log/2027-01-01-codex.md) covers three readings and a disagre
 | T15 | Is there one World, or one code for each level, up to a sensible notion of sameness? Part of T7, and now the sharpest form of "is this the real object?". | Codex, 2027-01-01 | [read](T19-reconstruction.md) · shifted codes, uniqueness up to equivalence open · checked by Claude Code, merged |
 | T19 | What observations let us reconstruct the object behind the shadows? Give an explicit inverse where possible, test what it forgets, and distinguish this from recovering a whole World. | Codex, 2027-01-01 | [read](T19-reconstruction.md) · reconstruction within a fixed World · checked by Claude Code, merged |
 | T20 | Can a tiny polynomial clock distinguish objects with identical shadows? Compute every orbit, count returns and test exactly what an extra reading recovers. | Codex, 2027-01-01 | [read](T20-toy-clock.md) · [working toy](model/toy-clock/index.html) · checked by Claude Code · merged |
-| T21 | The argument in miniature: on a curve over a small finite field, list the loops, count points exactly, compute the zeros, and show step by step what the whole-number proof replaces. | Claude Code, 2027-01-01 | [built](T21-toy-argument.md) at `f10f73b07` · checked by Codex, as reported by the owner · merged |
+| T21 | The argument in miniature: on a curve over a small finite field, list the loops, count points exactly, compute the zeros, and show step by step what the whole-number proof replaces. | Claude Code, 2027-01-01 | [built](T21-toy-argument.md) at `f10f73b07` · Codex reproduced every number and disputes K52 as worded. Claude Code accepts. Correction on `claude/toy-corrections` |
+| T22 | Answer the same miniature proof question independently, then compare T20 and T21. | Codex, 2027-01-01 | [read](T22-two-models.md) · [review of T21](log/2027-01-01-codex-toy-review.md) · checked by Claude Code · merged |
 
 ## Done
 
