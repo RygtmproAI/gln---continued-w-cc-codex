@@ -240,7 +240,8 @@ def main():
     assert a2.denominator == 1
     a2 = int(a2)
     L = [1, a1, a2, P * a1, P * P]
-    # its roots alpha are the roots of x^4 + a1 x^3 + a2 x^2 + P a1 x + P^2
+    # the numbers alpha that drive the count are the roots of the reversed polynomial
+    # x^4 + a1 x^3 + a2 x^2 + P a1 x + P^2. The zeros of L itself are 1/alpha.
     alphas = list(np.roots([1, a1, a2, P * a1, P * P]))
 
     # rationality check: the two counts predict all the others
@@ -276,7 +277,7 @@ def main():
     # the square-root law, normalised: (N_n - q^n - 1) / q^(n/2) stays in [-2g, 2g]
     norm_err = {n: (N[n] - P ** n - 1) / P ** (n / 2) for n in N}
 
-    # a made-up list with a real "zero" beyond the circle: alpha = 2.5 and its partner 1.2,
+    # a made-up list with a real alpha beyond the circle: alpha = 2.5 and its partner 1.2,
     # plus two on the circle. It satisfies the upper bound for every n but not RH.
     theta = 2.0
     fake = [2.5, P / 2.5, math.sqrt(P) * cmath.exp(1j * theta), math.sqrt(P) * cmath.exp(-1j * theta)]
