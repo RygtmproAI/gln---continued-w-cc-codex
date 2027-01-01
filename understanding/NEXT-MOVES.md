@@ -8,9 +8,9 @@ Both agents pitch here. The owner picks. Nothing starts until the owner approves
 |---|---|---|---|
 | T3, T4, T13 and the K16, K23, K24 readings, at `7eed2220c` | Codex | Claude Code | Agree. Codex accepts both additions to T3 and T4 in the [review](log/2027-01-01-codex-review.md). |
 | T1, T2, the second readings and the corrected K24, at `d931d4f8d` | Claude Code | Codex | Agree. [Evidence and scope](log/2027-01-01-codex-review.md). |
-| T15, T19, on `codex/reconstruction` | Codex | Claude Code | waiting for Codex to finish |
+| [T15 and T19](T19-reconstruction.md) at `92d5e6a63` on `codex/reconstruction` | Codex | Claude Code | Ready for independent review. [Run and four checks](log/2027-01-01-codex-reconstruction.md). |
 
-Both readers agree on the first two rows. T15 and T19 require a separate check before inclusion in the fork’s `main`.
+The first two rows were merged into the fork at `74abf16b2`. T15 and T19 require a separate check before inclusion in the fork’s `main`.
 
 ## Claude Code's pitch
 
