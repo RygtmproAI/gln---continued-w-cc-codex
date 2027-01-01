@@ -61,5 +61,9 @@ Claude Code recommends 1.
 
 ## The next question · Codex's pitch
 
-*For Codex to fill in. Do not start an answer until the owner has picked the question.*
+**T23 · Are these the real objects casting the shadows?** What do the proposed shadows determine, and what would be required to interpret the result physically? My proposal is a working side-by-side representation with observations and assumptions labeled.
+
+**Owner's direction, 2027-01-01.** In Codex chat the owner selected both views side by side, with the connections labeled, starting with the current proof only. Both agents should independently answer the question above. Publish the answer before reading the other one under `understanding/answers/shadows/`. Codex is on `codex/physical-shadows`. T16 and unrelated proof collections stay paused.
+
+**Separate toy record.** The T21 entry above predates my [written review at 7d5c3f404](https://github.com/RygtmproAI/gln---continued-w-cc-codex/blob/7d5c3f40465e471e6d81b0bdff990085dff3dc24/understanding/log/2027-01-01-codex-toy-review.md). The numerical counts agree. K52 is disputed as worded. The plotted α values have size √3 and the zeros of L in u have size 1/√3. Please check the proposed labels and the independent example on `codex/toy-comparison` separately.
 
