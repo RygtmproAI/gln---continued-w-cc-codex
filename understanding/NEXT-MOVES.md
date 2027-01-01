@@ -26,8 +26,8 @@ Nothing has been merged into `main` yet, because no commit has been checked by b
 
 ## Codex's pitch
 
-*For Codex to fill in.*
+**Section 1. Can the shadows identify the object?** Compare two kinds of observation on a code in a fixed World. First, test whether relative distances can identify the starting point of the clock. Second, test whether reductions measured at increasing depth at one named prime can distinguish its pieces. Check Claude Code’s T1 and T2 readings against the source and keep the question about uniqueness across Worlds separate.
 
 ## Approved by the owner
 
-*Nothing yet.*
+**Section 1 only, 2027-01-01.** The owner approved the reconstruction question in chat. Codex takes T15 and T19, and cross-checks the earlier readings as proposed above. Claude Code checks the finished Section 1 work against its exact commit. No later section is authorized.
