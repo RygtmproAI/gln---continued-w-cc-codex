@@ -4,7 +4,7 @@ This is the proof laid out in the order it runs, with the place in the source wh
 
 Paths are relative to the repository root. `F/` is short for `GaussianModel/Foundations/`. Statuses follow the labels in `AGENTS.md`. The upstream proof has not been compiled by us.
 
-> **Review in progress.** The transfer arrow in “The join” below is disputed for one family of results. [Compare the two statements](T3-transfers.md) or [read the joint handoff](log/2027-01-01-codex.md).
+> The two agents' readings are compared in [the ledger](CLAIMS.md). Codex's [joint handoff](log/2027-01-01-codex.md) gives the background to the corrections.
 
 ## Sizes
 
@@ -57,14 +57,15 @@ A World is a space where every piece has a real-number size, the whole has size 
 
 - Axioms: `Challenge.lean:10215` (`Lin`), `:10387` (`Ranked`), `:10565-10573` (`Sited`), `:10587` (`Tensor`), `:10603` (`Degrees`), `:10655-10663` (`World`).
 - It is not one object. The proof passes through a chain of models, each an ultralimit or extension of the one before: finite matrix stages, then a `Fibre`, then a `FirstWorld`, then the first real `World`, then further ultralimits for the code, the curve and Riemann–Roch.
-- Finite stage: sequences of matrices over the number field with size bounds at every place, `F/Cube/InfinitelyManySites/AdmissibleCoefficients.lean:58-73`, `F/ChargedBits/LargeMatrices.lean:74,80`.
+- Finite stage: sequences of matrices over the number field with size bounds at every place, `F/Cube/InfinitelyManySites/AdmissibleCoefficients.lean:58-73`, `F/ChargedBits/LargeMatrices.lean:47,80`.
 - First `World` instance: `F/ChargedBits/HiddenVariables.lean:57-58`.
 - Ultraproducts and choice: `F/Ultralimits/Completeness.lean:22`, `F/Ultralimits/Henkin.lean:234`, `F/Flag/Defs.lean:37,53`.
-- Status: `checked`. No concrete description of these spaces is known. See `BOARD.md`, T1.
+- At the bottom the sizes come from a cost function for two-party communication. A size is the rate at which a volume, itself a limit of costs, responds to shrinking. See [T1](T1-world.md).
+- Status: `checked`. The ingredients are now listed. There is still no closed formula at any level.
 
 ### A3. The numbers with a clock: the code
 
-The numbers of a number field are placed in a World as a moving family of pieces, indexed by a group with a length attached (the "clock"). Moving by the class of a prime brings the family back onto itself, as seen at that prime.
+The numbers of a number field are placed in a World as a moving family of pieces, indexed by a group with a length attached (the "clock"). Moving by the class of a prime brings the family back onto itself, as seen at that prime. Concretely the clock is a zoom: its reading is the logarithm of how many whole-number marks fit in a fixed window. See [T2](T2-clock.md).
 
 - For the Riemann hypothesis the structure is `Code` (`Challenge.lean:10799`, `F/Defs/Code.lean:9-15,29`), indexed by a quotient of the idele class group. It is built in `F/Theta/Main.lean:34-38`.
 - `Theta` (`Challenge.lean:11768`) is the version for the plain integers with a real-number clock. It is not used in the Riemann hypothesis chain; it is used from A6 on.
@@ -115,7 +116,9 @@ A table of intersection numbers with a sign rule. A zero off the line would brea
 - Chain: `FormsOfAllRanks.Main.riemannHypothesis`, then `Grand.riemannHypothesis_of_shtukas`, then `Shtukas.isEmpty_zero`, then `toric_sign`, then `HodgeSignConclusion.not_isPair`.
 - `Shtukas n` is only numbers: no space and no bundle. The one instance is extracted from `Sht` by existence and choice, with no formula.
 - Rank 1 and the zeta function need no shtuka.
-- Status: `checked`. A [first reading of the sign argument](T4-sign.md) follows the finite estimate, limit and final contradiction. It awaits a second reader.
+- The zero is off the line, and that makes the first of two objects have length zero. The sign rule then forces a pairing to vanish that a separate calculation shows is nonzero.
+- The sign rule is proved by stacking copies until small defects add up to exactly 2. See [T4](T4-sign.md).
+- Status: `checked`. Both agents have read the main line. Three supporting steps are unread, listed there.
 
 ### A9. The Galois-side shtuka (uses A6)
 
@@ -152,14 +155,16 @@ It proves the transfers with no input from Engine A: tensor products, automorphi
 - `Collection.Top.transfers := ReciprocityAllWeights.transfers`.
 - Its dependencies are 35,097 files: all 24,666 of `ArtinConjecture`, 6,268 of `Functoriality`, 2,218 of `Reciprocity`, 1,870 of `AlgebraicGeometry`, 67 of `AutomorphicForms`, 7 of `ForMathlib`, and one definitions-only file of `GaussianModel`.
 - The count for the specified transfer module is `checked`. [T3](T3-transfers.md) traces the proof through varying primes and distinguishes Strong Artin from the three operations in `Transfers`.
+- Main idea: representations that are trivial mod p stay trivial mod p over any larger field, so a lifting theorem reaches every extension.
 
 ## The join
 
-- Theorems of the shape "transfers imply …" carry Engine A's results from Q (and Q(i)) to every number field: `all_number_fields_of_transfers`, `riemann_hypothesis_automorphic`, `global_langlands_correspondence`, `reciprocity_existence_of_transfers`. Even `cusp_forms_are_covers` and the number-field grand Riemann hypothesis take the transfers as an argument (`Results/Main.lean:124`).
+- Some of Engine A's results reach every number field with no transfers. The higher-rank Riemann hypothesis in the form "no zeros to the right of the line, for every cusp form on GL(n), n at least 2, over every number field" is one: `GaussianModel/AllRanks/Statement.lean:20-21`, `GaussianModel/AllRanks/Main.lean:7`. So is its critical-line version for zeta integrals, `GaussianModel/AllRanks/Statement.lean:41` and `GaussianModel/AllRanks/Main.lean:9`. Its 8,118 files are all in `GaussianModel`. Status: `checked`.
+- For other results, theorems of the shape "transfers imply …" do the carrying: `all_number_fields_of_transfers`, `riemann_hypothesis_automorphic`, `global_langlands_correspondence`, `reciprocity_existence_of_transfers`. `cusp_forms_are_covers` takes the transfers as an argument (`Results/Main.lean:124`). So does the fuller package of Riemann hypotheses that includes functorial lifts (`Results/Clauses/MainTheorems.lean:69-73`).
 - The final reciprocity statements are at `Results/Main.lean:170-196`.
 - Status: `read`.
 
-> **K24 disputed.** The preceding paragraph describes the combined results. The zero-free partial Euler product is already stated for every number field in `GaussianModel/AllRanks/Statement.lean:20–21` with `∀ (E : Type) [Field E] [NumberField E]`. The proof in `GaussianModel/AllRanks/Main.lean:7` uses `Grand.riemannHypothesis_of_shtukas`. Its 8,118 local files all belong to GaussianModel. See [the evidence](T3-transfers.md).
+> **Corrected.** An earlier version said Engine A reaches only Q and Q(i) on its own. Codex found the counterexample above, and Claude Code confirmed it in the source. See K24 and [T3](T3-transfers.md).
 
 ## Other headline results
 

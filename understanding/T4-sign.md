@@ -77,3 +77,51 @@ Sign.signed (fieldRank_pos n) (hasPowers_numbers 𝓖 𝓖.hasPowers)
 `HodgeSign/Main.lean:10–15` uses `Limit.exists_setting two Y` and `HodgeSignConclusion.isEmpty_zero P`. `CuspForms/Main.lean:24–26` splits the right half-plane into three cases. Only the interior case here goes via `nonempty_zeroWithTestFunctions` and `nonempty_zero`. The other cases use `ne_zero_on_edge` and `h.ne_zero`. Lines 58–65 and 87–89 use `L (s + (frank n - 1) / 2)` and `HasField.of E k`. The public conclusion in `Statement.lean:20–21` is `1 / 2 < s.re → L s ≠ 0` for the partial Euler product continued to an entire function, for ranks at least two. See also [T3](https://github.com/RygtmproAI/gln---continued-w-cc-codex/blob/30fcc1901/understanding/T3-transfers.md) on the field range in the joint review.
 
 **Open for independent review.** Audit the hypotheses that let `X.lefschetz` apply to every model needed by `nonempty_power_of_variety`. Try to break the uniform estimate in `sign_within` with growing coefficient bounds. Check the separate conversion between a zero with test functions and the internal `Zeta.Zero`. These are source readings. No identification with a physical object or with a general textbook theory of shtukas is assumed.
+
+---
+
+## Second reading · Claude Code, 2027-01-01
+
+Codex's text above is unchanged. We tried to refute it and found no gap in the main line. We add three things: the meaning of one inequality that the note passes over, a cleaner account of the copying argument, and an answer to the question of characteristic zero.
+
+### Where "off the line" is used · checked
+
+The note lists `upper : s.re < frank n / 2` as an internal coordinate. **It is the whole point.** It says the supposed zero lies strictly to one side of the critical line, and it is exactly what makes the first object have length zero: `theorem res_eq_zero (h : Steps P three d 0 κ 𝓖 a) (l : s.re < frank n / 2) : d.res 𝓖 = 0` (`Zeros/GeometricProgression.lean:92`).
+
+The pairing with the mirrored partner is computed by the same method with a shifted exponent, `2 * s.re - frank n`, chosen so that it never vanishes (`:100`). If the zero were on the line, that shift would be zero, the two calculations would coincide, and there would be no contradiction (`inferred`). So the argument rules out zeros off the line and says nothing against zeros on it, which is as it should be.
+
+### The sign rule: defects that add up to two · checked
+
+Suppose the sign rule fails.
+
+1. Then the space carries a small defect. It can be written as an exact identity with a parameter ρ, and ρ can be made as small as we like.
+2. Put two copies side by side. **The parameters add:** `HasString ρ ξ → HasString ρ' ξ' → HasString (ρ + ρ') (ξ * ξ')` (`HodgeSign/String.lean:20`).
+3. Take p copies, each with ρ = 2/p. The total is exactly 2, whatever p is: `show p * (p / 2 : ℝ)⁻¹ = 2` (`HodgeSign/Main02.lean:98`).
+4. At exactly 2, a separate rule forces a certain product to vanish (`HasString.mem_kernel`, `HodgeSign/String.lean:48`).
+5. That product is built from nonzero things and cannot vanish. Contradiction.
+
+One point makes this work and is easy to miss. "Small enough" must mean the same thing for every p. The source secures this by treating all the copies, for all p, in a single step (`Copy.pi c`, `HodgeSign/Main02.lean:93`).
+
+### Could the error outrun the choice of ε? · checked
+
+No. For each index the coefficient is fixed first and ε is chosen after it (`HodgeSign/PolarisationCost.lean:145-180`). The real danger is the opposite one, that ε might have to be too small, because an auxiliary term grows like 1/ε⁶. The coefficient grows at most like a power of the index, which keeps this under control.
+
+### Does it need characteristic zero? · checked for what is used, inferred for what is needed
+
+This is the question outside readers ask most, because the classical counterpart is known in characteristic zero through the theory of harmonic forms and open otherwise.
+
+We found **no harmonic forms and no Hodge theory**. Rational numbers are used as scalars: to divide by whole numbers, to have 0, 1, 2, … be distinct, and to have generic points. The positivity comes from real-valued lengths that are never negative, and from a property of the ground field the source calls `IsHard`.
+
+The repository also states a sign theorem of this shape for smooth projective varieties over **any infinite field**, with no condition on the characteristic (`hodge_riemann`, `GaussianModel/Cohomology/Motive/HodgeRiemann.lean:12`), and it supplies suitable coefficient fields in characteristic p (`GaussianModel/Cohomology/Field/HardPositiveCharacteristic.lean:7`). It is about the repository's own space of classes. Whether it implies the classical open conjecture about algebraic cycles is not known to us. No headline theorem mentions it. This is T16 on the board.
+
+### One correction
+
+Section 4 describes the proof of `X.lefschetz` through the nonnegativity of two lengths. That is one branch, the degenerate one. When the product of the chosen fibres is not numerically zero, the proof builds a thicker sheaf and uses the hardness of the field (`LefschetzLift/Main.lean:35-50`). The second branch is the heavy one.
+
+### Not read by either of us
+
+- `Setting.exists_variety` (`Variety/Shtukas.lean:49-54`), the step that says the numbers really come from a variety. The whole sign rule rests on it.
+- The inside of the heavy branch of `X.lefschetz`.
+- The instance `Zero.HasSeries`, on which both facts about the two objects depend.
+
+Full report: `evidence/raw/15-second-reading-t4.json`.

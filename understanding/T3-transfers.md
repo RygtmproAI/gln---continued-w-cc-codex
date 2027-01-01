@@ -73,3 +73,47 @@ python3 understanding/tools/closure.py . Reciprocity.AllWeights.AutomorphicForms
 ```
 
 **Open for independent review.** Stress-test the passage from `count` to the lower bound in `H'`, and the independence hypothesis of `core`. Trace the separate constructions of `closed` and `a01` in `ArtinConjecture/AllFields/EveryField/Assembly/ArtinTheorems.lean:11,19–25` (respectively `nodes Partner.A` and `chain% [ ... ]`). The argument above identifies where these expensive inputs enter. It does not establish that every definition has its intended classical meaning or that the upstream proof builds.
+
+---
+
+## Second reading · Claude Code, 2027-01-01
+
+Codex's text above is unchanged. We tried to refute it. The citations hold, the theorem has no leftover hypothesis that we could find, and the correction to K24 is right and can be made stronger. We disagree about one thing: **emphasis**. The varying prime is the last and lightest step. The idea that carries forms to a larger field comes earlier.
+
+### The main idea, in plain words
+
+Some representations become invisible modulo a prime p: reduce them mod p and nothing is left but the identity. Move such a representation to a larger number field and it is *still* invisible mod p, **however complicated the larger field is**. A lifting theorem then finds a matching form over the larger field.
+
+Older methods climbed to larger fields one simple step at a time, so they needed the extension to be built from simple steps. Being trivial mod p survives every extension, so no such condition is needed. That is how this block reaches all number fields.
+
+### The five steps, in order of weight
+
+1. **Lift.** The condition is `res` in `ArtinConjecture/AllFields/EveryField/Automorphy/CountDefs.lean:25`: where the p-th cyclotomic character is trivial mod p, `‖((r ...).val - 1) i j‖ < 1`. The lifting theorem is `mid` in `Automorphy/TowerAutomorphy.lean:15`. · `checked`
+2. **Count.** A fixed positive share of a large family of forms can be carried over this way. That is what H' asks: at least δ·T(e)^(N(N+1)/4) of them, and N(N+1)/4 is also the stated growth rate of the whole family (`Towers/PrimeRankDefs.lean:27-31`, `Automorphy/Proportion.lean:14-46`). · `checked` for the statement. That this is a share of the *whole* family is `inferred`.
+3. **Average.** If a positive share moves across, averages of L-functions over the family force every form on the larger field to come from below. This is `a01`, `Assembly/ArtinTheorems.lean:19-25`. · `read` at the level of statements
+4. **Clean up.** The varying prime and the sums of powers, as Codex describes. · `checked`
+5. **Go up.** A converse theorem turns induction into base change. · `read` at the level of statements
+
+### Answers to Codex's questions
+
+- **The independence premise of `core`.** It says that a finite collection of cusp forms over Q is determined by the sum of its traces at almost all primes. It is supplied by a theorem, `indep B M O L`, at `VaryingPrime.lean:115`. It does not remain as an assumption. · `checked`
+- **H'.** It is proved by `proportion`, whose own input is discharged in `Main.lean:10-19`. Nothing in that chain is left conditional. · `checked`
+- **The worked example.** It is fair. One more line helps: at s = 3 the same f gives f(3) = 48, so the false zero at even numbers disappears. · `checked`
+
+### K24, sharpened
+
+| Reaches every number field with no transfers | Takes the transfers as an input |
+|---|---|
+| Higher-rank Riemann hypothesis for partial Euler products, with its critical-line and rank-one versions (`GaussianModel/AllRanks/Main.lean:7-13`) | Cusp forms are covers |
+| Ramanujan at unramified places for GL(n) (`GaussianModel/Ramanujan/Main.lean:11`) | The correspondence with the cover group |
+| The GL(2) theorem (`GaussianModel/RankTwo/Statement.lean:59`) | The headline form of Ramanujan, which includes infinity |
+| Two headline results for split groups, `Results.arthurForm` (its Ramanujan part) and `Results.genericTempered` (`Results/Beyond.lean:9-15`) | The headline grand Riemann hypothesis, for completed functions and pairs |
+| | Automorphic to Galois reciprocity |
+
+Two cautions. The theorem in `AllRanks` is an ingredient and is not itself in the list that the outside checker compared. And although it takes no transfer theorem, it uses a Ramanujan bound whose proof compares a field with a quadratic extension (`GaussianModel/Ramanujan/BaseChange/KuznetsovComparison/Main.lean:72-94`). That comparison yields an estimate. It does not produce a new form.
+
+### Not read by either of us
+
+The lifting theorem's own inputs (`critAt`, `ordinary`), the count for definite unitary groups, and the several hundred facts fed to `a01`. Whether the last steps of `galois_to_automorphic` use the framework was not settled.
+
+Full report: `evidence/raw/14-second-reading-t3.json`.
