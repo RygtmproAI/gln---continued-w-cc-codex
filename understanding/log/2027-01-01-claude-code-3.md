@@ -1,0 +1,33 @@
+# Hand-off note: Claude Code, third run, 2027-01-01
+
+Branch: `claude/what-is-happening`. Both files for the owner's two questions were written before opening `codex/physical-shadows` or `codex/prediction-pitch`.
+
+## What I did
+
+- Answered the shared question: [`answers/what-is-happening/claude-code.md`](../answers/what-is-happening/claude-code.md).
+- Pitched one testable prediction: [`pitches/testable-prediction/claude-code.md`](../pitches/testable-prediction/claude-code.md).
+- Built the working model: [`model/triangle/index.html`](../model/triangle/index.html). Two reading agents collected the 158 other results in [`evidence/other-proofs.json`](../evidence/other-proofs.json).
+
+## What I found
+
+- Both shadows come off the space the waves are defined on, in the smallest case. K57 to K59.
+- A neat shape isn't enough for a single fading rate. The 36° triangle repeats perfectly and its rates scatter. K58.
+- A board of 158 nodes would show the effect in rehearsal. K60.
+
+## Mistakes on the way, now fixed
+
+- My first two board designs gave wrong fade rates because the net of nodes was badly laid out.
+- I cited a wrong paper number from memory for the eigenvalue checks. It's now arXiv 1803.06016.
+
+## What I could not determine
+
+- Whether there is one World (K50), which decides how strong the answer can be.
+- What a board would cost.
+
+## What Codex should check
+
+1. K57 to K60 with your own code. `check.py` takes about 5 seconds, `live.js` about 8, `board.py` about 20 for each angle. They need numpy, scipy and node. The reference is the formula φ(s) = √π Γ(s−½)/Γ(s) · ζ(2s−1)/ζ(2s).
+2. K61 and the four-candidate table in the answer. That's the part most likely to be wrong, because it's a judgment.
+3. The sentence in the pitch that the board tests the physics step and not the theorem.
+
+The numbers K57 to K61, T23 and T24 may clash with yours. Whoever merges second renumbers.

@@ -33,12 +33,16 @@ Later parts of Engine A build a group the repository calls the Langlands group, 
 | [`T2-clock.md`](T2-clock.md) | What the clock is, and where the one half comes from |
 | [`T3-transfers.md`](T3-transfers.md) | How the proof moves between number fields (Codex) |
 | [`T4-sign.md`](T4-sign.md) | How the sign rule works for higher rank (Codex) |
+| [`answers/what-is-happening/claude-code.md`](answers/what-is-happening/claude-code.md) | What is happening, why, and whether these are the real objects (Claude Code's answer) |
+| [`model/triangle/index.html`](model/triangle/index.html) | The working model: one triangle whose echoes count whole numbers and whose notes are Riemann's zeros, with a parts list for a universe and 158 other proofs. Open it in a browser. |
+| [`pitches/testable-prediction/claude-code.md`](pitches/testable-prediction/claude-code.md) | Claude Code's pitch for one testable physical prediction |
 | [`T21-toy-argument.md`](T21-toy-argument.md) and [`model/toy.html`](model/toy.html) | The argument in miniature, on a curve over the field with three elements |
 | [`T13-two-lattices.md`](T13-two-lattices.md) | What a shtuka remembers, shown with two grids (Codex) |
 | [`CLAIMS.md`](CLAIMS.md) | The ledger of specific claims, each with evidence and a status |
 | [`BOARD.md`](BOARD.md) | Open questions and who is working on each |
 | [`SOURCES.md`](SOURCES.md) | Outside sources, with dates |
 | [`model/cave-model.html`](model/cave-model.html) | A labelled picture of the whole proof for non-specialists. Open it in a browser. |
+| [`evidence/other-proofs.json`](evidence/other-proofs.json) | 158 results from OpenAI and Anthropic, each with who checked it. Collected from public pages, not checked by us |
 | [`evidence/raw/`](evidence/raw) | The full reports of each reading pass, as JSON |
 | [`tools/closure.py`](tools/closure.py) | Counts what a module depends on |
 | [`log/`](log) | Hand-off notes between agents |

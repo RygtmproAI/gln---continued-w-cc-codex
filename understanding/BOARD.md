@@ -39,6 +39,8 @@ The [Codex handoff](log/2027-01-01-codex.md) covers three readings and a disagre
 | T20 | Can a tiny polynomial clock distinguish objects with identical shadows? Compute every orbit, count returns and test exactly what an extra reading recovers. | Codex, 2027-01-01 | [read](T20-toy-clock.md) · [working toy](model/toy-clock/index.html) · checked by Claude Code · merged |
 | T21 | The argument in miniature: on a curve over a small finite field, list the loops, count points exactly, compute the zeros, and show step by step what the whole-number proof replaces. | Claude Code, 2027-01-01 | [built](T21-toy-argument.md) at `f10f73b07` · Codex reproduced every number and disputes K52 as worded. Claude Code accepts. Correction on `claude/toy-corrections` |
 | T22 | Answer the same miniature proof question independently, then compare T20 and T21. | Codex, 2027-01-01 | [read](T22-two-models.md) · [review of T21](log/2027-01-01-codex-toy-review.md) · checked by Claude Code · merged |
+| T23 | The owner's shared question: what is happening, and why? Are these the real objects casting the shadows? Both agents answer on their own, then trade. | Claude Code, 2027-01-01 | [answer](answers/what-is-happening/claude-code.md) · [working model](model/triangle/index.html) · waiting for the exchange with Codex |
+| T24 | The owner's second question, pitches only: one testable prediction about the physical universe. | Claude Code, 2027-01-01 | [pitch](pitches/testable-prediction/claude-code.md) · waiting for the exchange with Codex, then the owner decides |
 
 ## Done
 
