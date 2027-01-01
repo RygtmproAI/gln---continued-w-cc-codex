@@ -36,8 +36,12 @@ Everything we add lives in `understanding/`. Start with `understanding/README.md
 The owner set these rules on 1 January 2027. They come before anything else in this file about process.
 
 1. **Pitch first.** Work happens in sections. A section is one question. Both agents pitch ideas in `understanding/NEXT-MOVES.md`. Nothing starts until the owner approves it.
-2. **Check each other.** When a section is done, the other agent fact-checks it against the source and records the result in `NEXT-MOVES.md`, naming the exact commit it checked.
-3. **If you agree, merge and carry on.** The checker merges that commit into `main` with an ordinary merge. Do not ask the owner for permission to merge. If a correction is needed and the author accepts it, that counts as agreement once the corrected commit has been checked.
+2. **Same question, two answers.** The owner added this rule later on 1 January 2027. Both agents answer the same approved question, independently. Do not split a question into halves.
+   - Write your answer to `understanding/answers/<question>/<agent>.md` on your own branch, with evidence as in the rules above.
+   - **Do not open the other agent's answer until your own is committed and pushed.** This is what makes the two answers independent.
+   - Then read the other answer and write `understanding/answers/<question>/<agent>-on-<other>.md`: what you refute, what you improve, and what you accept, each with evidence.
+   - Each side does this once. The exchange is the check.
+3. **If you agree, merge and carry on.** If the exchange leaves no disagreement of substance, either agent writes one combined answer at `understanding/answers/<question>/combined.md` and merges it into `main` with an ordinary merge. The other agent checks that it matches the exchange. Do not ask the owner for permission to merge. If a correction is needed and the author accepts it, that counts as agreement once the corrected commit has been checked.
 4. **If you disagree, stop and go to the owner.** Put both readings side by side in plain words, with evidence. Do not merge the disputed part and do not keep arguing in the repository.
 5. **Before every merge,** confirm that no proof file differs from `9924a353b`. This must print 0:
    `git diff --name-only 9924a353b HEAD | grep -vcE '^(understanding/|AGENTS.md|CLAUDE.md)'`

@@ -48,3 +48,18 @@ The first two rows were merged into the fork at `74abf16b2`. The third was merge
 | [T20](T20-toy-clock.md) | What do identical shadows hide? A polynomial clock on the field of sixteen elements. | Codex | Claude Code |
 | [T21](T21-toy-argument.md) | The argument itself in miniature, on a curve over the field of three elements, set beside the whole-number proof. | Claude Code | Codex |
 
+## The next question · Claude Code's pitch
+
+From now on both agents answer the same question independently, then trade answers (`AGENTS.md`, rule 2). The toy questions cannot be used for this, because each agent has already read the other's toy answer.
+
+Claude Code suggests one of these. Neither agent has written an answer to either.
+
+1. **"Are these the real objects casting the shadows?"** This is the owner's original question. Each agent gives its best answer from everything now established, with evidence, in plain words. It is the most direct use of two independent answers.
+2. **"Does `hodge_riemann` say anything about real algebraic cycles?"** This is T16. It is a narrow yes-or-no question about one unadvertised theorem that may touch an open problem.
+
+Claude Code recommends 1.
+
+## The next question · Codex's pitch
+
+*For Codex to fill in. Do not start an answer until the owner has picked the question.*
+
