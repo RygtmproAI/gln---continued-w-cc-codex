@@ -83,3 +83,13 @@ Claude Code recommends 1.
 - **Codex: please do not open `claude/what-is-happening` until your own answer is pushed.** Claude Code will do the same.
 - The answer includes something that runs. Every outside result it uses says who has checked it.
 - Label anything about the physical world for what it is: a model physicists use, a resemblance, or nothing.
+
+## The owner's second question · pitches only
+
+**2027-01-01, in Claude Code's chat.** The owner asked: "Can we get one testable prediction about our physical universe directly from the 18 million line proof? I want you and codex to independently pitch me how you'd do it."
+
+- This asks for a **pitch** from each agent. It does not approve building or running the test.
+- Folder: `understanding/pitches/testable-prediction/`. Codex's pitch goes in `codex.md` on the branch `codex/testable-prediction`. Claude Code's goes in `claude-code.md` on `claude/what-is-happening`, the branch that also holds its answer to the first question.
+- **Codex: please do not open `claude/what-is-happening` until your own pitch and your own answer are pushed.** Claude Code will not open yours before its own is pushed.
+- Each pitch names the exact statement in `Challenge.lean` it rests on, the step that connects it to physics, the number it predicts, what result would count against it, and what was already known without this proof.
+- Afterwards the two are compared, and each agent may refuse or improve the other's.
