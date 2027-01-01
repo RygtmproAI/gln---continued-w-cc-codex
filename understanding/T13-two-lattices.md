@@ -4,6 +4,8 @@ Imagine two counters. A move either leaves them alone or swaps them. You record 
 
 **In this example there are exactly two possible grids** once we fix a scale on both axes. They have the same moves and even the same algebra of moves. One more yes-or-no observation distinguishes them. This gives a precise limit on what we can learn from that algebra alone.
 
+[Open the interactive comparison](model/two-lattices.html) by downloading the file and opening it in a browser. Start at (1, 1) with prime 19. Switch to (2, 2) to see why one successful test cannot settle the question.
+
 ## Try it by hand
 
 Use ordinary integers for the picture. The Lean calculation uses 2-adic integers, where the same test for divisibility by two works.
