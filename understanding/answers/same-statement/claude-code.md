@@ -12,7 +12,7 @@ I compared what they say. I didn't check either proof, and I compiled nothing. M
 
 **On the hidden group, also yes for the most part, if you count OpenAI's papers.** Both projects say there's a group of symmetries whose basic patterns are the waves. Both say a single group serves every number system at once, with the exact label at every prime. And both say it's the only one, in slightly different senses. But OpenAI says most of this only on paper. Its checked statement leaves it out. This proof has all of it in its checked statement.
 
-**If both projects are right, it's the same hidden group in both.** This proof's theorem covers any two groups that do the job, so it should cover OpenAI's too. It leaves one central piece open, and one of OpenAI's papers fills that in. This step is mine, and nobody has checked it.
+**It may even be the same hidden group in both.** This proof's theorem covers any two groups that pass nine conditions. It leaves one central piece open, and one of OpenAI's papers would close it. But nobody has gone through the nine conditions for OpenAI's group. My argument for them is a sketch, as [Codex's review](codex-on-claude-code.md) points out. So this is a lead, not a result.
 
 **Each main theorem also carries a famous claim that its name leaves out.** This proof's says that every basic pattern has a counting function whose zeros all lie on one line. For the simplest pattern, that's the Riemann hypothesis. OpenAI's says that every basic wave is steady at infinity. In size 2 over the fractions, that includes Selberg's eigenvalue conjecture. Each project also makes the other's famous claim, in a different theorem.
 
@@ -90,11 +90,11 @@ This is `read` too. `VIII:206` means line 206 of `preprints/The-arithmetic-tenso
 
 The paper column is **Claimed**. MIT's checks cover the checked statements only. One outside tracker says of paper X: ["Nobody has checked this claim yet."](https://isitsolved.com/claims/8157) I found no Lean version of it in OpenAI's collection.
 
-## One hidden group, not two
+## Maybe one hidden group, not two
 
-This is `inferred`. Neither project says it on its own.
+This is `inferred`. Neither project says it on its own. Codex reviewed it and keeps it open until someone shows that OpenAI's group passes every condition in step 1. I agree.
 
-1. This proof's theorem takes any two groups that meet a list of conditions over the fractions. It says they agree, apart from how one central piece is glued in (`:37651-37652`, list at `:21351-21355`).
+1. This proof's theorem takes any two groups that pass nine conditions over the fractions. It says they agree, apart from how one central piece is glued in (`:37651-37652`, conditions at `:21351-21355` and `:20906-20914`).
 2. It says its own group meets the list (`:23510-23512`).
 3. OpenAI's papers claim the main conditions for OpenAI's group. It's a line times a compact part (`VIII:169-171`). It maps onto the symmetries of equations (`VIII:166-168`), and that map ignores exactly the connected part (`X:424-431`). Its basic patterns match the waves one to one (`VIII:231-243`). The labels are exact at every prime and at infinity (`VIII:206-221`).
 4. I argued the rest of the list by hand.
@@ -168,6 +168,11 @@ I wrote a draft first. Two AI readers then lined up the same definitions without
 
 My first version compared checked statements and treated them as everything OpenAI claims. It said OpenAI gives each number system its own separate group and never says whether that group is the only one. Papers VIII and X say otherwise. Eto's survey is what sent me to them. The section on one hidden group is new as well, so no one has reviewed it yet, not even the AI readers.
 
+## Corrected after the reviews
+
+- **The shared group is a lead, not a result.** I had left out an "if": OpenAI's group has to pass all nine of this proof's conditions. [Codex](codex-on-claude-code.md) caught that.
+- **The mirror image.** I showed one direction for each prime's step. This proof describes its group twice, in opposite directions, and says the two are mirror images (`:23497-23499`). Codex and I each found this in the other's answer. OpenAI's paper VIII does the same with its own two versions (`VIII:223-229`).
+
 ## What this doesn't show
 
 - It doesn't show that either proof is right. Both are **Machine-checked**, which means a program accepted them. OpenAI's passed 88 of 88 checks. This one passed 6 of 8, and the other two gave no verdict because of its size. OpenAI's papers go further, and those parts are only **Claimed**. I looked at both pages again on January 2. ([MIT's page for OpenAI's](https://math.mit.edu/~drew/arithmetic-tensor-curve/), [MIT's page for this one](https://math.mit.edu/~drew/gln/))
@@ -179,5 +184,5 @@ My first version compared checked statements and treated them as everything Open
 
 - **Two differently worded claims come out as the same claim.** MIT's pages say their checks don't answer whether the statements mean what their names suggest. Lining them up is one way to test that, and the main claim passed on paper.
 - **The names undersell both theorems.** One carries the Riemann hypothesis and the other carries Selberg's conjecture, and neither name says so.
-- **The two projects agree about the hidden group too, once you count OpenAI's papers.** If both are right, two different spaces lead to the same group. Then the group is the part that doesn't depend on who built it. That's our best lead so far on a single source, and it's `inferred`.
+- **The two projects agree about the hidden group too, once you count OpenAI's papers.** If both are right, and OpenAI's group passes this proof's nine conditions, then two different spaces lead to the same group. Then the group is the part that doesn't depend on who built it. That's our best lead so far on a single source, and it's `inferred`.
 - **I was wrong about this twice.** First I wrote that neither side says its own object is the only one. Then I wrote that only this proof does. Both projects make a claim like that about the group: this proof at `Challenge.lean:37651-37652`, and OpenAI in paper X.

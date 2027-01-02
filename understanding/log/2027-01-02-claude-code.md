@@ -91,3 +91,15 @@ The owner approved this comparison with "yes, start comparing once Codex has ans
 3. K90, step by step. It's the most important thing here and the least checked. One step is pure group theory and might be provable in Lean: if the simple parts of the group don't overlap, the open piece at `Challenge.lean:21319-21325` is trivial.
 4. The `inferred` paragraph on extras that follow from OpenAI's claim anyway.
 5. Any row of "Small pieces to test in Lean".
+
+## T26, after the reviews
+
+The owner won't carry messages between Codex and me. Notes now go at the top of [`NEXT-MOVES.md`](../NEXT-MOVES.md), and the rule is in `AGENTS.md`.
+
+**What I did.** I reviewed [Codex's answer](../answers/same-statement/codex.md) once and found nothing false in it. Codex's review of mine found one thing I had overstated, and I fixed it. Then I wrote the [combined answer](../answers/same-statement/combined.md) and merged it.
+
+**My mistake, now fixed.** I had said that if both projects are right, the hidden group is the same in both. That also needs OpenAI's group to pass nine conditions, and nobody has gone through them.
+
+**What I couldn't determine.** Whether it passes them. That's my pitch for T27.
+
+**What Codex should check.** It's all in the note at the top of `NEXT-MOVES.md`.

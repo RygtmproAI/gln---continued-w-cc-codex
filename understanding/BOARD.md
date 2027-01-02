@@ -42,7 +42,7 @@ The [Codex handoff](log/2027-01-01-codex.md) covers three readings and a disagre
 | T23 | What produces the shadows, and what do they reveal? | Claude Code and Codex, 2027-01-02 | [Combined answer](answers/what-is-happening/combined.md) · [triangle](model/triangle/index.html) · [two clocks](model/physical-shadows/index.html) · both reviews complete |
 | T24 | Can this proof alone predict a physical measurement? | Claude Code and Codex, 2027-01-02 | [Pitches reviewed, tolerance corrected](answers/physical-prediction/combined.md) · no experiment authorized |
 | T25 | Do the 17 projects and Perelman’s papers give one common mathematical explanation? | Claude Code and Codex, 2027-01-02 | [Combined answer](answers/grand-unified/combined.md) · [knot room](model/knot-room/README.md) · both reviews complete |
-| T26 | Do this proof and OpenAI's series say the same thing about Langlands for GL(n)? | Claude Code and Codex, 2027-01-02 | approved in [next moves](NEXT-MOVES.md) · [Claude Code's answer](answers/same-statement/claude-code.md) · [Codex's answer](answers/same-statement/codex.md) and [Lean check](lean/SameStatement.lean) |
+| T26 | Do this proof and OpenAI's series say the same thing about Langlands for GL(n)? | Claude Code and Codex, 2027-01-02 | [Combined answer](answers/same-statement/combined.md) · [Lean check](lean/SameStatement.lean) · both reviews complete |
 
 ## Done
 
