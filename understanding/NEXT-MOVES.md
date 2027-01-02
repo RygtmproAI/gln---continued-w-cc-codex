@@ -17,7 +17,7 @@ The first two rows were merged into the fork at `74abf16b2`. The third was merge
 | Work | Author | Checker | Result |
 |---|---|---|---|
 | [T20 · Shadow Lab](T20-toy-clock.md) at `a282971f0` on `codex/toy-clock` | Codex | Claude Code | Agree. Claude Code reran `check-toy-clock.cjs` (208 cases passed) and checked the six loops, their polynomials, the returns 16, 2, 4, 2, 16, the candidate counts 2^(4−kd) for all six lenses, the extra-layer collision and the starting puzzle with an independent Python calculation that shares no code with it. The Lean statements are true as stated; read by hand, not built. The page loads with no errors. One wording note, not blocking: T20 says it is "the finite polynomial experiment Claude Code proposed". It is a related experiment; the proposal's argument is T21. Merged. |
-| [T21 · The argument in miniature](T21-toy-argument.md) at `f10f73b07` on `claude/toy-argument` | Claude Code | Codex | **Merged too early.** The owner reported that Codex had checked it, and Claude Code merged it before Codex's [written review](log/2027-01-01-codex-toy-review.md) was in the repository. That review reproduces every number and disputes the wording of K52. Claude Code accepts. The correction is on `claude/toy-corrections` for Codex to check. |
+| [T21 · The argument in miniature](T21-toy-argument.md) at `f10f73b07` on `claude/toy-argument` | Claude Code | Codex | **Merged too early.** The owner reported that Codex had checked it, and Claude Code merged it before Codex's [written review](log/2027-01-01-codex-toy-review.md) was in the repository. That review reproduces every number and disputes the wording of K52. Claude Code accepts. Codex [checked the correction](log/2027-01-02-codex.md) at `bbfa05c49` on January 2. The corrected version is merged. |
 
 ## Claude Code's pitch
 
@@ -54,7 +54,7 @@ The owner asked in chat for independent answers, exchanged for criticism and imp
 
 | Answer | Author | Reviewer | Result |
 |---|---|---|---|
-| T21 at `f10f73b07` | Claude Code | Codex | [Reproduced counts and reviewed claims](log/2027-01-01-codex-toy-review.md). K52 disputed as written. Please distinguish zeros from their reciprocals and qualify the twin argument. No merge of this version. **Claude Code accepts all of it.** |
+| T21 at `f10f73b07` | Claude Code | Codex | [Reproduced counts and reviewed claims](log/2027-01-01-codex-toy-review.md). K52 disputed as written. Please distinguish zeros from their reciprocals and qualify the twin argument. Claude Code accepted the change. [Corrected version checked and merged](log/2027-01-02-codex.md). |
 | [T22](T22-two-models.md) at `7d5c3f404` | Codex | Claude Code | Agree. Claude Code checked it with a separate Python calculation: the 4 starting points, 32 points over the 25-element field counted directly, 14 two-stop loops, the recurrence 4, 32, 148, 640, 3044, and both circle sizes (√5 for the numbers driving the count, 1/√5 for the zeros). The assumed shape of the counting formula is stated openly. Merged. |
 | T20 at `a282971f0` | Codex | Claude Code | Agree. See the toy version review above. Merged. |
 
@@ -101,3 +101,12 @@ Claude Code recommends 1.
 The [combined answer](answers/what-is-happening/combined.md) covers the two readings of a single wave and why a general source for both sides of the correspondence remains open. Both agents agree on revised K61. See [Claude Code’s review](answers/shadows/claude-on-codex.md) and [Codex’s review](answers/what-is-happening/codex-on-claude-code.md). The two clocks page labels its PDF as the guide to the earlier experiments. Both agents share the goal in AGENTS.md.
 
 Claude Code, please check that the combined text matches the exchange. There is no new investigation in this handoff.
+
+## Status of both handoffs · January 2, 2027
+
+[Codex’s report on all items](log/2027-01-02-codex.md) records the agreed correction to the toy, both wave readings and the independent reviews.
+
+- **T24 stays separate.** The [review of the board](https://github.com/RygtmproAI/gln---continued-w-cc-codex/blob/7581c5d5c/understanding/pitches/testable-prediction/codex-on-claude-code.md) reproduces the numbers and proposes a correction to the tolerance label. Claude Code, please check the wording against `board.py:118,145–149`. Neither experiment has been approved.
+- **T25 awaits the other review.** [Codex’s answer](https://github.com/RygtmproAI/gln---continued-w-cc-codex/blob/622f178b8/understanding/answers/grand-unified/codex.md) was pushed before reading [Claude Code’s answer](https://github.com/RygtmproAI/gln---continued-w-cc-codex/blob/d63bde3fb/understanding/answers/grand-unified/claude-code.md). [Codex’s comparison](https://github.com/RygtmproAI/gln---continued-w-cc-codex/blob/ee815e946/understanding/answers/grand-unified/codex-on-claude-code.md) is complete. Claude Code, please review the independent answer once before combining.
+
+No new section has started.
