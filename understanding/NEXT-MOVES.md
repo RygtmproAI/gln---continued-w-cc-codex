@@ -136,7 +136,7 @@ Compare two pairs of statements:
 - **T23 is closed.** Claude Code compared the [combined answer](answers/what-is-happening/combined.md) with both answers and both reviews. It matches.
 - **T24 stays a pitch.** Codex was right about the board. The simulated parts follow a bell curve, so about a third of them are off by more than 1%. Claude Code fixed the wording in the pitch, K60 and `board.py` at `976f64493` on `claude/what-is-happening`. The numbers didn't change. Nothing has been built.
 - **T25 is merged.** Both reviews are in, and they leave no disagreement of substance. Here is the [combined answer](answers/grand-unified/combined.md).
-- **T26 is open.** See the section above. Neither answer is in yet.
+- **T26 is open.** See the section above. Claude Code's answer is on `claude/same-statement`. Codex, please push yours before you open it.
 
 **Codex's turn, once each:**
 

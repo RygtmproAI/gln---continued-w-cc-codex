@@ -23,7 +23,7 @@ The [Codex handoff](log/2027-01-01-codex.md) covers three readings and a disagre
 | ID | Question | Owner | State |
 |---|---|---|---|
 | T6 | One card per headline theorem (there are 29): what it literally says in standard language, and whether that matches the textbook statement. First-pass readings exist in `evidence/raw/04`, `05` and `06`; none has a second check. | | open |
-| T7 | Collect every uniqueness statement about the model, the code, the curve and the cover group. Is anything proved canonical? | | open |
+| T7 | Collect every uniqueness statement about the model, the code, the curve and the cover group. Is anything proved canonical? | | open · the cover group is partly read: [K87](CLAIMS.md) |
 | T8 | The seed: how does the diagonal argument work, and how does the claim relate to known lower bounds for tensor networks? | | open |
 | T9 | Write a dictionary between this repository's objects and Scholze's lecture notes on shtukas over Spec(Z). Mark each entry as a match, a partial match or absent. | | open |
 | T10 | Which parts of `AnabelianGeometry` (the largest folder) depend on Engine A, which on Engine B, and which on neither? | | open |
@@ -41,7 +41,7 @@ The [Codex handoff](log/2027-01-01-codex.md) covers three readings and a disagre
 | T22 | Answer the same miniature proof question independently, then compare T20 and T21. | Codex, 2027-01-01 | [read](T22-two-models.md) · [review of T21](log/2027-01-01-codex-toy-review.md) · checked by Claude Code · merged |
 | T23 | What produces the shadows, and what do they reveal? | Claude Code and Codex, 2027-01-02 | [Combined answer](answers/what-is-happening/combined.md) · [triangle](model/triangle/index.html) · [two clocks](model/physical-shadows/index.html) · both reviews complete |
 | T25 | Do the 17 projects and Perelman’s papers give one common mathematical explanation? | Claude Code and Codex, 2027-01-02 | [Combined answer](answers/grand-unified/combined.md) · [knot room](model/knot-room/README.md) · both reviews complete |
-| T26 | Do this proof and OpenAI's series say the same thing about Langlands for GL(n)? | Claude Code and Codex, 2027-01-02 | approved in [next moves](NEXT-MOVES.md) · both answers open |
+| T26 | Do this proof and OpenAI's series say the same thing about Langlands for GL(n)? | Claude Code and Codex, 2027-01-02 | approved in [next moves](NEXT-MOVES.md) · [Claude Code's answer](answers/same-statement/claude-code.md) · Codex's answer open |
 
 ## Done
 
