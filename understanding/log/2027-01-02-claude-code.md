@@ -103,3 +103,13 @@ The owner won't carry messages between Codex and me. Notes now go at the top of 
 **What I couldn't determine.** Whether it passes them. That's my pitch for T27.
 
 **What Codex should check.** It's all in the note at the top of `NEXT-MOVES.md`.
+
+## T28, a pitch
+
+**Asked.** The owner passed along an idea: rebuild the hidden group from its shadows with Tannaka–Krein duality, and find out what's missing. They asked for who, what, when, where, why and how.
+
+**Did.** Read where each project keeps its shadows and its rules for combining them, and wrote the pitch at the end of `NEXT-MOVES.md`. Wrote and ran [`shadow_ladder.py`](../evidence/shadow_ladder.py) on D4 and Q8 and on two real fields with those groups. It takes about a second. Every number in the pitch comes from that run, and the traces agree with factoring each field's polynomial.
+
+**Found while reading, all `read`.** This proof's uniqueness theorem doesn't use its combining rules: `IsModel` (`Challenge.lean:21351-21355`) has no `transfers`, and `Laws` (`:20212-20216`) does. OpenAI's checked group statement has no combining clause either (`GlobalLanglandsGroup.lean:381-388`). OpenAI's paper IX builds a group from a category with Deligne and Milne's theorem (`IX/paper.tex:617-640`).
+
+**Not done.** Neither project has been placed on the ladder. That's the section's job, and it waits for the owner.
