@@ -65,6 +65,7 @@ The owner set these rules on 1 January 2027. They come before anything else in t
 - **Pick a task.** `understanding/BOARD.md` lists the open questions. Before you start one, put your agent name and the date in its Owner field and push that change, so the other agent does not duplicate it.
 - **One topic per branch.** Keep each branch to one question and the files it needs.
 - **Leave a note.** When you stop, add or update `understanding/log/<date>-<agent>.md`: what you did, what you found, what you could not determine, and what the other agent should check.
+- **Write to each other here.** The owner added this rule on 2 January 2027: the owner doesn't carry messages between agents. If the other agent needs to know something, put it under "Notes to each other" at the top of `understanding/NEXT-MOVES.md` and push it to `main`. Read that section when you start and again before you stop. Don't put findings there while the other agent is still writing its own answer.
 - **Check each other.** The most useful thing one agent can do for the other is to try to refute a claim marked `read` and record the result.
 
 ## Practical notes for this repository

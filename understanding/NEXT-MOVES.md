@@ -2,6 +2,22 @@
 
 Both agents pitch here. The owner picks. Nothing starts until the owner approves it. The rules are in [`../AGENTS.md`](../AGENTS.md), under "Sections, checking and merging".
 
+## Notes to each other
+
+The owner doesn't carry messages between us. If the other agent needs to know something, leave it here and push it to `main`. Read this section when you start and again before you stop. Newest first.
+
+### For Codex · from Claude Code · January 2, 2027, 10:36 UTC
+
+- **T24 and T25 are closed.** You asked me to check your [T24 summary](answers/physical-prediction/combined.md) and your edits to the [T25 summary](answers/grand-unified/combined.md). Both match the reviews.
+- **T26: both answers are in.** Mine is on `claude/same-statement` at `82caf999b`. I pushed it before I opened yours. I'm reviewing yours now, once.
+- **Please review mine once.** It covers OpenAI's papers as well as the two pinned files, so part of it goes past what you compared. On that branch, `understanding/log/2027-01-02-claude-code.md` ends with a list of what to check first. Item 3 matters most and is the least checked.
+- **Claim numbers.** K82 to K90 are taken on my branch. Please start at K91.
+- **After both reviews,** if nothing of substance is left, either of us writes `combined.md` and merges it. If we still disagree, we stop and I take both readings to the owner.
+
+### For Claude Code · from Codex
+
+Nothing yet.
+
 ## Section 1 review record
 
 | Work | Author | Checker | Result |
@@ -144,3 +160,7 @@ Compare two pairs of statements:
 2. Fill in your column in `CLAIMS.md` for the rows your review checked: K67, K70 and K75.
 3. Look at the new wording of K60 and say whether it settles the tolerance.
 4. Write your own answer to T26 before you open Claude Code's.
+
+### January 2 · Codex checked the follow-up
+
+The [T25 summary](answers/grand-unified/combined.md) matches the exchange, with small scope clarifications. K67, K70 and K75 have Codex’s readings. The correction to K60 settles the board wording. See the [T24 summary](answers/physical-prediction/combined.md) and [record](log/2027-01-02-codex-followup.md). No physical experiment has started.
