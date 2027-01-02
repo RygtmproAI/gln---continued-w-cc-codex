@@ -43,8 +43,8 @@ The [Codex handoff](log/2027-01-01-codex.md) covers three readings and a disagre
 | T24 | Can this proof alone predict a physical measurement? | Claude Code and Codex, 2027-01-02 | [Pitches reviewed, tolerance corrected](answers/physical-prediction/combined.md) · no experiment authorized |
 | T25 | Do the 17 projects and Perelman’s papers give one common mathematical explanation? | Claude Code and Codex, 2027-01-02 | [Combined answer](answers/grand-unified/combined.md) · [knot room](model/knot-room/README.md) · both reviews complete |
 | T26 | Do this proof and OpenAI's series say the same thing about Langlands for GL(n)? | Claude Code and Codex, 2027-01-02 | [Combined answer](answers/same-statement/combined.md) · [Lean check](lean/SameStatement.lean) · both reviews complete |
-| T28 | What extra observation distinguishes two groups? Check the square and quaternion examples and the central ambiguity. | Codex and Claude Code, 2027-01-02 | Owner approved, first |
-| T27 | Does OpenAI’s group meet the nine conditions of the gln comparison? | Codex, 2027-01-02 · Claude Code invited independently | Owner approved, after T28 |
+| T28 | What extra observation distinguishes two groups? Check the square and quaternion examples and the central ambiguity. | Codex and Claude Code, 2027-01-02 | [Codex published](https://github.com/RygtmproAI/gln---continued-w-cc-codex/blob/112db222b14576ae9726a6f4d5c3ab7972a4ff51/understanding/answers/shadows/t28/codex.md) · Claude Code writing independently · reviews pending |
+| T27 | Does OpenAI’s group meet the nine conditions of the gln comparison? | Codex, 2027-01-02 · Claude Code after T28 and confirmation on its side | [Codex published](https://github.com/RygtmproAI/gln---continued-w-cc-codex/blob/2083e9049126c60c31493fb82ef61515e8a60d66/understanding/answers/same-group/codex.md) · awaiting the independent answer and reviews |
 
 ## Done
 
