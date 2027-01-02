@@ -4,22 +4,23 @@ Claude Code's answer to T26, January 2, 2027. I wrote it before seeing any answe
 
 **The question.** Do this proof and OpenAI's series say the same thing about Langlands for GL(n)?
 
-I compared what they say. I didn't check either proof, and I compiled nothing. MIT's page on OpenAI's proofs says of the two projects' definitions: "we have not compared the two" ([MIT](https://math.mit.edu/~drew/arithmetic-tensor-curve/), updated January 1).
+I compared what they say. I didn't check either proof, and I compiled nothing. MIT's page on OpenAI's proofs says of the two projects' definitions: "we have not compared the two" ([MIT](https://math.mit.edu/~drew/arithmetic-tensor-curve/), updated January 1). An outside survey compared how the two proofs are built, and doesn't claim they're equivalent ([Eto](https://hexagonmath.org/pdf/2701.00281v1), section 6).
 
 ## Short answer
 
 **On the main claim, yes, as far as careful reading can show.** Both match two long lists one to one. One list holds the basic symmetry patterns of equations. The other holds the basic wave patterns. Once you line up the definitions, it's the same two lists and the same rule for matching them.
 
-**Each theorem also carries a famous claim that its name leaves out.** This proof's says that every basic pattern has a counting function whose zeros all lie on one line. For the simplest pattern, that's the Riemann hypothesis. OpenAI's says that every basic wave is steady at infinity. In size 2 over the fractions, that includes Selberg's eigenvalue conjecture. Each project also makes the other's famous claim, in a different theorem.
+**On the hidden group, also yes for the most part, if you count OpenAI's papers.** Both projects say there's a group of symmetries whose basic patterns are the waves. Both say a single group serves every number system at once, with the exact label at every prime. And both say it's the only one, in slightly different senses. But OpenAI says most of this only on paper. Its checked statement leaves it out. This proof has all of it in its checked statement.
 
-**At the special primes, this proof says more.** It names the exact label there. OpenAI only says when two labels are equal.
+**If both projects are right, it's the same hidden group in both.** This proof's theorem covers any two groups that do the job, so it should cover OpenAI's too. It leaves one central piece open, and one of OpenAI's papers fills that in. This step is mine, and nobody has checked it.
 
-**On the hidden group, no. This proof claims more.** Both say there's a group of symmetries whose basic patterns are the waves. OpenAI says every number system has such a group. This proof says a single group serves every number system at once. It also says where the group comes from, and that any two groups doing this job agree, apart from how one central piece is glued in.
+**Each main theorem also carries a famous claim that its name leaves out.** This proof's says that every basic pattern has a counting function whose zeros all lie on one line. For the simplest pattern, that's the Riemann hypothesis. OpenAI's says that every basic wave is steady at infinity. In size 2 over the fractions, that includes Selberg's eigenvalue conjecture. Each project also makes the other's famous claim, in a different theorem.
 
 **I found no conflict between them.** Neither did the three AI readers I used to check myself.
 
 ## How to read this
 
+- OpenAI makes its claims in two places. Its *checked statements* are written in Lean, and a program accepted them. Its *papers* say more. This proof has only Lean. The tables for pairs 1 and 2 compare checked statements. After them, I list what OpenAI's papers add.
 - A *number system* here means a number field: the fractions, or the fractions with something like √2 added.
 - A *symmetry pattern* is a way the symmetries of equations can act on a space. The technical name is a Galois representation. A *basic* one can't be split into smaller ones.
 - A *wave* is a cuspidal automorphic representation: a vibration on a space built from all the primes at once. It's *steady* when no part of it grows or fades. The technical word is tempered.
@@ -29,7 +30,7 @@ I compared what they say. I didn't check either proof, and I compiled nothing. M
 
 ## Pair 1. Equations and waves
 
-All rows are `read`. "Here" means `Challenge.lean` in this repository. "There" means `lean/ComparatorChallenges/GaloisReciprocity.lean` in openai/math at `a2bbc6fd7`.
+Checked statements only. All rows are `read`. "Here" means `Challenge.lean` in this repository. "There" means `lean/ComparatorChallenges/GaloisReciprocity.lean` in openai/math at `a2bbc6fd7`.
 
 | What's compared | This proof | OpenAI | Match? |
 |---|---|---|---|
@@ -57,7 +58,7 @@ All rows are `read`. "Here" means `Challenge.lean` in this repository. "There" m
 
 ## Pair 2. The group behind them
 
-"There" now means `GlobalLanglandsGroup.lean` in the same folder.
+Checked statements only. "There" now means `GlobalLanglandsGroup.lean` in the same folder.
 
 | What's compared | This proof | OpenAI | Match? |
 |---|---|---|---|
@@ -74,9 +75,39 @@ All rows are `read`. "Here" means `Challenge.lean` in this repository. "There" m
 | Where it comes from | The symmetries of the largest cover of one space, the World. That's in a separate theorem: `:23272-23275`, `:37627` | No clause | **This proof says more** |
 | Its tie to the patterns in pair 1 | Each of them has its own pattern of the group. That's in a separate theorem too: `:25541-25543`, `:37664` | No clause. None of OpenAI's 764 statement files names both | **This proof says more** |
 
+## What OpenAI's papers add
+
+This is `read` too. `VIII:206` means line 206 of `preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.tex` in openai/math, at the same commit.
+
+| What's claimed | This proof, checked | OpenAI, checked | OpenAI, on paper |
+|---|---|---|---|
+| The exact label at special primes, for equations and waves | Yes. `:23716-23718` | Only when two labels are equal. `GaloisReciprocity.lean:1159-1161` | Yes. `VIII:5827-5831` |
+| One group for every number system | Yes. `:32673` | One for each. `GlobalLanglandsGroup.lean:381-383` | Yes. `VIII:166-174`, `VIII:202-204` |
+| The group's exact labels at special primes and at infinity | Yes. `:32577-32597` | No | Yes. `VIII:206-221` |
+| Where the group comes from | Symmetries of the largest cover of the World. `:23272-23275` | Doesn't say | Motions of OpenAI's own space, the arithmetic tensor curve. `VIII:120-121` |
+| Its tie to the patterns in pair 1 | Yes. `:25541-25543` | Doesn't say | Yes. `VIII:5814-5824` |
+| Is it the only one? | Any two groups that do the job agree, apart from how one central piece is glued in. `:37651-37652` | Doesn't say | Any two groups built from its own spaces are the same group. `X:197-210` |
+
+The paper column is **Claimed**. MIT's checks cover the checked statements only. One outside tracker says of paper X: ["Nobody has checked this claim yet."](https://isitsolved.com/claims/8157) I found no Lean version of it in OpenAI's collection.
+
+## One hidden group, not two
+
+This is `inferred`. Neither project says it on its own.
+
+1. This proof's theorem takes any two groups that meet a list of conditions over the fractions. It says they agree, apart from how one central piece is glued in (`:37651-37652`, list at `:21351-21355`).
+2. It says its own group meets the list (`:23510-23512`).
+3. OpenAI's papers claim the main conditions for OpenAI's group. It's a line times a compact part (`VIII:169-171`). It maps onto the symmetries of equations (`VIII:166-168`), and that map ignores exactly the connected part (`X:424-431`). Its basic patterns match the waves one to one (`VIII:231-243`). The labels are exact at every prime and at infinity (`VIII:206-221`).
+4. I argued the rest of the list by hand.
+   - A pattern is fixed by its numbers at nearly every prime, and the primes spread evenly through the group (`:20901-20902`, `:20913-20914`). Both follow from the one-to-one match and standard facts about waves.
+   - A pattern that does nothing at infinity takes only finitely many values (`:20910-20911`). The match turns it into a pattern of equations whose labels are all 0 (`VIII:5814-5837`). A standard theorem, plus one of OpenAI's checked statements (`UnramifiedFontaineMazur.lean:13-22`), then makes it finite.
+   - Infinity's own group and its copies fill out the connected part (`:20909`). That follows from the point before.
+5. The piece left open is where the simple parts of the group overlap (`:21319-21325`). I tested that reading on two small finite groups ([script](../../evidence/open_piece.py)). With no overlap, nothing is left open. With one shared element, exactly the shared part is. OpenAI's paper X.A says that in its group they don't overlap at all (`X.A:194-205`). This proof's theorem says that if the piece is trivial in one group, it's trivial in the other (`:21330`). So the two groups would be the same group.
+
+This rests on papers that no program has checked, on the translation between the two descriptions of a wave, and on my own argument. It's about the group only. The spaces the two projects build could still be different. How each special prime sits inside the group is a further question. This proof's theorem doesn't settle it, and OpenAI's paper X settles it only in part (`X:292-322`).
+
 ## What follows from what
 
-All four are `inferred`. I worked out the route and didn't write the full argument.
+Checked statements only. All four are `inferred`. I worked out the route and didn't write the full argument.
 
 | If you have | Do you get | Answer |
 |---|---|---|
@@ -110,15 +141,18 @@ I can't run Lean here, so each of these is `open`. They're the matching definiti
 | The whole-number test on a wave | `:23711` | `GaloisReciprocity.lean:1088-1090` | Easy |
 | When two patterns look alike at a prime | `:31920-31921` | `GaloisReciprocity.lean:1092-1093` | Easy |
 | The reverse prime step | `:9801-9802` | `GlobalLanglandsGroup.lean:328-330` | Easy to medium |
+| The open piece is trivial when the simple parts don't overlap | `:21319-21325` | On paper, `X.A:194-205` | Medium |
 | The wave's step at a prime, counted in two ways | `:3975-3978` | `GaloisReciprocity.lean:44-67` | Medium to hard |
 
 ## Where OpenAI's summary says more than its checked statement
 
-OpenAI's note says its patterns and waves correspond "with matching local parameters at every place" (`lean/docs/389.md:23`). The checked statement gives the full label at ordinary primes and at infinity. At special primes it says less: two waves with the same whole number a look alike there exactly when their patterns do. It doesn't say which label goes with which. The comment inside the Lean file describes this correctly (`GaloisReciprocity.lean:1165-1167`).
+OpenAI's note says its patterns and waves correspond "with matching local parameters at every place" (`lean/docs/389.md:23`). The checked statement gives the full label at ordinary primes and at infinity. At special primes it says less: two waves with the same whole number a look alike there exactly when their patterns do. It doesn't say which label goes with which. The comment inside the Lean file describes this correctly (`GaloisReciprocity.lean:1165-1167`). The full version is in paper VIII, on paper only.
 
 ## What I didn't compare
 
 OpenAI's Langlands entry has 11 checked statements, and I compared two. Going by names alone, eight of the other nine have a partner among this proof's main theorems. The ninth, Bloch–Kato, doesn't. The words Selmer, Bloch–Kato, Birch and Swinnerton don't appear in `Challenge.lean`.
+
+From OpenAI's 39 papers I read the main statements of I, VIII, X and X.A for this. I didn't read their proofs.
 
 ## What the AI readers changed
 
@@ -130,9 +164,13 @@ I wrote a draft first. Two AI readers then lined up the same definitions without
 - **The only one.** I had said two groups agree "apart from a central piece". The piece is the same in both. What's open is how it's glued in.
 - **The closest match for the group.** It's `Challenge.lean:23084-23085`. I had pointed to a broader clause.
 
+## What I fixed after my first push
+
+My first version compared checked statements and treated them as everything OpenAI claims. It said OpenAI gives each number system its own separate group and never says whether that group is the only one. Papers VIII and X say otherwise. Eto's survey is what sent me to them. The section on one hidden group is new as well, so no one has reviewed it yet, not even the AI readers.
+
 ## What this doesn't show
 
-- It doesn't show that either proof is right. Both are **Machine-checked**, which means a program accepted them. OpenAI's passed 88 of 88 checks. This one passed 6 of 8, and the other two gave no verdict because of its size. I looked at both pages again on January 2. ([MIT's page for OpenAI's](https://math.mit.edu/~drew/arithmetic-tensor-curve/), [MIT's page for this one](https://math.mit.edu/~drew/gln/))
+- It doesn't show that either proof is right. Both are **Machine-checked**, which means a program accepted them. OpenAI's passed 88 of 88 checks. This one passed 6 of 8, and the other two gave no verdict because of its size. OpenAI's papers go further, and those parts are only **Claimed**. I looked at both pages again on January 2. ([MIT's page for OpenAI's](https://math.mit.edu/~drew/arithmetic-tensor-curve/), [MIT's page for this one](https://math.mit.edu/~drew/gln/))
 - It isn't a proof that the two claims are equal. It's a reading, by AI only. A Lean proof would settle it.
 - The weakest step is the translation between the two descriptions of a wave. It's classical, but neither project writes it out for the other.
 - I don't know whether the two projects worked separately, so their agreement isn't independent evidence that either is true.
@@ -141,5 +179,5 @@ I wrote a draft first. Two AI readers then lined up the same definitions without
 
 - **Two differently worded claims come out as the same claim.** MIT's pages say their checks don't answer whether the statements mean what their names suggest. Lining them up is one way to test that, and the main claim passed on paper.
 - **The names undersell both theorems.** One carries the Riemann hypothesis and the other carries Selberg's conjecture, and neither name says so.
-- **The real difference is the hidden group.** This proof says one group stands behind every number system, and that it's the only one apart from how a central piece is glued in. OpenAI's statement leaves both open.
-- **I was wrong before.** I wrote that neither side says its own object is the only one. This proof does, at `Challenge.lean:37651-37652`.
+- **The two projects agree about the hidden group too, once you count OpenAI's papers.** If both are right, two different spaces lead to the same group. Then the group is the part that doesn't depend on who built it. That's our best lead so far on a single source, and it's `inferred`.
+- **I was wrong about this twice.** First I wrote that neither side says its own object is the only one. Then I wrote that only this proof does. Both projects make a claim like that about the group: this proof at `Challenge.lean:37651-37652`, and OpenAI in paper X.
