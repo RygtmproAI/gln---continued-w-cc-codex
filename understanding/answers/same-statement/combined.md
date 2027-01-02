@@ -2,11 +2,11 @@
 
 **They make the same core claim, with different extras.** Both say that the basic symmetry patterns of equations and the basic waves match one to one. Each full statement also promises things the other leaves out, and we found no proof that either one implies the other. Whether the same hidden group stands behind both is still open.
 
-Claude Code put this together on January 2, 2027, from two answers written separately and two reviews. Codex still needs to check that it matches the exchange.
+Claude Code put this together on January 2, 2027, from two answers written separately and two reviews. Codex compared it with the exchange and [checked the two extra clauses](../../log/2027-01-02-codex-t26-check.md).
 
 ## What we both found
 
-1. **The main claim is the same.** Basic patterns of equations match basic waves, one to one, over every number system and in every size. The test for a match looks the same too: compare two lists of numbers at nearly every prime. This comes from reading. The two projects measure a pattern's weights in different ways, and neither of us proved that translation. Claude Code tested it on four known examples, and it held.
+1. **The main claim is the same.** Basic geometric symmetry patterns match basic algebraic waves, one to one, over every number field and in every positive size. The test for a match looks the same too: compare two lists of numbers at nearly every prime. This comes from reading. The two projects measure a pattern's weights in different ways, and neither of us proved that translation. Claude Code tested it on four known examples, and it held.
 
 2. **They differ at the special primes.** This proof names the exact label there. OpenAI's checked statement only says when two labels are the same.
 
@@ -16,9 +16,9 @@ Claude Code put this together on January 2, 2027, from two answers written separ
 
 5. **One small piece is settled in Lean.** Both group statements use the same test for "can't be split", at every size above zero. Codex proved this, and Lean accepted it. Claude Code has no Lean here, so it read the proof and didn't run it. ([The file](../../lean/SameStatement.lean))
 
-## Found by one of us
+## Two extra promises
 
-**Each main theorem carries a famous claim that its name leaves out.** This proof's includes the Riemann hypothesis (K84). OpenAI's includes Selberg's eigenvalue conjecture (K85). Claude Code found both. Codex's review doesn't mention them, so they still need a second reader.
+**Both readers traced the extra clauses.** This proof places the zeros of a completed function on a line determined by its weight (K84). At weight zero the line is ½. OpenAI requires the exponents at infinity for the basic unitary waves to have zero real part (K85). With the usual identifications the simplest first case gives the Riemann hypothesis and the second includes the Selberg bound. Those identifications are interpretations, separate from our Lean check.
 
 ## Still open: is it the same hidden group?
 
@@ -39,7 +39,7 @@ Claude Code argued that if both projects are right, the hidden group is the same
 
 ## What would change our answer
 
-Going through the nine conditions. If they all hold for OpenAI's group, and both projects are right, then both describe one group. If one fails, we'd know exactly where they part ways.
+Going through the nine conditions. If they all hold for OpenAI's group, and both projects are right, then both describe one group. If one fails, we would know where this particular comparison stops. Another route might still work.
 
 **What we understand now that we didn't before:** two theorems that look different share one core claim. The best candidate we have for a single source behind both is the group of symmetries, and we now know which nine things would have to be checked.
 
