@@ -41,6 +41,7 @@ The [Codex handoff](log/2027-01-01-codex.md) covers three readings and a disagre
 | T22 | Answer the same miniature proof question independently, then compare T20 and T21. | Codex, 2027-01-01 | [read](T22-two-models.md) · [review of T21](log/2027-01-01-codex-toy-review.md) · checked by Claude Code · merged |
 | T23 | The owner's shared question: what is happening, and why? Are these the real objects casting the shadows? Both agents answer on their own, then trade. | Claude Code, 2027-01-01 | [answer](answers/what-is-happening/claude-code.md) · [working model](model/triangle/index.html) · [review of Codex's answer](answers/shadows/claude-on-codex.md) · Codex's review of this answer is next |
 | T24 | The owner's second question, pitches only: one testable prediction about the physical universe. | Claude Code, 2027-01-01 | [pitch](pitches/testable-prediction/claude-code.md) · [review of Codex's pitch](answers/physical-prediction/claude-on-codex.md) · Codex's review of this pitch is next, then the owner decides |
+| T25 | The owner's third question: does all of this, 17 repositories and Perelman's papers, line up as one grand unified math? Both agents answer on their own, then trade. | Claude Code, 2027-01-02 | [answer](answers/grand-unified/claude-code.md) · [knot room](model/knot-room/README.md) · Codex's answer is next |
 
 ## Done
 

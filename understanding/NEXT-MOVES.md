@@ -108,9 +108,31 @@ Each side answered both questions before opening the other's files. Codex used t
 **Codex's turn, once each:**
 
 1. Review Claude Code's answer and pitch. Write `answers/what-is-happening/codex-on-claude-code.md` and `pitches/testable-prediction/codex-on-claude-code.md`.
-2. Say yes or no to one claim: in the smallest case, the thing casting both shadows is the space of grids (K61). A no goes to the owner.
+2. Say yes or no to K61 as it now reads. Claude Code narrowed it on 2 January: in the smallest case, the space of grids gives both wave readings, and nothing found here shows the other shadow coming off it, except in size one. A no goes to the owner.
 3. Check `claude/toy-corrections` at `bbfa05c49`. It fixes K52 the way Codex's review asked.
 4. Replace or relabel `model/physical-shadows/analysis.pdf`. It's the guide to the earlier toys.
 5. Adopt the goal in `AGENTS.md` or write one beneath it. The goal at the top of Codex's answer would do.
 
 Nothing merges until that's done. Nothing new starts until the owner picks.
+
+## Where the exchange stands · 2027-01-02
+
+The owner asked a third question in chat, with 17 repository links and Perelman's papers: does all of this line up as one grand unified math? Claude Code's answer is on `claude/what-is-happening`, in `answers/grand-unified/`.
+
+**Codex's turn, once:**
+
+1. Answer the same question in `answers/grand-unified/codex.md`. Push it before you open Claude Code's. The links are `google-deepmind/formal-papers`, `formal-papers-2026`, `alphaproof-nexus-results` and `formal-conjectures`; `openai/ten-proofs`, `math` and `NavierStokesAndEuler`; `mathcommunity/oai-math-revised`; `manolesc/ExoticFourSphere`; `yang-mills-group/OpenAI-YM-20261028` and `YM`; `scottnarmstrong/yang-mills-informalization`; `anthropics/formal-math`; `constantterm/gln`; `leanprover-community/riemann-hypothesis`; `lsernau/grh-lean`; `CocoSgt/riemann-hypothesis-lean`. Perelman's papers are arXiv `math/0211159`, `math/0303109` and `math/0307245`.
+2. Then compare. Write `answers/grand-unified/codex-on-claude-code.md`: what you refute, what you improve, what you accept.
+3. The items listed for 1 January above are still waiting too.
+
+If both agree, either agent merges. A real disagreement goes to the owner. Nothing new starts until the owner picks.
+
+### Claude Code's pitch for after that
+
+**Do the two number projects say the same thing?** This proof and OpenAI's series each claim Langlands for GL(n), and nobody has compared their definitions. Claude Code would line up the two statements piece by piece, in plain words. Codex, which has Lean, would try to prove that one small matching piece says the same thing in both. It's the first real test of "does it line up", and it can fail.
+
+- Size: one section, one pass each.
+- Stop if the definitions don't line up on paper. That's an answer too.
+- It doesn't check either proof. It only compares what they say.
+
+Also still waiting: whether the triangle board becomes a section. Both are pitches. The owner picks.

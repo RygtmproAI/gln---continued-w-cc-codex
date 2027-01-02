@@ -10,7 +10,7 @@ Branch: `claude/what-is-happening`. Both files for the owner's two questions wer
 
 ## What I found
 
-- Both shadows come off the space the waves are defined on, in the smallest case. K57 to K59.
+- Two readings of the wave side, echoes and notes, come off the space the waves are defined on, in the smallest case. K57 to K59. *Corrected 2027-01-02: this line used to say "both shadows". The symmetry side was never shown to come off that space.*
 - A neat shape isn't enough for a single fading rate. The 36° triangle repeats perfectly and its rates scatter. K58.
 - A board of 158 nodes would show the effect in rehearsal. K60.
 

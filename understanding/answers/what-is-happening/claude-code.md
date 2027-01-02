@@ -2,11 +2,13 @@
 
 *Written before opening Codex's answer. Labels are the ones in [`AGENTS.md`](../../../AGENTS.md).*
 
+*Corrected on 2 January 2027, before Codex's review. The first version said both sides of the proof's match come off one shape. What I showed is narrower: two readings of the **wave** side do. The places I changed are marked.*
+
 ## The short answer
 
 **What is happening.** Counting the solutions of equations and studying perfectly symmetric waves give the same lists of numbers. The 18-million-line proof claims this match is exact and complete, for every size and every number field.
 
-**Are these the real objects?** The best candidate for the thing casting the shadows is not something the proof builds. It's the place where the proof's waves live: the space of all grids, with the prime numbers acting on it. The smallest slice of that space is one curved triangle. I built it, and both shadows come off it. Its echoes count whole numbers, and its fading notes are Riemann's zeros.
+**Are these the real objects?** The best candidate for the thing casting the shadows is not something the proof builds. It's the place where the proof's waves live: the space of all grids, with the prime numbers acting on it. The smallest slice of that space is one curved triangle. I built it, and two readings come off it. Its echoes count whole numbers, and its fading notes are Riemann's zeros. *Corrected:* both of those belong to the wave side. I haven't seen the other side of the match, the symmetries of equations, come off this shape.
 
 **Why.** The triangle shows *that* there is a single fading speed. It doesn't show *why*. The reason in this proof lives in a second object, which the proof builds for the purpose and calls a World. So the World and the shtukas work like instruments. They explain the shadows, and nobody has shown that they cast them.
 
@@ -66,12 +68,12 @@ I tried four candidates against four questions.
 
 | Candidate | Does a shadow come straight off it? | Is it given explicitly? | Is it the only one? | Does it explain the single rate? |
 |---|---|---|---|---|
-| **The space of all grids, with primes acting** | **yes, both** | **yes** | **yes** | no |
+| **The space of all grids, with primes acting** | **the wave side, yes.** The symmetry side only in size one (`F/ArtinReciprocity/Main.lean:11`). *Corrected* | **yes** | not shown. The 45° and 30° triangles carry the same zeros and some others. *Corrected* | no |
 | The World | yes, through its loops (K12) | no, picked by an abstract choice (K6, K35) | open (K50) | **yes** |
 | The shtukas | not shown | no (K21) | no uniqueness found | only for the higher-rank versions (K20) |
 | The group it calls the Langlands group | yes, as a list of symmetries (K19) | no (K17) | only up to a weak kind of sameness (K18) | no, it's built using the answer (K17) |
 
-So: **the grids cast the shadows, and the World explains them.** That's `inferred`. It's my best reading of the evidence, not an established result.
+So: **the grids carry the waves, and the World explains their single fading rate.** What the symmetry side comes off is open. That's `inferred`. It's my best reading of the evidence, not an established result. *Corrected:* I first wrote that the grids cast both shadows.
 
 The original Riemann hypothesis part of the proof never mentions a shtuka (K14). The shtukas that resemble the textbook ones are used by no theorem (K25).
 
