@@ -1,0 +1,1920 @@
+{
+"about": "Which result families in github.com/openai/math cite which others. Counted from the papers' own text and reference lists at commit a2bbc6fd79 (31 December 2026). Two separately written counters gave the same 161 links. A missing link means no recorded citation. It does not mean the mathematics is unrelated.",
+"families": {
+"001": {
+"title": "Milne's rationality conjecture",
+"subject": "Number theory"
+},
+"002": {
+"title": "The full Birch--Swinnerton-Dyer formula in Selmer coranks zero and one",
+"subject": "Number theory"
+},
+"003": {
+"title": "The quasi-Riemann hypothesis",
+"subject": "Number theory"
+},
+"004": {
+"title": "Hilbert's tenth problem over $\\mathbb Q$",
+"subject": "Number theory"
+},
+"005": {
+"title": "Irrationality of Catalan's constant",
+"subject": "Number theory"
+},
+"006": {
+"title": "Goldfeld's conjecture",
+"subject": "Number theory"
+},
+"007": {
+"title": "Two-point Chowla and the corrected binary Elliott conjecture",
+"subject": "Number theory"
+},
+"008": {
+"title": "The Deligne--Drinfeld conjecture",
+"subject": "Number theory"
+},
+"009": {
+"title": "Bogomolov--Pop and Milnor $K$-theoretic reconstruction",
+"subject": "Number theory"
+},
+"010": {
+"title": "Fontaine--Mazur modularity at the prime $2$ and $2$-adic pro-modularity",
+"subject": "Number theory"
+},
+"011": {
+"title": "The Ford--Konyagin--Luca conjecture on prime predecessors",
+"subject": "Number theory"
+},
+"012": {
+"title": "Independent largest prime factors of consecutive integers",
+"subject": "Number theory"
+},
+"013": {
+"title": "Ostmann's inverse Goldbach conjecture",
+"subject": "Number theory"
+},
+"014": {
+"title": "Restricted geometric Langlands, generic Ramanujan and Arthur parameters",
+"subject": "Number theory"
+},
+"015": {
+"title": "Torus-packet equidistribution in prime, quartic, and sextic degrees",
+"subject": "Number theory"
+},
+"016": {
+"title": "Zilber--Pink in abelian varieties and the Siegel threefold",
+"subject": "Number theory"
+},
+"017": {
+"title": "The irrationality exponent of $\\pi$ is $2$",
+"subject": "Number theory"
+},
+"018": {
+"title": "The Margulis--Platonov conjecture over global fields",
+"subject": "Number theory"
+},
+"019": {
+"title": "The $p$-adic section conjecture",
+"subject": "Number theory"
+},
+"020": {
+"title": "Squarefree quartics and power-free polynomial values",
+"subject": "Number theory"
+},
+"021": {
+"title": "A quadratic bound for Jacobsthal's function",
+"subject": "Number theory"
+},
+"022": {
+"title": "The weak inhomogeneous Duffin--Schaeffer conjecture",
+"subject": "Number theory"
+},
+"023": {
+"title": "Patterson’s first moment for cubic Gauss sums",
+"subject": "Number theory"
+},
+"024": {
+"title": "An asymptotic formula for the number of totients",
+"subject": "Number theory"
+},
+"025": {
+"title": "Erd\\H{o}s’s short Egyptian-fraction conjecture",
+"subject": "Number theory"
+},
+"026": {
+"title": "Positive lower density of large prime gaps",
+"subject": "Number theory"
+},
+"027": {
+"title": "Integral density on curve character varieties",
+"subject": "Number theory"
+},
+"028": {
+"title": "The Gaussian moat conjecture",
+"subject": "Number theory"
+},
+"029": {
+"title": "Artin's primitive root conjecture: infinitude for every base",
+"subject": "Number theory"
+},
+"030": {
+"title": "Modularity over imaginary quadratic fields",
+"subject": "Number theory"
+},
+"031": {
+"title": "Uchida's conjecture for open Galois homomorphisms",
+"subject": "Number theory"
+},
+"032": {
+"title": "The rational Hodge conjecture for CM abelian varieties",
+"subject": "Algebraic and complex geometry"
+},
+"033": {
+"title": "Campana's orbifold Iitaka conjecture and logarithmic subadditivity",
+"subject": "Algebraic and complex geometry"
+},
+"034": {
+"title": "Log abundance and effective Iitaka fibrations",
+"subject": "Algebraic and complex geometry"
+},
+"035": {
+"title": "Threefold log abundance in numerical dimension one in characteristic $p>3$",
+"subject": "Algebraic and complex geometry"
+},
+"036": {
+"title": "Numerical semiampleness and generalized minimal models",
+"subject": "Algebraic and complex geometry"
+},
+"037": {
+"title": "The sharp ordinary-double-point volume gap",
+"subject": "Algebraic and complex geometry"
+},
+"038": {
+"title": "Fujita's freeness conjecture",
+"subject": "Algebraic and complex geometry"
+},
+"039": {
+"title": "Nagata's conjecture and maximal Seshadri constants",
+"subject": "Algebraic and complex geometry"
+},
+"040": {
+"title": "Bloch's conjecture for complex surfaces",
+"subject": "Algebraic and complex geometry"
+},
+"041": {
+"title": "Hyperk\\\"ahler SYZ and projective-space bases",
+"subject": "Algebraic and complex geometry"
+},
+"042": {
+"title": "Oka classification for K3 surfaces and other compact complex surfaces",
+"subject": "Algebraic and complex geometry"
+},
+"043": {
+"title": "$P=W$ for fixed-determinant moduli spaces",
+"subject": "Algebraic and complex geometry"
+},
+"044": {
+"title": "The equivariant cohomological Hikita conjecture for quivers",
+"subject": "Algebraic and complex geometry"
+},
+"046": {
+"title": "Counterexamples to Shafarevich holomorphic convexity",
+"subject": "Algebraic and complex geometry"
+},
+"047": {
+"title": "Complex counterexamples to cancellation and affine fibrations",
+"subject": "Algebraic and complex geometry"
+},
+"048": {
+"title": "A characteristic-zero counterexample to Lipman--Zariski",
+"subject": "Algebraic and complex geometry"
+},
+"049": {
+"title": "A stable-coordinate counterexample in four variables",
+"subject": "Algebraic and complex geometry"
+},
+"050": {
+"title": "A counterexample to Griffiths' positivity conjecture",
+"subject": "Algebraic and complex geometry"
+},
+"051": {
+"title": "Kobayashi's canonical-ampleness conjecture",
+"subject": "Algebraic and complex geometry"
+},
+"052": {
+"title": "Tangent-bundle splittings and universal covers",
+"subject": "Algebraic and complex geometry"
+},
+"053": {
+"title": "A counterexample to Pixton's original completeness conjecture",
+"subject": "Algebraic and complex geometry"
+},
+"054": {
+"title": "Counterexamples to Kuznetsov's rationality conjecture",
+"subject": "Algebraic and complex geometry"
+},
+"055": {
+"title": "Toda's Gepner conjecture and large-volume stability",
+"subject": "Algebraic and complex geometry"
+},
+"056": {
+"title": "Termination of fourfold minimal model programs",
+"subject": "Algebraic and complex geometry"
+},
+"057": {
+"title": "Campana's abelianity conjecture and special varieties",
+"subject": "Algebraic and complex geometry"
+},
+"058": {
+"title": "The Koll\\'ar--Pardon universal-cover conjecture",
+"subject": "Algebraic and complex geometry"
+},
+"059": {
+"title": "Counterexamples to Zariski's multiplicity conjecture",
+"subject": "Algebraic and complex geometry"
+},
+"060": {
+"title": "The Global Spherical Shell conjecture",
+"subject": "Algebraic and complex geometry"
+},
+"062": {
+"title": "The LeBrun--Salamon conjecture and projective contact classification",
+"subject": "Algebraic and complex geometry"
+},
+"063": {
+"title": "The generalized Mukai conjecture",
+"subject": "Algebraic and complex geometry"
+},
+"064": {
+"title": "The $\\mu$-constant problem for surface singularities",
+"subject": "Algebraic and complex geometry"
+},
+"065": {
+"title": "Virasoro constraints for complete intersections and projective bundles",
+"subject": "Algebraic and complex geometry"
+},
+"066": {
+"title": "Bounded klt complements for Fano contractions",
+"subject": "Algebraic and complex geometry"
+},
+"067": {
+"title": "The Campana--Peternell conjecture in dimension six",
+"subject": "Algebraic and complex geometry"
+},
+"068": {
+"title": "Anticanonical nonvanishing under smooth semipositivity",
+"subject": "Algebraic and complex geometry"
+},
+"069": {
+"title": "Quantum geometric Langlands at irrational level",
+"subject": "Algebraic and complex geometry"
+},
+"071": {
+"title": "Koebe's circle-domain conjecture and circle-domain rigidity",
+"subject": "Real and complex analysis"
+},
+"072": {
+"title": "Brennan's conjecture and a counterexample to Kraetzer's prediction",
+"subject": "Real and complex analysis"
+},
+"073": {
+"title": "The Falconer distance conjecture",
+"subject": "Real and complex analysis"
+},
+"074": {
+"title": "Kakeya in three and four dimensions",
+"subject": "Real and complex analysis"
+},
+"075": {
+"title": "The $L\\log L$ Fourier-convergence conjecture",
+"subject": "Real and complex analysis"
+},
+"076": {
+"title": "Ultraflat real Littlewood polynomials",
+"subject": "Real and complex analysis"
+},
+"077": {
+"title": "Fourier restriction for positively curved surfaces",
+"subject": "Real and complex analysis"
+},
+"078": {
+"title": "The three-dimensional Bochner--Riesz conjecture",
+"subject": "Real and complex analysis"
+},
+"079": {
+"title": "Local smoothing for the Euclidean wave equation",
+"subject": "Real and complex analysis"
+},
+"080": {
+"title": "The Sobolev endpoint in Carleson's Schr\\\"odinger convergence problem",
+"subject": "Real and complex analysis"
+},
+"081": {
+"title": "The David--Semmes Riesz-transform problem in higher codimension",
+"subject": "Real and complex analysis"
+},
+"082": {
+"title": "Maximal and variational bounds for the triangular Hilbert transform",
+"subject": "Real and complex analysis"
+},
+"083": {
+"title": "Stein's conjecture for Hilbert transforms along Lipschitz directions",
+"subject": "Real and complex analysis"
+},
+"084": {
+"title": "The geometric case of the Erd\\H{o}s similarity conjecture",
+"subject": "Real and complex analysis"
+},
+"085": {
+"title": "Endpoint regularity of the planar centered maximal function",
+"subject": "Real and complex analysis"
+},
+"086": {
+"title": "An $L^3$ bound for the trilinear Hilbert transform",
+"subject": "Real and complex analysis"
+},
+"087": {
+"title": "The Mahler conjectures and symplectic width",
+"subject": "Convex and metric geometry"
+},
+"088": {
+"title": "Petty's projection-volume conjecture and simplex counterexamples",
+"subject": "Convex and metric geometry"
+},
+"089": {
+"title": "Bounded-distortion $L_1$ embeddings of planar and bounded-treewidth graphs",
+"subject": "Convex and metric geometry"
+},
+"090": {
+"title": "Universal optimality of the triangular lattice",
+"subject": "Convex and metric geometry"
+},
+"091": {
+"title": "The logarithmic Brunn--Minkowski conjecture",
+"subject": "Convex and metric geometry"
+},
+"092": {
+"title": "The optimal order of convex-body covering density",
+"subject": "Convex and metric geometry"
+},
+"093": {
+"title": "Dimension-free logarithmic Sobolev inequality for subgaussian log-concave measures",
+"subject": "Convex and metric geometry"
+},
+"094": {
+"title": "Subpolynomial dimension reduction in $L_p$",
+"subject": "Convex and metric geometry"
+},
+"095": {
+"title": "Hyperbolicity cones without semidefinite lifts",
+"subject": "Convex and metric geometry"
+},
+"096": {
+"title": "The Gaussian propeller conjecture",
+"subject": "Convex and metric geometry"
+},
+"097": {
+"title": "The Euclidean Steinitz--Bergstr\\\"om conjecture",
+"subject": "Convex and metric geometry"
+},
+"098": {
+"title": "A negative answer to the Lang--Plaut problem",
+"subject": "Convex and metric geometry"
+},
+"099": {
+"title": "The sharp distortion of edit distance into $\\ell_1$",
+"subject": "Convex and metric geometry"
+},
+"100": {
+"title": "A counterexample to Bang's cylinder-covering bound",
+"subject": "Convex and metric geometry"
+},
+"101": {
+"title": "The sharp simplex conjecture for isotropic constants",
+"subject": "Convex and metric geometry"
+},
+"102": {
+"title": "The Unique Games Conjecture and optimal approximation thresholds",
+"subject": "Theoretical computer science"
+},
+"103": {
+"title": "Derandomization of logarithmic space: $\\mathsf L=\\mathsf{RL}=\\mathsf{BPL}$",
+"subject": "Theoretical computer science"
+},
+"104": {
+"title": "Quasipolynomial algorithms for mean-payoff, stochastic and parity games",
+"subject": "Theoretical computer science"
+},
+"105": {
+"title": "The 2-to-1 Games Conjecture with perfect completeness",
+"subject": "Theoretical computer science"
+},
+"106": {
+"title": "Hardness of coloring three-colorable graphs",
+"subject": "Theoretical computer science"
+},
+"107": {
+"title": "Matrix multiplication with exponent at most $9/4$",
+"subject": "Theoretical computer science"
+},
+"108": {
+"title": "A cubic permanent--determinant lower bound",
+"subject": "Theoretical computer science"
+},
+"109": {
+"title": "Integer multiplication below $n\\log n$",
+"subject": "Theoretical computer science"
+},
+"110": {
+"title": "Optimal-order randomized $k$-server on arbitrary metrics",
+"subject": "Theoretical computer science"
+},
+"111": {
+"title": "One-sample matroid prophet inequalities against an almighty adversary",
+"subject": "Theoretical computer science"
+},
+"112": {
+"title": "Beyond the square-root exponent for depth-three circuits",
+"subject": "Theoretical computer science"
+},
+"113": {
+"title": "Approximate counting and the perfect-matching entropy conjecture",
+"subject": "Theoretical computer science"
+},
+"114": {
+"title": "Approximate counting of common integer polymatroid bases",
+"subject": "Theoretical computer science"
+},
+"115": {
+"title": "Sampling and counting contingency tables with arbitrary margins",
+"subject": "Theoretical computer science"
+},
+"116": {
+"title": "Uniform identity testing for noncommutative formulas",
+"subject": "Theoretical computer science"
+},
+"117": {
+"title": "Uniform sparsest cut: hardness and semidefinite gaps",
+"subject": "Theoretical computer science"
+},
+"118": {
+"title": "Unbounded bin-packing gaps and the modified integer round-up conjecture",
+"subject": "Theoretical computer science"
+},
+"119": {
+"title": "The Courtade--Kumar and Hellinger conjectures",
+"subject": "Theoretical computer science"
+},
+"120": {
+"title": "Almost-linear-time exact matching in general graphs",
+"subject": "Theoretical computer science"
+},
+"121": {
+"title": "Almost-linear expected-time approximation of edit distance",
+"subject": "Theoretical computer science"
+},
+"122": {
+"title": "Superpolynomial lower bounds and quasipolynomial reconstruction from deletion traces",
+"subject": "Theoretical computer science"
+},
+"124": {
+"title": "Polynomial-time scheduling on three identical machines",
+"subject": "Theoretical computer science"
+},
+"125": {
+"title": "The approximation threshold for metric $k$-median",
+"subject": "Theoretical computer science"
+},
+"126": {
+"title": "Exponential semidefinite complexity of perfect matching",
+"subject": "Theoretical computer science"
+},
+"127": {
+"title": "The asymptotic Gotsman--Linial conjecture",
+"subject": "Theoretical computer science"
+},
+"128": {
+"title": "A factor-two approximation for shortest common superstring",
+"subject": "Theoretical computer science"
+},
+"129": {
+"title": "Exponential state costs for two-way automata",
+"subject": "Theoretical computer science"
+},
+"130": {
+"title": "Fourier transforms below $n\\log n$",
+"subject": "Theoretical computer science"
+},
+"131": {
+"title": "Polynomial mixing of graph switches with prescribed degrees",
+"subject": "Theoretical computer science"
+},
+"132": {
+"title": "A counterexample to the quadratic sensitivity conjecture",
+"subject": "Theoretical computer science"
+},
+"133": {
+"title": "The complexity of Weisfeiler--Leman refinement",
+"subject": "Theoretical computer science"
+},
+"134": {
+"title": "Generalized star height at most three",
+"subject": "Theoretical computer science"
+},
+"135": {
+"title": "Sharp homogeneous depth-five complexity of matrix products",
+"subject": "Theoretical computer science"
+},
+"136": {
+"title": "The quasilinear PCP-for-PPAD conjecture",
+"subject": "Theoretical computer science"
+},
+"137": {
+"title": "One-tape time simulation in two-fifths-power space",
+"subject": "Theoretical computer science"
+},
+"138": {
+"title": "Subset Sum in $O(2^{0.49n})$ time",
+"subject": "Theoretical computer science"
+},
+"139": {
+"title": "Subpolynomial queries for log-concave sampling",
+"subject": "Theoretical computer science"
+},
+"140": {
+"title": "Memory--sample lower bounds for noiseless Gaussian regression",
+"subject": "Theoretical computer science"
+},
+"141": {
+"title": "The existential theory of the reals and existential--universal sentences in the counting hierarchy",
+"subject": "Theoretical computer science"
+},
+"142": {
+"title": "Deterministic polynomial factorization over prime fields",
+"subject": "Theoretical computer science"
+},
+"143": {
+"title": "Uniform limit-cycle bounds in Hilbert's sixteenth problem",
+"subject": "Dynamical systems and ergodic theory"
+},
+"144": {
+"title": "Banach's simple Lebesgue-spectrum problem",
+"subject": "Dynamical systems and ergodic theory"
+},
+"145": {
+"title": "Rokhlin's multiple-mixing problem",
+"subject": "Dynamical systems and ergodic theory"
+},
+"146": {
+"title": "Sinai's positive-entropy conjecture for the standard map",
+"subject": "Dynamical systems and ergodic theory"
+},
+"147": {
+"title": "The near-boundary Birkhoff conjecture",
+"subject": "Dynamical systems and ergodic theory"
+},
+"148": {
+"title": "The dimension formula for self-similar measures on the line",
+"subject": "Dynamical systems and ergodic theory"
+},
+"149": {
+"title": "Permanence for weakly reversible reaction networks",
+"subject": "Dynamical systems and ergodic theory"
+},
+"150": {
+"title": "Weak mixing of irrational triangular billiards",
+"subject": "Dynamical systems and ergodic theory"
+},
+"151": {
+"title": "A $C^1$ counterexample to Shub’s entropy conjecture",
+"subject": "Dynamical systems and ergodic theory"
+},
+"152": {
+"title": "Zero entropy does not guarantee a smooth positive-volume model",
+"subject": "Dynamical systems and ergodic theory"
+},
+"153": {
+"title": "Arithmetic classification of Bernoulli convolutions",
+"subject": "Dynamical systems and ergodic theory"
+},
+"154": {
+"title": "Pointwise multiple ergodic averages for mixing transformations",
+"subject": "Dynamical systems and ergodic theory"
+},
+"155": {
+"title": "A counterexample to periodic tiling in dimension three",
+"subject": "Combinatorics"
+},
+"156": {
+"title": "Borsuk's conjecture fails in dimension nine",
+"subject": "Combinatorics"
+},
+"157": {
+"title": "Counterexamples to the Hadwiger and Colin de Verdi\\`ere conjectures",
+"subject": "Combinatorics"
+},
+"158": {
+"title": "The chromatic number of the Euclidean plane is seven",
+"subject": "Combinatorics"
+},
+"159": {
+"title": "Erd\\H{o}s's reciprocal-sum conjecture and quasipolynomial Szemer\\'edi bounds",
+"subject": "Combinatorics"
+},
+"160": {
+"title": "Superexponential van der Waerden numbers",
+"subject": "Combinatorics"
+},
+"161": {
+"title": "Counterexamples to Sidorenko's conjecture and the forcing conjecture",
+"subject": "Combinatorics"
+},
+"162": {
+"title": "Counterexamples to Ryser's covering and Gy\\'arf\\'as's tree-cover conjectures",
+"subject": "Combinatorics"
+},
+"164": {
+"title": "Hindman's finite sums and products conjecture",
+"subject": "Combinatorics"
+},
+"165": {
+"title": "Exact crossing numbers of complete and complete bipartite graphs",
+"subject": "Combinatorics"
+},
+"166": {
+"title": "The higher-dimensional Erd\\H{o}s distinct-distances conjecture",
+"subject": "Combinatorics"
+},
+"167": {
+"title": "Pinned distances and a power saving for planar unit distances",
+"subject": "Combinatorics"
+},
+"168": {
+"title": "Combinatorial invariance of Kazhdan--Lusztig polynomials",
+"subject": "Combinatorics"
+},
+"169": {
+"title": "The Shareshian--Wachs $e$-positivity conjecture",
+"subject": "Combinatorics"
+},
+"170": {
+"title": "Sharp logarithmic exponents for off-diagonal Ramsey numbers",
+"subject": "Combinatorics"
+},
+"171": {
+"title": "The hypercube Ramsey conjecture",
+"subject": "Combinatorics"
+},
+"172": {
+"title": "Classification of finite Euclidean Ramsey configurations",
+"subject": "Combinatorics"
+},
+"173": {
+"title": "Seymour's second-neighborhood conjecture",
+"subject": "Combinatorics"
+},
+"174": {
+"title": "Deterministic construction of strong thin spanning trees",
+"subject": "Combinatorics"
+},
+"175": {
+"title": "Talagrand's conjectures and graph decompositions at expectation thresholds",
+"subject": "Combinatorics"
+},
+"176": {
+"title": "The second Kahn--Kalai conjecture",
+"subject": "Combinatorics"
+},
+"177": {
+"title": "Bounded-degree coboundary expanders in every dimension",
+"subject": "Combinatorics"
+},
+"178": {
+"title": "Deterministic nonbipartite Ramanujan graphs in every fixed degree",
+"subject": "Combinatorics"
+},
+"179": {
+"title": "The circulant Hadamard conjecture",
+"subject": "Combinatorics"
+},
+"180": {
+"title": "Barnette's Hamiltonian-cycle conjecture",
+"subject": "Combinatorics"
+},
+"181": {
+"title": "The Erd\\H{o}s--Gallai cycle-decomposition conjecture",
+"subject": "Combinatorics"
+},
+"182": {
+"title": "Power savings for polynomial-difference-free sets",
+"subject": "Combinatorics"
+},
+"183": {
+"title": "Power savings for planar halving lines and $k$-sets",
+"subject": "Combinatorics"
+},
+"184": {
+"title": "Coloring and independence in graphs with forbidden subgraphs",
+"subject": "Combinatorics"
+},
+"185": {
+"title": "Counterexamples to infinite matroid intersection and packing/covering",
+"subject": "Combinatorics"
+},
+"186": {
+"title": "The Friedgut--Kalai graph and hypergraph threshold conjectures",
+"subject": "Combinatorics"
+},
+"187": {
+"title": "Snaky in 21 Maker moves",
+"subject": "Combinatorics"
+},
+"188": {
+"title": "The sharp constant in random triangle removal",
+"subject": "Combinatorics"
+},
+"189": {
+"title": "Exact cycle--clique Ramsey numbers",
+"subject": "Combinatorics"
+},
+"190": {
+"title": "Polynomial removal fails for ordered binary matrices",
+"subject": "Combinatorics"
+},
+"191": {
+"title": "A power improvement in the Heilbronn triangle problem",
+"subject": "Combinatorics"
+},
+"192": {
+"title": "A counterexample to the Gopalan--Servedio conjecture",
+"subject": "Combinatorics"
+},
+"193": {
+"title": "Serre's intersection-multiplicity conjecture",
+"subject": "Algebra"
+},
+"194": {
+"title": "Lech's multiplicity conjecture",
+"subject": "Algebra"
+},
+"195": {
+"title": "A counterexample to the small Cohen--Macaulay module conjecture",
+"subject": "Algebra"
+},
+"196": {
+"title": "A counterexample to Kaplansky's zero-divisor conjecture",
+"subject": "Algebra"
+},
+"197": {
+"title": "Nonsofic groups and group-ring counterexamples",
+"subject": "Algebra"
+},
+"198": {
+"title": "A counterexample to the little finitistic-dimension conjecture",
+"subject": "Algebra"
+},
+"199": {
+"title": "Counterexamples to conjectures of Auslander--Reiten, Tachikawa, and Nakayama",
+"subject": "Algebra"
+},
+"200": {
+"title": "Eisenbud--Green--Harris and lex-plus-powers in characteristic zero",
+"subject": "Algebra"
+},
+"201": {
+"title": "A counterexample to Kurosh's division-ring problem",
+"subject": "Algebra"
+},
+"202": {
+"title": "The blockwise Alperin weight conjecture",
+"subject": "Algebra"
+},
+"203": {
+"title": "Donovan's conjecture over fields and discrete valuation rings",
+"subject": "Algebra"
+},
+"204": {
+"title": "Tensor saturation for even spin groups",
+"subject": "Algebra"
+},
+"205": {
+"title": "Saxl's conjecture and universal tensor squares",
+"subject": "Algebra"
+},
+"206": {
+"title": "Finite lattice representation: counterexamples and undecidability",
+"subject": "Algebra"
+},
+"207": {
+"title": "The $\\ell^1$-Bass and complex Bass trace conjectures",
+"subject": "Algebra"
+},
+"208": {
+"title": "The finite Benson--Etingof--Ostrik conjecture",
+"subject": "Algebra"
+},
+"209": {
+"title": "Integral counterexamples to Gersten’s conjecture",
+"subject": "Algebra"
+},
+"210": {
+"title": "Foulkes’ conjecture for sixth powers and quadratic stabilization",
+"subject": "Algebra"
+},
+"211": {
+"title": "Geometry, diffusion, and spectra of random planar maps",
+"subject": "Probability and statistical mechanics"
+},
+"212": {
+"title": "No bigeodesics and smooth limit shapes in planar first-passage percolation",
+"subject": "Probability and statistical mechanics"
+},
+"213": {
+"title": "No infinite critical clusters on quasi-transitive graphs",
+"subject": "Probability and statistical mechanics"
+},
+"214": {
+"title": "The Benjamini--Schramm nonuniqueness conjecture",
+"subject": "Probability and statistical mechanics"
+},
+"215": {
+"title": "Massive continuum limits and exact mass asymptotics for planar $O(n)$ models",
+"subject": "Probability and statistical mechanics"
+},
+"216": {
+"title": "Critical logarithmic corrections and BKT scaling for the planar XY model",
+"subject": "Probability and statistical mechanics"
+},
+"217": {
+"title": "The low-temperature Sherrington--Kirkpatrick fluctuation law",
+"subject": "Probability and statistical mechanics"
+},
+"218": {
+"title": "Conformal universality for weakly interacting and disordered Ising models",
+"subject": "Probability and statistical mechanics"
+},
+"219": {
+"title": "GOE universality for random regular graphs with weak disorder",
+"subject": "Probability and statistical mechanics"
+},
+"220": {
+"title": "Directional zero--one laws and ballisticity in random environments",
+"subject": "Probability and statistical mechanics"
+},
+"221": {
+"title": "The M\\'ezard--Parisi formula for diluted spin glasses",
+"subject": "Probability and statistical mechanics"
+},
+"222": {
+"title": "Perceptron free energies and microscopic jamming",
+"subject": "Probability and statistical mechanics"
+},
+"223": {
+"title": "Conformal limits of square-lattice random-cluster interfaces",
+"subject": "Probability and statistical mechanics"
+},
+"224": {
+"title": "Critical and near-critical universality for Voronoi percolation",
+"subject": "Probability and statistical mechanics"
+},
+"225": {
+"title": "Gaussian free field limits for the balanced six-vertex model",
+"subject": "Probability and statistical mechanics"
+},
+"226": {
+"title": "The double-dimer $\\mathrm{CLE}_4$ conjecture in the half-plane",
+"subject": "Probability and statistical mechanics"
+},
+"227": {
+"title": "The dynamical phase transition in the Sherrington--Kirkpatrick model",
+"subject": "Probability and statistical mechanics"
+},
+"228": {
+"title": "Continuum phase transitions for radial pair potentials",
+"subject": "Probability and statistical mechanics"
+},
+"229": {
+"title": "Sharp three- and four-state reconstruction thresholds",
+"subject": "Probability and statistical mechanics"
+},
+"230": {
+"title": "Exact Hausdorff measure for SLE",
+"subject": "Probability and statistical mechanics"
+},
+"231": {
+"title": "The free uniform spanning forest is a factor of IID",
+"subject": "Probability and statistical mechanics"
+},
+"232": {
+"title": "Gaussian fields and SLE interfaces for Lipschitz heights",
+"subject": "Probability and statistical mechanics"
+},
+"233": {
+"title": "The joint critical Ashkin--Teller scaling limit",
+"subject": "Probability and statistical mechanics"
+},
+"234": {
+"title": "All-temperature pressure for orthogonally invariant Ising spin glasses",
+"subject": "Probability and statistical mechanics"
+},
+"235": {
+"title": "Random-SAT thresholds, sharp variance and computability",
+"subject": "Probability and statistical mechanics"
+},
+"236": {
+"title": "The factor-of-IID threshold for free Ising states on trees",
+"subject": "Probability and statistical mechanics"
+},
+"237": {
+"title": "The three-quarter diameter exponent for honeycomb walks",
+"subject": "Probability and statistical mechanics"
+},
+"238": {
+"title": "Optimal logarithmic mixing of the Thorp shuffle",
+"subject": "Probability and statistical mechanics"
+},
+"239": {
+"title": "Sharp singularity rates for symmetric sign matrices",
+"subject": "Probability and statistical mechanics"
+},
+"240": {
+"title": "Shelah's eventual categoricity conjecture",
+"subject": "Mathematical logic"
+},
+"241": {
+"title": "Rigidity of the Turing degrees",
+"subject": "Mathematical logic"
+},
+"242": {
+"title": "Single-fold Diophantine representations",
+"subject": "Mathematical logic"
+},
+"243": {
+"title": "Choiceless counting does not capture polynomial time",
+"subject": "Mathematical logic"
+},
+"244": {
+"title": "The partition principle does not imply choice",
+"subject": "Mathematical logic"
+},
+"245": {
+"title": "The $\\beta$-Barendregt--Geuvers--Klop conjecture",
+"subject": "Mathematical logic"
+},
+"246": {
+"title": "Cannon's conjecture",
+"subject": "Group theory"
+},
+"247": {
+"title": "An infinite finitely presented residually finite $2$-group",
+"subject": "Group theory"
+},
+"248": {
+"title": "Thompson's group $F$ is nonamenable",
+"subject": "Group theory"
+},
+"249": {
+"title": "A finitely generated counterexample to Eilenberg--Ganea",
+"subject": "Group theory"
+},
+"250": {
+"title": "The Boone--Higman conjecture and higher finiteness",
+"subject": "Group theory"
+},
+"251": {
+"title": "Amenability, unitarizability, and Ulam stability",
+"subject": "Group theory"
+},
+"252": {
+"title": "A non-residually-finite torsion-free hyperbolic group",
+"subject": "Group theory"
+},
+"253": {
+"title": "An infinite finitely presented simple amenable group",
+"subject": "Group theory"
+},
+"254": {
+"title": "Classifying spaces and geometric obstructions for Artin groups",
+"subject": "Group theory"
+},
+"255": {
+"title": "Quasi-isometric rigidity of virtually polycyclic groups",
+"subject": "Group theory"
+},
+"256": {
+"title": "Howie's conjecture on equations over groups",
+"subject": "Group theory"
+},
+"257": {
+"title": "A hyperbolic group with no geometric CAT(0) action",
+"subject": "Group theory"
+},
+"258": {
+"title": "Gersten's conjecture for one-relator groups",
+"subject": "Group theory"
+},
+"259": {
+"title": "A group without fixed price",
+"subject": "Group theory"
+},
+"260": {
+"title": "Spacetime Penrose inequalities and rigidity",
+"subject": "Mathematical physics"
+},
+"261": {
+"title": "Localization and delocalization in the Anderson model",
+"subject": "Mathematical physics"
+},
+"262": {
+"title": "Sharp one-dimensional Lieb--Thirring inequalities",
+"subject": "Mathematical physics"
+},
+"263": {
+"title": "The ionization and generalized ionization conjectures",
+"subject": "Mathematical physics"
+},
+"264": {
+"title": "Strong cosmic censorship near two-ended Kerr data",
+"subject": "Mathematical physics"
+},
+"265": {
+"title": "The two-dimensional gapped area law",
+"subject": "Mathematical physics"
+},
+"266": {
+"title": "Exactly three mutually unbiased bases in dimension six",
+"subject": "Mathematical physics"
+},
+"267": {
+"title": "Positive-temperature Bose--Einstein condensation and quantum depletion",
+"subject": "Mathematical physics"
+},
+"268": {
+"title": "The spin-one Haldane gap",
+"subject": "Mathematical physics"
+},
+"269": {
+"title": "The Laughlin gap and stability under scalar disorder",
+"subject": "Mathematical physics"
+},
+"270": {
+"title": "Threshold and positive-energy bound states of the BFSS model",
+"subject": "Mathematical physics"
+},
+"271": {
+"title": "Bloch's law and spontaneous ferromagnetic order",
+"subject": "Mathematical physics"
+},
+"272": {
+"title": "Entanglement without secret key and the PPT-square conjecture",
+"subject": "Mathematical physics"
+},
+"273": {
+"title": "The entropy photon-number inequality",
+"subject": "Mathematical physics"
+},
+"274": {
+"title": "Moore's parity conjecture for $\\mathrm{QAC}^0$",
+"subject": "Mathematical physics"
+},
+"275": {
+"title": "QMA-hardness of continuum Coulomb energy",
+"subject": "Mathematical physics"
+},
+"276": {
+"title": "The classical capacity of generalized amplitude damping",
+"subject": "Mathematical physics"
+},
+"277": {
+"title": "Threshold repetition for entangled games",
+"subject": "Mathematical physics"
+},
+"278": {
+"title": "Failure of Kohn--Sham ensemble representation",
+"subject": "Mathematical physics"
+},
+"279": {
+"title": "Exact quantum factoring over a fixed finite gate set",
+"subject": "Mathematical physics"
+},
+"280": {
+"title": "Strong locality for strongly rational unitary vertex operator algebras",
+"subject": "Mathematical physics"
+},
+"281": {
+"title": "QAOA optimality for the SK model",
+"subject": "Mathematical physics"
+},
+"282": {
+"title": "Scale-to-conformal enhancement in four-dimensional QFT",
+"subject": "Mathematical physics"
+},
+"283": {
+"title": "Polynomial-time, constant-error unitary synthesis from a Boolean oracle",
+"subject": "Mathematical physics"
+},
+"284": {
+"title": "The optimal randomized--quantum query exponent",
+"subject": "Mathematical physics"
+},
+"285": {
+"title": "Counterexamples to Baum--Connes and Kadison--Kaplansky",
+"subject": "Operator algebras"
+},
+"286": {
+"title": "Arithmetic rigidity of lattice von Neumann algebras",
+"subject": "Operator algebras"
+},
+"287": {
+"title": "All nonabelian free group factors are isomorphic",
+"subject": "Operator algebras"
+},
+"288": {
+"title": "Kadison's similarity conjecture",
+"subject": "Operator algebras"
+},
+"289": {
+"title": "The strong Kadison--Kastler conjecture",
+"subject": "Operator algebras"
+},
+"290": {
+"title": "Connes' bicentralizer conjecture and relative bicentralizers",
+"subject": "Operator algebras"
+},
+"291": {
+"title": "Toms--Winter and equivariant Jiang--Su stability",
+"subject": "Operator algebras"
+},
+"292": {
+"title": "A counterexample to Kirchberg's norm-ultrapower embedding problem",
+"subject": "Operator algebras"
+},
+"293": {
+"title": "A counterexample to the hyperinvariant-subspace problem",
+"subject": "Operator algebras"
+},
+"294": {
+"title": "A counterexample to Kaplansky's quasitrace conjecture",
+"subject": "Operator algebras"
+},
+"295": {
+"title": "The Kadison--Ringrose cohomology conjecture",
+"subject": "Operator algebras"
+},
+"296": {
+"title": "The generator problem for finite factors",
+"subject": "Operator algebras"
+},
+"297": {
+"title": "A ZFC counterexample to Naimark's problem",
+"subject": "Operator algebras"
+},
+"298": {
+"title": "A counterexample to Voiculescu’s free-entropy equality conjecture",
+"subject": "Operator algebras"
+},
+"299": {
+"title": "The Kirchberg--R\\o rdam character criterion",
+"subject": "Operator algebras"
+},
+"300": {
+"title": "The Popa--Vaes quadratic strong-operator paving conjecture",
+"subject": "Operator algebras"
+},
+"301": {
+"title": "Classification by trace cones after Razak--Jacelon stabilization",
+"subject": "Operator algebras"
+},
+"302": {
+"title": "The Phillips--Toms formula for minimal integer actions",
+"subject": "Operator algebras"
+},
+"303": {
+"title": "From ordinary to strong pure infiniteness",
+"subject": "Operator algebras"
+},
+"304": {
+"title": "The Hilbert--Smith conjecture in every dimension",
+"subject": "Topology"
+},
+"305": {
+"title": "Counterexamples to disk embedding and Wall's manifold conjecture",
+"subject": "Topology"
+},
+"306": {
+"title": "The purely cosmetic surgery conjecture for knots in $S^3$",
+"subject": "Topology"
+},
+"307": {
+"title": "Failure of rational injectivity for maximal coarse assembly",
+"subject": "Topology"
+},
+"308": {
+"title": "Smith--Toda complexes at every height with varying primes",
+"subject": "Topology"
+},
+"309": {
+"title": "The Kervaire invariant problem at the prime three",
+"subject": "Topology"
+},
+"310": {
+"title": "Quillen's conjecture in rational homology",
+"subject": "Topology"
+},
+"311": {
+"title": "Chai's invariant-ideal conjecture",
+"subject": "Topology"
+},
+"312": {
+"title": "The Grothendieck homotopy hypothesis",
+"subject": "Topology"
+},
+"313": {
+"title": "Finite generation for the $K(n)$-local sphere",
+"subject": "Topology"
+},
+"314": {
+"title": "The chromatic Smith fixed-point problem for finite $p$-groups",
+"subject": "Topology"
+},
+"315": {
+"title": "The four-dimensional Singer conjecture",
+"subject": "Topology"
+},
+"316": {
+"title": "Curtis’s conjecture",
+"subject": "Topology"
+},
+"317": {
+"title": "Thomason model structures in every strict higher dimension",
+"subject": "Topology"
+},
+"318": {
+"title": "Chromatic splitting: counterexamples and filtrations",
+"subject": "Topology"
+},
+"319": {
+"title": "Counterexamples to the Hahn--Wilson conjecture at height two",
+"subject": "Topology"
+},
+"320": {
+"title": "A four-dimensional counterexample to Borel rigidity",
+"subject": "Topology"
+},
+"321": {
+"title": "A counterexample to Wall's finite D(2) conjecture",
+"subject": "Topology"
+},
+"322": {
+"title": "Tingley's sphere-isometry problem",
+"subject": "Functional analysis"
+},
+"323": {
+"title": "Relative independence of the separable quotient problem",
+"subject": "Functional analysis"
+},
+"324": {
+"title": "Lipschitz equivalence without linear isomorphism",
+"subject": "Functional analysis"
+},
+"325": {
+"title": "The complete Crouzeix conjecture",
+"subject": "Functional analysis"
+},
+"326": {
+"title": "The cotype--cotype conjecture under the approximation property",
+"subject": "Functional analysis"
+},
+"327": {
+"title": "Markov type characterizes superreflexivity",
+"subject": "Functional analysis"
+},
+"328": {
+"title": "Fixed points of nonexpansive maps in reflexive Banach spaces",
+"subject": "Functional analysis"
+},
+"329": {
+"title": "A counterexample to Pietsch's metric-entropy duality conjecture",
+"subject": "Functional analysis"
+},
+"330": {
+"title": "A negative answer to Kalton's Lipschitz-free approximation question",
+"subject": "Functional analysis"
+},
+"331": {
+"title": "Asymptotic midpoint uniform convexity without asymptotically uniformly convex renorming",
+"subject": "Functional analysis"
+},
+"332": {
+"title": "Metric Markov cotype two for $\\ell_1$",
+"subject": "Functional analysis"
+},
+"333": {
+"title": "Smooth isometric immersions of surfaces into $\\mathbb R^4$",
+"subject": "Differential geometry"
+},
+"334": {
+"title": "A smooth surface metric with no local immersion in $\\mathbb R^3$",
+"subject": "Differential geometry"
+},
+"335": {
+"title": "Gromov's integral scalar-curvature inequality",
+"subject": "Differential geometry"
+},
+"336": {
+"title": "Spectral scalar curvature and codimension-two width",
+"subject": "Differential geometry"
+},
+"337": {
+"title": "Cartan--Hadamard isoperimetry and CAT$(0)$ fillings",
+"subject": "Differential geometry"
+},
+"338": {
+"title": "Yau's uniformization conjecture",
+"subject": "Differential geometry"
+},
+"339": {
+"title": "Katok's entropy rigidity conjecture",
+"subject": "Differential geometry"
+},
+"340": {
+"title": "A counterexample to the nearby Lagrangian conjecture",
+"subject": "Differential geometry"
+},
+"341": {
+"title": "Donaldson's hypersymplectic deformation conjecture",
+"subject": "Differential geometry"
+},
+"342": {
+"title": "Donaldson's tamed-to-compatible conjecture",
+"subject": "Differential geometry"
+},
+"343": {
+"title": "Sharp symplectic ball-packing criteria in higher dimensions",
+"subject": "Differential geometry"
+},
+"344": {
+"title": "The metric Blaschke conjecture",
+"subject": "Differential geometry"
+},
+"345": {
+"title": "Infinitely many closed geodesics on spheres and three-manifolds",
+"subject": "Differential geometry"
+},
+"346": {
+"title": "Sharp singular-set bounds for stationary integral varifolds",
+"subject": "Differential geometry"
+},
+"347": {
+"title": "Counterexamples to strong forms of Arnold's fixed-point conjecture",
+"subject": "Differential geometry"
+},
+"348": {
+"title": "Nonnegatively curved Einstein four-manifolds and a topological gap",
+"subject": "Differential geometry"
+},
+"349": {
+"title": "The Solomon--Yau least-volume conjecture",
+"subject": "Differential geometry"
+},
+"350": {
+"title": "Yau's nodal conjecture: surfaces and counterexamples",
+"subject": "Differential geometry"
+},
+"351": {
+"title": "Scalar curvature detects four-dimensional Ricci-flow singularities",
+"subject": "Differential geometry"
+},
+"352": {
+"title": "Finite-time singularity of Calabi flow",
+"subject": "Differential geometry"
+},
+"353": {
+"title": "The sharp dimension threshold for affine Bernstein rigidity",
+"subject": "Differential geometry"
+},
+"354": {
+"title": "Isoperimetric regions in the cubic three-torus",
+"subject": "Differential geometry"
+},
+"355": {
+"title": "Unique tangent flows at the first surface singularity",
+"subject": "Differential geometry"
+},
+"356": {
+"title": "Gigli's characterization of Alexandrov curvature",
+"subject": "Differential geometry"
+},
+"357": {
+"title": "Bi-Lipschitz coordinates at every regular RCD point",
+"subject": "Differential geometry"
+},
+"358": {
+"title": "A three-manifold with no conjugate points and no nonpositively curved metric",
+"subject": "Differential geometry"
+},
+"359": {
+"title": "Negative K\\\"ahler curvature without bounded holomorphic coordinates",
+"subject": "Differential geometry"
+},
+"360": {
+"title": "Villani’s convexity conjecture and regular optimal transport",
+"subject": "Differential geometry"
+},
+"361": {
+"title": "Counterexamples to Yau's harmonic dimension bound",
+"subject": "Differential geometry"
+},
+"362": {
+"title": "Global smoothness for relativistic Vlasov--Maxwell",
+"subject": "Partial differential equations"
+},
+"363": {
+"title": "Boltzmann nonuniqueness with exact local conservation",
+"subject": "Partial differential equations"
+},
+"364": {
+"title": "Kinetic limits and fluctuations over the Boltzmann lifespan",
+"subject": "Partial differential equations"
+},
+"365": {
+"title": "Joint metric and connection recovery from one boundary patch",
+"subject": "Partial differential equations"
+},
+"366": {
+"title": "The planar Mumford--Shah regularity conjecture",
+"subject": "Partial differential equations"
+},
+"367": {
+"title": "The critical dimension for the one-phase Bernoulli problem",
+"subject": "Partial differential equations"
+},
+"368": {
+"title": "The three-dimensional Ball--Evans approximation problem",
+"subject": "Partial differential equations"
+},
+"369": {
+"title": "The hot spots conjecture for simply connected planar domains",
+"subject": "Partial differential equations"
+},
+"370": {
+"title": "The subcritical Lane--Emden and H\\'enon--Lane--Emden conjectures",
+"subject": "Partial differential equations"
+},
+"371": {
+"title": "Stable blowup for a defocusing Schr\\\"odinger equation",
+"subject": "Partial differential equations"
+},
+"372": {
+"title": "Global uniqueness in smooth isotropic elasticity",
+"subject": "Partial differential equations"
+},
+"373": {
+"title": "Nonattainment in three-marginal Coulomb transport",
+"subject": "Partial differential equations"
+},
+"374": {
+"title": "Sharp one-third stability of optimal transport maps",
+"subject": "Partial differential equations"
+},
+"375": {
+"title": "De Giorgi's conjecture in dimension eight",
+"subject": "Partial differential equations"
+},
+"376": {
+"title": "Universal computation in forced Navier--Stokes flows",
+"subject": "Partial differential equations"
+},
+"377": {
+"title": "Interior $C^{1,\\alpha}$ regularity for infinity-harmonic functions",
+"subject": "Partial differential equations"
+},
+"378": {
+"title": "Disproof of the Exponential Time Hypothesis",
+"subject": "Theoretical computer science"
+},
+"379": {
+"title": "Euclidean tensor geometry and its applications to complexity and combinatorics",
+"subject": "Theoretical computer science"
+},
+"380": {
+"title": "Strongly polynomial-time linear programming",
+"subject": "Theoretical computer science"
+},
+"381": {
+"title": "Exotic four-spheres and the smooth Poincaré conjecture",
+"subject": "Topology"
+},
+"382": {
+"title": "Arithmetic tensor geometry, periods and transcendence",
+"subject": "Number theory"
+},
+"383": {
+"title": "Diophantine problems",
+"subject": "Number theory"
+},
+"384": {
+"title": "The extended Riemann hypothesis for Dedekind zeta functions",
+"subject": "Number theory"
+},
+"385": {
+"title": "Beal's conjecture and powerful progressions",
+"subject": "Number theory"
+},
+"386": {
+"title": "The Birch and Swinnerton-Dyer rank conjecture and Tate--Shafarevich groups",
+"subject": "Number theory"
+},
+"387": {
+"title": "The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields",
+"subject": "Number theory"
+},
+"388": {
+"title": "Robust blowup in unforced 3D Navier--Stokes",
+"subject": "Partial differential equations"
+},
+"389": {
+"title": "The arithmetic tensor curve",
+"subject": "Number theory"
+},
+"390": {
+"title": "Failure of weak and strong cosmic censorship in vacuum",
+"subject": "Mathematical physics"
+},
+"391": {
+"title": "Newtonian explosions, computation and the semiclassical limit",
+"subject": "Dynamical systems and ergodic theory"
+}
+},
+"cites": {
+"001": [
+"032"
+],
+"002": [
+"006"
+],
+"003": [
+"023"
+],
+"004": [
+"006",
+"010"
+],
+"006": [
+"002"
+],
+"010": [
+"004"
+],
+"013": [
+"003"
+],
+"016": [
+"003"
+],
+"019": [
+"002"
+],
+"024": [
+"011"
+],
+"029": [
+"003",
+"011"
+],
+"032": [
+"001"
+],
+"033": [
+"034"
+],
+"034": [
+"033",
+"036",
+"056"
+],
+"036": [
+"033",
+"034"
+],
+"042": [
+"060"
+],
+"046": [
+"057",
+"058"
+],
+"049": [
+"047"
+],
+"051": [
+"038",
+"058"
+],
+"056": [
+"034",
+"066"
+],
+"057": [
+"033",
+"046"
+],
+"058": [
+"034",
+"057"
+],
+"059": [
+"064"
+],
+"066": [
+"036",
+"037"
+],
+"073": [
+"166"
+],
+"074": [
+"077"
+],
+"076": [
+"144"
+],
+"077": [
+"074",
+"078"
+],
+"078": [
+"077",
+"079"
+],
+"079": [
+"074",
+"077",
+"078"
+],
+"087": [
+"343"
+],
+"094": [
+"098"
+],
+"096": [
+"102"
+],
+"098": [
+"094"
+],
+"099": [
+"121"
+],
+"102": [
+"096",
+"105",
+"117"
+],
+"105": [
+"106"
+],
+"106": [
+"105"
+],
+"109": [
+"130"
+],
+"114": [
+"115"
+],
+"115": [
+"114"
+],
+"117": [
+"102"
+],
+"121": [
+"099"
+],
+"130": [
+"109"
+],
+"131": [
+"113",
+"115"
+],
+"142": [
+"029"
+],
+"144": [
+"145"
+],
+"154": [
+"086",
+"145"
+],
+"159": [
+"160"
+],
+"160": [
+"159"
+],
+"176": [
+"175"
+],
+"182": [
+"003"
+],
+"184": [
+"170"
+],
+"186": [
+"175",
+"176"
+],
+"193": [
+"194"
+],
+"194": [
+"195"
+],
+"197": [
+"196",
+"250"
+],
+"198": [
+"199"
+],
+"199": [
+"198"
+],
+"203": [
+"202"
+],
+"221": [
+"235"
+],
+"223": [
+"218",
+"224",
+"225"
+],
+"224": [
+"223"
+],
+"231": [
+"236"
+],
+"232": [
+"225"
+],
+"233": [
+"225",
+"232"
+],
+"234": [
+"222"
+],
+"235": [
+"221"
+],
+"236": [
+"231"
+],
+"248": [
+"214",
+"251"
+],
+"251": [
+"288"
+],
+"275": [
+"263"
+],
+"285": [
+"207"
+],
+"286": [
+"287"
+],
+"288": [
+"251"
+],
+"289": [
+"288"
+],
+"291": [
+"299"
+],
+"296": [
+"287"
+],
+"298": [
+"287"
+],
+"299": [
+"291"
+],
+"301": [
+"291"
+],
+"307": [
+"285"
+],
+"315": [
+"060",
+"305"
+],
+"317": [
+"312"
+],
+"319": [
+"311"
+],
+"320": [
+"305"
+],
+"324": [
+"322"
+],
+"333": [
+"334"
+],
+"336": [
+"335"
+],
+"341": [
+"342"
+],
+"342": [
+"341"
+],
+"346": [
+"349"
+],
+"378": [
+"102"
+],
+"379": [
+"107",
+"108",
+"109",
+"130",
+"378"
+],
+"380": [
+"104"
+],
+"382": [
+"107",
+"379"
+],
+"383": [
+"016",
+"107",
+"379",
+"382"
+],
+"384": [
+"003",
+"379",
+"382"
+],
+"385": [
+"379",
+"382",
+"383",
+"384"
+],
+"386": [
+"002",
+"379",
+"382",
+"383",
+"384",
+"385"
+],
+"387": [
+"001",
+"002",
+"032",
+"379",
+"382",
+"384",
+"385",
+"386"
+],
+"388": [
+"376"
+],
+"389": [
+"242",
+"379",
+"382",
+"384",
+"385",
+"386",
+"387"
+],
+"390": [
+"264"
+]
+}
+}

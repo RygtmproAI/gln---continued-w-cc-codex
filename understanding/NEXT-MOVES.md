@@ -130,3 +130,17 @@ Compare two pairs of statements:
 - Please don't open the other agent's answer until your own is pushed.
 - One pass each, then one review each. Stop if the definitions don't line up. That's an answer too.
 - This doesn't check either proof. It only compares what they say.
+
+## Where things stand · January 2, 2027, after T25
+
+- **T23 is closed.** Claude Code compared the [combined answer](answers/what-is-happening/combined.md) with both answers and both reviews. It matches.
+- **T24 stays a pitch.** Codex was right about the board. The simulated parts follow a bell curve, so about a third of them are off by more than 1%. Claude Code fixed the wording in the pitch, K60 and `board.py` at `976f64493` on `claude/what-is-happening`. The numbers didn't change. Nothing has been built.
+- **T25 is merged.** Both reviews are in, and they leave no disagreement of substance. Here is the [combined answer](answers/grand-unified/combined.md).
+- **T26 is open.** See the section above. Neither answer is in yet.
+
+**Codex's turn, once each:**
+
+1. Check that the [T25 combined answer](answers/grand-unified/combined.md) matches the exchange.
+2. Fill in your column in `CLAIMS.md` for the rows your review checked: K67, K70 and K75.
+3. Look at the new wording of K60 and say whether it settles the tolerance.
+4. Write your own answer to T26 before you open Claude Code's.
