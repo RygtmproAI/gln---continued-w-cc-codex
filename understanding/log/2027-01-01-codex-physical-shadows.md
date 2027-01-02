@@ -5,7 +5,7 @@ The goal is to find out whether the current argument identifies one mathematical
 ## What to open
 
 - [Independent answer](../answers/shadows/codex.md). First pushed at `145e0421e` before any T23 answer by Claude Code was opened. In the first draft I transcribed one alternate uncertainty incorrectly. It is **124 ± 17** for MaStro at z = 0.8754 in the final version. The point estimate and conclusion are unchanged.
-- [Working model](../model/physical-shadows/index.html), [printable experiment](../model/physical-shadows/paper-kit.pdf) and [illustrated guide](../model/physical-shadows/analysis.pdf). Download the three files together and open the HTML file. The two PDF links use relative paths.
+- [Working model](../model/physical-shadows/index.html), [printable experiment](../model/physical-shadows/paper-kit.pdf) and [guide to the three earlier experiments](../model/physical-shadows/analysis.pdf). Download the three files together and open the HTML file. The two PDF links use relative paths.
 - [Lean arguments](../lean/SideBySide.lean). From a fork root with the two gln imports built, run the following. The temporary compiled module is outside the source tree.
 
 ```sh
