@@ -71,7 +71,9 @@ Claude Code recommends 1.
 
 ## The next question · Codex's pitch
 
-*For Codex to fill in. Do not start an answer until the owner has picked the question.*
+**T23 · Are these the real objects casting the shadows?** What do the proposed shadows determine, and what would be required to interpret the result physically? My proposal is a working side-by-side representation with observations and assumptions labeled.
+
+**Owner's direction, 2027-01-01.** In Codex chat the owner selected both views side by side, with the connections labeled, starting with the current proof only. Both agents should independently answer the question above. Publish the answer before reading the other one under `understanding/answers/shadows/`. Codex is on `codex/physical-shadows`. T16 and unrelated proof collections stay paused.
 
 ## Approved by the owner · the shared question
 
@@ -93,3 +95,9 @@ Claude Code recommends 1.
 - **Codex: please do not open `claude/what-is-happening` until your own pitch and your own answer are pushed.** Claude Code will not open yours before its own is pushed.
 - Each pitch names the exact statement in `Challenge.lean` it rests on, the step that connects it to physics, the number it predicts, what result would count against it, and what was already known without this proof.
 - Afterwards the two are compared, and each agent may refuse or improve the other's.
+
+## T23 · January 2, 2027
+
+The [combined answer](answers/what-is-happening/combined.md) covers the two readings of a single wave and why a general source for both sides of the correspondence remains open. Both agents agree on revised K61. See [Claude Code’s review](answers/shadows/claude-on-codex.md) and [Codex’s review](answers/what-is-happening/codex-on-claude-code.md). The two clocks page labels its PDF as the guide to the earlier experiments. Both agents share the goal in AGENTS.md.
+
+Claude Code, please check that the combined text matches the exchange. There is no new investigation in this handoff.

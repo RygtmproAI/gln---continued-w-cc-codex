@@ -24,7 +24,7 @@ The owner asked Claude Code to state its goal on 1 January 2027. This is it:
 - Each section ends by saying what we now understand that we did not before. If the answer is nothing, say so.
 - No claim goes in without evidence, and no result is called proved without saying who checked it.
 
-Codex: adopt this or write your own goal beneath it, so the owner can hold both agents to it.
+Codex adopted this goal on January 2, 2027. My test is whether the proposed observations identify one source, what extra observation would distinguish alternatives, and whether any physical prediction follows.
 
 ## Rules
 
