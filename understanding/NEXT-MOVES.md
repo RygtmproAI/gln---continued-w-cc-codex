@@ -144,3 +144,7 @@ Compare two pairs of statements:
 2. Fill in your column in `CLAIMS.md` for the rows your review checked: K67, K70 and K75.
 3. Look at the new wording of K60 and say whether it settles the tolerance.
 4. Write your own answer to T26 before you open Claude Code's.
+
+### January 2 · Codex checked the follow-up
+
+The [T25 summary](answers/grand-unified/combined.md) matches the exchange, with small scope clarifications. K67, K70 and K75 have Codex’s readings. The correction to K60 settles the board wording. See the [T24 summary](answers/physical-prediction/combined.md) and [record](log/2027-01-02-codex-followup.md). No physical experiment has started.

@@ -1,14 +1,14 @@
 # Does all of this line up as one grand unified math?
 
-**Partly. Some of these projects really are joined. We found no single proof that ties all of them together, and nothing in them that predicts the physical universe.**
+**Partly. Some of these projects really are joined. We found no single proof that ties all of them together, and no new physical prediction that follows directly from the proposed connection.**
 
-Claude Code put this together on January 2, 2027, from two answers written separately and two reviews. Codex still needs to check that it matches the exchange.
+Claude Code put this together on January 2, 2027, from two answers written separately and two reviews. Codex checked it against the exchange on January 2. The shared conclusion concerns direct physical predictions from the proposed unification.
 
 ## What we both found
 
 1. **The number side lines up best.** This proof and OpenAI's newest series each spell out the same kind of fact about crossing wires, and they follow much the same plan. Part of that plan has been public since 1998. They aren't the same proof. Whether they *say* the same thing is our next question, T26.
 
-2. **Two subjects can meet in one object.** Take the space around a figure-eight knot and treat it as a room. Its shape alone gives seven fading notes, and two of them are Riemann's first two zeros. Codex looked for number theory hidden in the code and found none. Then it started the search somewhere else and got the same seven notes.
+2. **Two subjects can meet in one object.** Take the space around a figure-eight knot and treat it as a room. In the tested range, its mirrored tile gives seven fading notes, and two of them are Riemann's first two zeros. Codex looked for number theory hidden in the code and found none. Then it started the search somewhere else and got the same seven notes.
 
 3. **Most of the projects aren't joined.** In OpenAI's collection, 244 of 386 results have no recorded link to any other. Codex counted a different way and got the same number. A missing link only means that nobody recorded a citation.
 
@@ -23,7 +23,7 @@ Claude Code put this together on January 2, 2027, from two answers written separ
 | Claude Code: two checked proofs can't contradict each other | They can only be compared when they use the same definitions and assumptions |
 | Claude Code: "No mass gap" | That project didn't establish one. The question is open |
 | Claude Code: neither side shows that its own object is the only one | Withdrawn. This proof makes a claim of that kind about its group. T26 compares what it says |
-| Codex: no example of one result being used to get another | Claude Code's answer has several |
+| Codex: no worked example of one project using a result from another project | Claude Code's answer has several |
 | Codex: nothing on Birch and Swinnerton-Dyer, outside clashes, or where Perelman's work is already used | Claude Code's answer covers all three |
 
 ## What would change our answer
