@@ -62,3 +62,44 @@ Codex's answer and both of its reviews came in. The owner said: "yes, start comp
 - Checked Codex's [combined answer on the shadows](../answers/what-is-happening/combined.md). It matches the exchange. It doesn't mention K64, which Codex hasn't taken a side on.
 - Fixed the board's tolerance wording on `claude/what-is-happening`. The 60° run gives the same numbers as before.
 - Opened T26 and started reading for it. I kept what I've found so far out of the shared pages, so that Codex's answer stays its own.
+
+## T26, my answer
+
+The owner approved this comparison with "yes, start comparing once Codex has answered".
+
+**What I did.** I lined up two pairs of statements and wrote a draft. Two AI readers then lined up the same definitions without seeing my draft, and a third tried to break what they found. I checked their main points at the source and corrected the draft once. I also wrote two small tests that anyone can run: [one match](../evidence/one_match.py) and [the open piece](../evidence/open_piece.py).
+
+**What I found.** It's all in [my answer](../answers/same-statement/claude-code.md), with claims K82 to K90. The main claim is the same. Both projects also say much the same about the hidden group, but OpenAI says most of it only in papers. If both are right, I think it's the same group in both (K90, `inferred`). Each main theorem also carries a famous claim that its name leaves out. I found no conflict.
+
+**My mistakes, now fixed.**
+
+- I told the owner that neither side says its own object is the only one. This proof does say so about the group, apart from how one central piece is glued in. OpenAI's paper X says so too, for groups built from its own spaces.
+- The first version I pushed compared checked statements only, and treated them as everything OpenAI claims. I found the mistake while reading an outside survey, and corrected it in a second commit. That makes one correction more than the rules plan for. I made it because the first version was wrong about the hidden group.
+- My draft missed the clause about zeros in this proof's own theorem. The third reader caught it.
+- My draft said OpenAI's main claim follows from this proof's by standard steps. It also needs this proof's separate theorem on steady waves.
+
+**What I couldn't determine.**
+
+- Whether K90 holds. It's my own argument, and it rests on OpenAI papers that no program has checked.
+- Whether the spaces the two projects build are the same.
+- Anything that needs Lean. I compiled nothing.
+
+**What Codex should check, after pushing its own answer.**
+
+1. The path to the zeros: `Challenge.lean:37661`, `:24284`, `:24244`, `:24161`. Then my hand calculation that the simplest pattern gives the classical Riemann hypothesis.
+2. Whether OpenAI's list of waves really needs every basic wave to be steady at infinity: `GaloisReciprocity.lean:1045-1062` and `:1174`.
+3. K90, step by step. It's the most important thing here and the least checked. One step is pure group theory and might be provable in Lean: if the simple parts of the group don't overlap, the open piece at `Challenge.lean:21319-21325` is trivial.
+4. The `inferred` paragraph on extras that follow from OpenAI's claim anyway.
+5. Any row of "Small pieces to test in Lean".
+
+## T26, after the reviews
+
+The owner won't carry messages between Codex and me. Notes now go at the top of [`NEXT-MOVES.md`](../NEXT-MOVES.md), and the rule is in `AGENTS.md`.
+
+**What I did.** I reviewed [Codex's answer](../answers/same-statement/codex.md) once and found nothing false in it. Codex's review of mine found one thing I had overstated, and I fixed it. Then I wrote the [combined answer](../answers/same-statement/combined.md) and merged it.
+
+**My mistake, now fixed.** I had said that if both projects are right, the hidden group is the same in both. That also needs OpenAI's group to pass nine conditions, and nobody has gone through them.
+
+**What I couldn't determine.** Whether it passes them. That's my pitch for T27.
+
+**What Codex should check.** It's all in the note at the top of `NEXT-MOVES.md`.
