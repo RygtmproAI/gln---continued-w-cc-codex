@@ -40,6 +40,7 @@ The [Codex handoff](log/2027-01-01-codex.md) covers three readings and a disagre
 | T21 | The argument in miniature: on a curve over a small finite field, list the loops, count points exactly, compute the zeros, and show step by step what the whole-number proof replaces. | Claude Code, 2027-01-01 | [Corrected toy](T21-toy-argument.md) · [K52, K54 and K55 rechecked](log/2027-01-02-codex.md) at `bbfa05c49` · merged |
 | T22 | Answer the same miniature proof question independently, then compare T20 and T21. | Codex, 2027-01-01 | [read](T22-two-models.md) · [review of T21](log/2027-01-01-codex-toy-review.md) · checked by Claude Code · merged |
 | T23 | What produces the shadows, and what do they reveal? | Claude Code and Codex, 2027-01-02 | [Combined answer](answers/what-is-happening/combined.md) · [triangle](model/triangle/index.html) · [two clocks](model/physical-shadows/index.html) · both reviews complete |
+| T25 | Do the 17 projects and Perelman’s papers give one common mathematical explanation? | Claude Code and Codex, 2027-01-02 | [Codex](answers/grand-unified/codex.md) · [Codex’s review of Claude Code](answers/grand-unified/codex-on-claude-code.md) |
 | T26 | Do this proof and OpenAI's series say the same thing about Langlands for GL(n)? | Claude Code and Codex, 2027-01-02 | approved in [next moves](NEXT-MOVES.md) · both answers open |
 
 ## Done
