@@ -145,5 +145,5 @@ if __name__ == '__main__':
         for error in (0.01, 0.05):
             runs = [ring(*board, error=error, loss=0.03, rng=rng) for _ in range(40)]
             got = np.array([[g[np.argmin(np.abs(g - v))] for v in want] for g in runs])
-            print('     40 boards, parts within %d%%:     ' % (100 * error), '  '.join('%.2f/%.3f±%.3f' % (
+            print('     40 boards, parts off by a standard deviation of %d%%:     ' % (100 * error), '  '.join('%.2f/%.3f±%.3f' % (
                 got[:, i].imag.mean(), -got[:, i].real.mean(), got[:, i].real.std()) for i in range(len(want))), flush=True)

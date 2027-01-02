@@ -28,7 +28,7 @@ Fade rate **¼ for every leaking note**, in units where a wave crosses one radiu
 
 Labs already build circuits that behave like curved surfaces. [One published board](https://www.nature.com/articles/s41467-022-32042-4) has 85 nodes. Each node has a capacitor to ground and coils to its neighbors. Ours narrows to a single line of nodes at the mouth of the horn, where growing resistors soak up whatever leaves.
 
-[`board.py`](board.py) is a computer rehearsal with imperfect parts. Each figure is the average over 40 random boards, with the spread between boards. Parts are within 1%, and coil losses are subtracted. Notes are listed from low to high, between pitch 4 and 13.
+[`board.py`](board.py) is a computer rehearsal with imperfect parts. Each figure is the average over 40 random boards, with the spread between boards. Each part is off by a random amount that follows a bell curve with a standard deviation of 1%, so about a third of the parts are off by more than 1%. The assumed average coil loss is subtracted. Notes are listed from low to high, between pitch 4 and 13.
 
 | Corner | Nodes | Perfect shape | What the board should show | Fastest ÷ slowest leak |
 |---|---|---|---|---|
@@ -37,7 +37,7 @@ Labs already build circuits that behave like curved surfaces. [One published boa
 | 52° | 211 | 0.39, 0.37, 0.07, 0.10, 0.25 | 0.42, 0.45, 0.06, 0.09, 0.21 | about 7 |
 | 36° | 305 | 0.05, 0.09, 0.01, 0.55, 0.26, 0.10, 0.05, 0.03 | 0.04, 0.08, 0.01, 0.41, 0.21, 0.12, 0.06, 0.03 | more than 50 |
 
-A zero means a trapped note, one that never leaks. At 60° the board isn't exactly ¼ because 158 nodes is a coarse version of a smooth surface. With 316 nodes the rehearsal gives 0.263, 0.270 and 0.224. With parts that are off by 5%, the difference between 60° and 52° or 36° still shows, but 60° and 45° become hard to tell apart.
+A zero means a trapped note, one that never leaks. At 60° the board isn't exactly ¼ because 158 nodes is a coarse version of a smooth surface. With 316 nodes the rehearsal gives 0.263, 0.270 and 0.224. With a standard deviation of 5%, the difference between 60° and 52° or 36° still shows, but 60° and 45° become hard to tell apart.
 
 How to run it fairly:
 
