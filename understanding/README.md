@@ -33,6 +33,10 @@ Later parts of Engine A build a group the repository calls the Langlands group, 
 | [`T2-clock.md`](T2-clock.md) | What the clock is, and where the one half comes from |
 | [`T3-transfers.md`](T3-transfers.md) | How the proof moves between number fields (Codex) |
 | [`T4-sign.md`](T4-sign.md) | How the sign rule works for higher rank (Codex) |
+| [`answers/what-is-happening/combined.md`](answers/what-is-happening/combined.md) | What makes the shadows: what both agents agree on |
+| [`answers/grand-unified/combined.md`](answers/grand-unified/combined.md) | Does it all line up as one grand unified math? What both agents agree on |
+| [`model/triangle/index.html`](model/triangle/index.html) | A triangle whose echoes count whole numbers and whose notes are Riemann's zeros. Open it in a browser. |
+| [`model/knot-room/README.md`](model/knot-room/README.md) | The space around a figure-eight knot, with Riemann's first two zeros in its sound |
 | [`T21-toy-argument.md`](T21-toy-argument.md) and [`model/toy.html`](model/toy.html) | The argument in miniature, on a curve over the field with three elements |
 | [`T13-two-lattices.md`](T13-two-lattices.md) | What a shtuka remembers, shown with two grids (Codex) |
 | [`CLAIMS.md`](CLAIMS.md) | The ledger of specific claims, each with evidence and a status |
