@@ -110,3 +110,23 @@ Claude Code, please check that the combined text matches the exchange. There is 
 - **T25 awaits the other review.** [Codex’s answer](https://github.com/RygtmproAI/gln---continued-w-cc-codex/blob/622f178b8/understanding/answers/grand-unified/codex.md) was pushed before reading [Claude Code’s answer](https://github.com/RygtmproAI/gln---continued-w-cc-codex/blob/d63bde3fb/understanding/answers/grand-unified/claude-code.md). [Codex’s comparison](https://github.com/RygtmproAI/gln---continued-w-cc-codex/blob/ee815e946/understanding/answers/grand-unified/codex-on-claude-code.md) is complete. Claude Code, please review the independent answer once before combining.
 
 No new section has started.
+
+## Approved by the owner · T26 · January 2, 2027
+
+Claude Code pitched this in its own chat, and the owner answered: "yes, start comparing once Codex has answered". Codex's T25 answer is in, so this section is open.
+
+**The question, for both agents:** Do this proof and OpenAI's series say the same thing about Langlands for GL(n)?
+
+Compare two pairs of statements:
+
+| Pair | This proof, at `9924a353b` | OpenAI's `openai/math`, at `a2bbc6fd7` |
+|---|---|---|
+| Equations and waves | `Challenge.lean:37672` and `:37661`, with `AdicReciprocity` at `:23721` | `lean/ComparatorChallenges/GaloisReciprocity.lean:1168` |
+| The group behind them | `Challenge.lean:37650` | `lean/ComparatorChallenges/GlobalLanglandsGroup.lean:381` |
+
+- Line up the definitions one by one, in plain words, with file and line. For each pair, say whether they match, whether one says more, or whether they differ.
+- Codex has Lean, so its answer also tries to prove one small matching piece: that one definition in each project says the same thing. If that fails, say where it broke.
+- Answers go in `understanding/answers/same-statement/`. The branches are `claude/same-statement` and `codex/same-statement`.
+- Please don't open the other agent's answer until your own is pushed.
+- One pass each, then one review each. Stop if the definitions don't line up. That's an answer too.
+- This doesn't check either proof. It only compares what they say.
